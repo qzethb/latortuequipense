@@ -37,6 +37,8 @@ LIST_PATH = ROOT_DIR / "articles.html"
 CRITIQUE_LIST_PATH = ROOT_DIR / "critique.html"
 SITEMAP_PATH = ROOT_DIR / "sitemap.xml"
 DOMAINE_SITE = "https://latortuequipense.fr"
+# Pages de articles/ en ligne mais pas encore publiées : elles restent hors du sitemap.
+PAGES_HORS_SITEMAP = {"test"}
 
 MARKER_START = "<!-- ARTICLES_GENERES_DEBUT -->"
 MARKER_END = "<!-- ARTICLES_GENERES_FIN -->"
@@ -534,7 +536,10 @@ def generer_page_article(article: dict[str, Any]) -> None:
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{meta_title}</title>
 <meta name="description" content="{meta_description}">
-{meta_motscles}<link rel="stylesheet" href="../charte.css">
+{meta_motscles}<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&amp;family=Oswald:wght@400;500;600&amp;family=Playfair+Display:wght@500;700;800&amp;display=swap">
+<link rel="stylesheet" href="../charte.css">
 <script src="../menu.js" defer></script>
 <link rel="stylesheet" href="../article.css">
 {figure_script}{formule_assets}<link rel="canonical" href="{DOMAINE_SITE}/articles/{slug}.html">
@@ -633,6 +638,9 @@ def generer_page_critique(critique: dict[str, Any]) -> None:
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{titre_affiche} — Critique — La Tortue</title>
 <meta name="description" content="{resume}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&amp;family=Oswald:wght@400;500;600&amp;family=Playfair+Display:wght@500;700;800&amp;display=swap">
 <link rel="stylesheet" href="../charte.css">
 <link rel="stylesheet" href="../critique.css">
 <link rel="stylesheet" href="../article.css">
@@ -878,7 +886,7 @@ def generer_sitemap(articles: list[dict[str, Any]], critiques: list[dict[str, An
     slugs_generes = {article["slug"] for article in articles}
     if ARTICLES_DIR.exists():
         for page in sorted(ARTICLES_DIR.glob("*.html")):
-            if page.stem not in slugs_generes:
+            if page.stem not in slugs_generes and page.stem not in PAGES_HORS_SITEMAP:
                 url_elements.append(f"  <url>\n    <loc>{DOMAINE_SITE}/articles/{echapper(page.stem)}.html</loc>\n  </url>")
 
     corps_sitemap = "\n".join(url_elements)

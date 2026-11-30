@@ -158,9 +158,6 @@
   const listFromInput = (input) => Array.from(new Set(
     input.value.split(",").map((value) => value.trim()).filter(Boolean),
   ));
-  const inputFromList = (value) => Array.isArray(value)
-    ? value.filter((item) => typeof item === "string").join(", ")
-    : "";
   const valuesFromChoices = (container, otherInput) => Array.from(new Set([
     ...Array.from(container.querySelectorAll('input[type="checkbox"]:checked'), (input) => input.value),
     ...listFromInput(otherInput),
