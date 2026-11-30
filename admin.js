@@ -110,8 +110,6 @@
     if (type) status.dataset.type = type;
     else delete status.dataset.type;
   };
-  const markDirty = () => { dirty = true; };
-  const clearDirty = () => { dirty = false; };
   // Un article ou l'édito chargé depuis GitHub n'est « en cours » qu'une fois modifié (dirty).
   const hasUnsavedWork = () => dirty || (editing === null && (
     images.length > 0

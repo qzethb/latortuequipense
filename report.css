@@ -207,13 +207,6 @@
   padding-bottom: 3px;
 }
 
-.report-privacy {
-  margin-top: 12px;
-  color: var(--texte-doux, #7a7087);
-  font-size: var(--t-petit, 15px);
-  font-style: italic;
-}
-
 .report-honeypot {
   position: absolute !important;
   width: 1px !important;
@@ -300,8 +293,7 @@
 }
 
 @media print {
-  .report-actions,
-  .report-privacy {
+  .report-actions {
     display: none;
   }
 }

@@ -500,36 +500,6 @@ body.adm { background: var(--fond); }
 
 /* 6. RÉDACTION : DOCUMENT, BARRE D'OUTILS, ÉDITEUR
    -------------------------------------------------------------------------- */
-.adm-document { margin: 0 0 22px; }
-.adm-saisie-titre input,
-.adm-saisie-soustitre input {
-  display: block;
-  width: 100%;
-  padding: 8px 0;
-  border: 0;
-  border-bottom: 1px solid var(--lilas);
-  border-radius: 0;
-  background: transparent;
-  color: var(--violet-profond);
-  font: inherit;
-  transition: border-color var(--transition), box-shadow var(--transition);
-}
-.adm-saisie-titre input {
-  font-family: var(--police-titre); font-weight: 700;
-  font-size: clamp(28px, 3.4vw, 40px); line-height: 1.2;
-}
-.adm-saisie-soustitre input {
-  font-family: var(--police); font-weight: 400;
-  margin-top: 6px; color: var(--texte); font-size: 19px;
-}
-.adm-saisie-titre input::placeholder,
-.adm-saisie-soustitre input::placeholder { color: var(--texte-doux); font-style: italic; opacity: 1; }
-.adm-saisie-titre input:focus,
-.adm-saisie-soustitre input:focus {
-  outline: none;
-  border-bottom-color: var(--violet);
-  box-shadow: 0 1px 0 var(--violet);
-}
 
 .adm-intertitre {
   margin: 0;
@@ -1046,8 +1016,7 @@ body.adm { background: var(--fond); }
   color: var(--violet-profond);
   font: 700 22px var(--police-titre);
 }
-.admin-critique-form-entete,
-.admin-critique-actions {
+.admin-critique-form-entete {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -1055,7 +1024,6 @@ body.adm { background: var(--fond); }
   gap: 12px;
   margin-bottom: 22px;
 }
-.admin-critique-actions { justify-content: flex-start; margin: 22px 0 0; }
 .admin-critique-apercu-image { margin-top: 20px; }
 .admin-critique-apercu-image img {
   display: block;
@@ -1270,7 +1238,6 @@ body.adm {
 .admin-critique-bibliotheque h2 { margin-top: 6px; }
 
 .adm-formulaire { min-width: 0; }
-.adm-document { padding-top: 6px; }
 .admin-editeur,
 .admin-apercu-defilant,
 .admin-choix,
@@ -1503,14 +1470,6 @@ body.adm { min-width: 320px; }
   min-width: 0;
   padding-top: 26px;
 }
-.adm-critique-form-entete {
-  display: flex;
-  align-items: center;
-  min-height: 42px;
-  margin-bottom: 22px;
-}
-.adm-critique-form-entete h2 { margin-right: auto; }
-.adm-critique-form-entete .admin-lien + .admin-lien { margin-left: 16px; }
 .adm-critique-redaction-bloc > .adm-intertitre { margin-bottom: 14px; }
 .adm-critique-redaction-bloc > .admin-vues { margin-top: 0; }
 .admin-critique-redaction > .admin-outils {
@@ -1605,8 +1564,6 @@ body.adm { min-width: 320px; }
 
 @media (max-width: 700px) {
   .adm-critique-formulaire { padding-top: 18px; }
-  .adm-critique-form-entete { align-items: flex-start; flex-direction: column; gap: 10px; }
-  .adm-critique-form-entete .admin-lien + .admin-lien { margin-left: 0; }
   .admin-critique-redaction > .admin-outils { position: static; }
   .admin-choix { max-height: none; }
 }
