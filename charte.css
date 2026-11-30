@@ -2058,12 +2058,10 @@ footer.pied {
     text-transform: uppercase;
   }
 
-  /* Listes d'articles : sommaire numéroté, inversion au survol. */
+  /* Listes d'articles : sommaire illustré (caricatures de Daumier, domaine public), inversion au survol. */
   :root body:not(.adm) .liste:not(.liste-avenir) {
     border-top: 1px solid var(--encre);
-    counter-reset: article;
   }
-  :root body:not(.adm) .liste .article-row { counter-increment: article; }
   :root body:not(.adm) .liste .article-row > .article {
     grid-template-columns: clamp(56px, 8vw, 96px) 150px minmax(0, 1fr) auto;
     align-items: baseline;
@@ -2073,12 +2071,20 @@ footer.pied {
     transition: background var(--transition), padding var(--transition);
   }
   :root body:not(.adm) .liste .article-row > .article::before {
-    content: counter(article, decimal-leading-zero);
-    color: var(--encre);
-    font: italic 700 clamp(30px, 4vw, 46px)/.9 var(--police-titre);
-    letter-spacing: -.03em;
-    transition: color var(--transition);
+    content: "";
+    align-self: center;
+    width: 100%;
+    aspect-ratio: 1;
+    border: 1px solid var(--encre);
+    background: var(--papier) url("images/caricatures/caricature-1.jpg") center / cover no-repeat;
+    filter: grayscale(1);
   }
+  :root body:not(.adm) .liste .article-row:nth-child(7n+2) > .article::before { background-image: url("images/caricatures/caricature-2.jpg"); }
+  :root body:not(.adm) .liste .article-row:nth-child(7n+3) > .article::before { background-image: url("images/caricatures/caricature-3.jpg"); }
+  :root body:not(.adm) .liste .article-row:nth-child(7n+4) > .article::before { background-image: url("images/caricatures/caricature-4.jpg"); }
+  :root body:not(.adm) .liste .article-row:nth-child(7n+5) > .article::before { background-image: url("images/caricatures/caricature-5.jpg"); }
+  :root body:not(.adm) .liste .article-row:nth-child(7n+6) > .article::before { background-image: url("images/caricatures/caricature-6.jpg"); }
+  :root body:not(.adm) .liste .article-row:nth-child(7n) > .article::before { background-image: url("images/caricatures/caricature-7.jpg"); }
   :root body:not(.adm) .liste .article-row > .article .date {
     color: var(--gris);
     font: 500 12px/1.4 var(--police-affiche);
@@ -2259,7 +2265,7 @@ footer.pied {
     }
     :root body:not(.adm) .liste .article-row > .article::before {
       grid-row: 1 / span 2;
-      font-size: 30px;
+      align-self: start;
     }
     :root body:not(.adm) .liste .article-row > .article .date,
     :root body:not(.adm) .liste .article-row > .article .article-corps { grid-column: 2; }

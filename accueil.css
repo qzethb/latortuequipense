@@ -143,7 +143,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   4. ARTICLES À VENIR — fiches numérotées
+   4. ARTICLES À VENIR — fiches
    -------------------------------------------------------------------------- */
 :root body.page-accueil .liste-avenir {
   display: grid;
@@ -152,10 +152,8 @@
   border: 0;
   border-top: 1px solid var(--encre);
   border-left: 1px solid var(--encre);
-  counter-reset: avenir;
 }
 :root body.page-accueil .article--avenir {
-  counter-increment: avenir;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -171,12 +169,6 @@
   cursor: default;
 }
 :root body.page-accueil .article--avenir:hover { background-color: transparent; }
-:root body.page-accueil .article--avenir::before {
-  content: "N° " counter(avenir, decimal-leading-zero);
-  color: var(--encre);
-  font: 500 12px/1 var(--police-affiche);
-  letter-spacing: .16em;
-}
 :root body.page-accueil .article--avenir .date {
   order: 3;
   align-self: flex-start;
