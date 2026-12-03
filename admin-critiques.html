@@ -30,8 +30,11 @@
       <button type="button" class="adm-onglet" role="tab" id="onglet-nouvelle-critique" data-mode="nouveau" aria-selected="true" tabindex="0" aria-controls="formulaire-critique">
         <span>Rédiger</span><small>Critique</small>
       </button>
+      <button type="button" class="adm-onglet" role="tab" id="onglet-avenir-critique" data-mode="avenir" aria-selected="false" tabindex="-1" aria-controls="formulaire-critique">
+        <span>Programmer</span><small>Critique à venir</small>
+      </button>
       <button type="button" class="adm-onglet" role="tab" id="onglet-modifier-critique" data-mode="modifier" aria-selected="false" tabindex="-1" aria-controls="panneau-modifier-critiques">
-        <span>Gérer</span><small>Critiques publiées</small>
+        <span>Gérer</span><small>Critiques</small>
       </button>
     </div>
     <details class="adm-connexion" open>
@@ -66,10 +69,10 @@
         <input type="search" id="filtre-critiques" placeholder="Filtrer les critiques" autocomplete="off">
         <button type="button" id="charger-critiques">Recharger la liste</button>
       </div>
-      <h2 id="titre-bibliotheque">Critiques publiées</h2>
+      <h2 id="titre-bibliotheque">Critiques publiées et à venir</h2>
       <p id="statut-liste-critiques" class="admin-aide" role="status" aria-live="polite"></p>
       <div id="liste-critiques-admin" class="admin-articles-liste"></div>
-      <p class="admin-aide">Choisissez une critique pour la modifier ou la supprimer. L’aperçu apparaît à droite pendant la rédaction.</p>
+      <p class="admin-aide">Choisissez une critique pour la modifier ou la supprimer ; une critique « à venir » peut aussi être publiée tout de suite.</p>
     </section>
 
     <form id="formulaire-critique" class="adm-formulaire" novalidate hidden>
@@ -165,7 +168,7 @@
                     <input id="critique-soustitre" type="text" maxlength="240">
                   </label>
                   <label class="admin-champ" for="critique-date">
-                    <span>Date de publication</span>
+                    <span id="critique-date-libelle">Date de publication</span>
                     <input id="critique-date" type="date" required>
                   </label>
                   <label class="admin-champ admin-champ--large" for="critique-slug">

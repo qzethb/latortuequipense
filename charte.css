@@ -634,9 +634,7 @@ nav.pied-col { display: block; gap: 0; font-family: var(--police); font-size: in
 }
 
 body {
-  background-color: var(--fond);
-  background-image: radial-gradient(rgba(56, 38, 19, .08) .7px, transparent .8px);
-  background-size: 5px 5px;
+  background: var(--fond);
   color: var(--texte);
 }
 
@@ -1197,20 +1195,6 @@ footer.pied { border-top: 4px double var(--violet-profond); }
 
 @media print {
   .outils, .resultats { display: none; }
-}
-
-
-/* 11. ANIMATIONS
-   -------------------------------------------------------------------------- */
-@media (prefers-reduced-motion: no-preference) {
-  .intro, .liste, .suite, .billet-entete, .billet-texte { animation: monte .9s ease both; }
-  .liste, .billet-texte { animation-delay: .15s; }
-  .suite { animation-delay: .3s; }
-
-  @keyframes monte {
-    from { opacity: 0; transform: translateY(10px); }
-    to   { opacity: 1; transform: none; }
-  }
 }
 
 
@@ -1807,25 +1791,6 @@ footer.pied {
 }
 .page-accueil .accueil-edito .lecture-texte p:last-child { margin-bottom: 0; }
 
-/* Articles à venir : cartes compactes, clairement non cliquables. */
-.page-accueil .liste-avenir {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 14px;
-  border-top: 0;
-}
-.page-accueil .article--avenir {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 18px 18px 20px;
-  border: 1px dashed var(--lilas);
-  cursor: default;
-}
-.page-accueil .article--avenir:hover { background: transparent; }
-.page-accueil .article--avenir .date { letter-spacing: .12em; text-transform: uppercase; font-size: 11px; }
-.page-accueil .article--avenir h2 { font-size: clamp(18px, 2vw, 21px); line-height: 1.3; }
-
 /* Liens « Tous les articles / critiques » plus visibles. */
 .page-accueil .suite a {
   display: inline-block;
@@ -1844,7 +1809,6 @@ footer.pied {
   .page-accueil .accueil-une { padding-top: 32px; }
   .page-accueil .accueil-raccourcis a { flex: 1 1 auto; text-align: center; }
   .page-accueil .accueil-edito .lecture-texte { padding: 18px 18px 18px 16px; text-align: left; }
-  .page-accueil .liste-avenir { grid-template-columns: 1fr; }
 }
 
 /* Date de mise à jour en tête des pages d’information. */
@@ -1918,7 +1882,7 @@ footer.pied {
   }
   :root body:not(.adm) .billet-actions { text-align: left; }
 
-  /* Boutons : cadre noir, ombre décalée qui s'écrase au survol. */
+  /* Boutons : cadre noir, inversion au survol. */
   :root body:not(.adm) .billet-actions button,
   :root body:not(.adm) .report-submit,
   :root body:not(.adm) .bouton,
@@ -1933,9 +1897,9 @@ footer.pied {
     font: 500 13px/1 var(--police-affiche);
     letter-spacing: .16em;
     text-transform: uppercase;
-    box-shadow: 4px 4px 0 var(--encre);
+    box-shadow: none;
     cursor: pointer;
-    transition: transform var(--transition), box-shadow var(--transition), background var(--transition), color var(--transition);
+    transition: background var(--transition), color var(--transition);
   }
   :root body:not(.adm) .billet-actions button:hover,
   :root body:not(.adm) .report-submit:hover,
@@ -1945,8 +1909,6 @@ footer.pied {
   :root body:not(.adm) .suite a:focus-visible {
     background: var(--encre);
     color: var(--papier);
-    box-shadow: 0 0 0 var(--encre);
-    transform: translate(4px, 4px);
   }
   :root body:not(.adm) .suite { margin-top: 28px; text-align: right; }
   :root body:not(.adm) .suite a::after { content: " →"; }
@@ -2004,19 +1966,25 @@ footer.pied {
   }
 
   /* Listes d'articles : sommaire illustré (caricatures de Daumier, domaine public), inversion au survol. */
-  :root body:not(.adm) .liste:not(.liste-avenir) {
+  :root body:not(.adm) .liste {
     border-top: 1px solid var(--encre);
   }
   :root body:not(.adm) .liste .article-row > .article {
-    grid-template-columns: clamp(56px, 8vw, 96px) 150px minmax(0, 1fr) auto;
-    align-items: baseline;
-    gap: 0 24px;
+    /* Vignette | date au-dessus du titre | flèche : le titre a toute la largeur. */
+    grid-template-columns: clamp(56px, 8vw, 96px) minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 6px 24px;
     padding: 26px 12px;
     border-bottom: 1px solid var(--encre);
     transition: background var(--transition), padding var(--transition);
   }
+  :root body:not(.adm) .liste .article-row > .article .date { grid-column: 2; grid-row: 1; }
+  :root body:not(.adm) .liste .article-row > .article .article-corps { grid-column: 2; grid-row: 2; }
+  :root body:not(.adm) .liste .article-row > .article > .fleche { grid-column: 3; grid-row: 1 / span 2; align-self: center; }
   :root body:not(.adm) .liste .article-row > .article::before {
     content: "";
+    grid-column: 1;
+    grid-row: 1 / span 2;
     align-self: center;
     width: 100%;
     aspect-ratio: 1;
@@ -2089,14 +2057,6 @@ footer.pied {
     padding: 0 0 20px;
     border: 1px solid var(--encre);
     background: var(--carte);
-    transition: transform var(--transition), box-shadow var(--transition);
-  }
-  :root body:not(.adm) .accueil-critiques .critique-article:hover,
-  :root body:not(.adm) .accueil-critiques .critique-article:focus-within,
-  :root body:not(.adm) #section-critiques .critique-article:hover,
-  :root body:not(.adm) #section-critiques .critique-article:focus-within {
-    transform: translate(-4px, -4px);
-    box-shadow: 8px 8px 0 var(--encre);
   }
 
   /* Le corps se « dissout » pour que la couverture remonte en tête de carte. */
@@ -2272,7 +2232,7 @@ footer.pied {
     box-sizing: border-box;
   }
   :root body:is(.page-articles, .page-critiques):not(.adm) .recherche:focus-within {
-    box-shadow: 3px 3px 0 var(--encre);
+    box-shadow: inset 0 0 0 1px var(--encre);
   }
   :root body:is(.page-articles, .page-critiques):not(.adm) .recherche-icone {
     flex: none;
@@ -2310,7 +2270,7 @@ footer.pied {
   }
 
   /* --- La liste s'ouvre sur le seul filet épais de la page. --- */
-  :root body:is(.page-articles, .page-critiques):not(.adm) .liste:not(.liste-avenir) {
+  :root body:is(.page-articles, .page-critiques):not(.adm) .liste {
     border-top: 4px solid var(--encre);
   }
 

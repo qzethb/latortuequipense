@@ -143,49 +143,25 @@
 }
 
 /* --------------------------------------------------------------------------
-   4. ARTICLES À VENIR — fiches
+   4. À PARAÎTRE — une ligne discrète en fin de page
    -------------------------------------------------------------------------- */
-:root body.page-accueil .liste-avenir {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 0;
-  border: 0;
-  border-top: 1px solid var(--encre);
-  border-left: 1px solid var(--encre);
+:root body.page-accueil main > section.accueil-avenir {
+  margin-top: clamp(40px, 6vw, 64px);
+  padding-top: 14px;
+  border-top: 1px solid var(--filet);
+  color: var(--gris);
+  font: italic 400 15px/1.6 var(--police);
 }
-:root body.page-accueil .article--avenir {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 28px;
-  min-height: 190px;
-  padding: 20px 22px 24px;
-  border: 0;
-  border-right: 1px solid var(--encre);
-  border-bottom: 1px solid var(--encre);
-  background:
-    repeating-linear-gradient(135deg, transparent 0 7px, var(--filet) 7px 8px) top right / 54px 54px no-repeat,
-    transparent;
-  cursor: default;
-}
-:root body.page-accueil .article--avenir:hover { background-color: transparent; }
-:root body.page-accueil .article--avenir .date {
-  order: 3;
-  align-self: flex-start;
-  padding: 4px 10px;
-  border: 1px solid var(--encre);
-  color: var(--encre);
-  font: 500 11px/1 var(--police-affiche);
-  letter-spacing: .16em;
+:root body.page-accueil .accueil-avenir .avenir-libelle {
+  margin-right: .6em;
+  font: normal 500 11px/1 var(--police-affiche);
+  letter-spacing: .14em;
   text-transform: uppercase;
 }
-:root body.page-accueil .article--avenir h2 {
-  order: 2;
-  margin-top: auto;
-  color: var(--encre);
-  font: 700 clamp(21px, 2.3vw, 26px)/1.15 var(--police-titre);
-  text-wrap: balance;
-}
+:root body.page-accueil .accueil-avenir ul,
+:root body.page-accueil .accueil-avenir li { display: inline; margin: 0; padding: 0; }
+:root body.page-accueil .accueil-avenir li + li::before { content: " · "; font-style: normal; }
+:root body.page-accueil .accueil-avenir:not(:has(li)) { display: none; }
 
 /* --------------------------------------------------------------------------
    5. PIED DE PAGE
@@ -202,11 +178,6 @@
     text-align: left;
   }
   :root body.page-accueil .accueil-edito .lecture-texte::before { top: 4px; left: 16px; font-size: 64px; }
-}
-
-@media (max-width: 640px) {
-  :root body.page-accueil .liste-avenir { grid-template-columns: 1fr; }
-  :root body.page-accueil .article--avenir { min-height: 0; }
 }
 
 /* --------------------------------------------------------------------------
@@ -228,7 +199,7 @@
   }
 
   /* Le filet de la rubrique ouvre déjà la liste : pas de second filet. */
-  :root body.page-accueil #articles .liste:not(.liste-avenir) { border-top: 0; }
+  :root body.page-accueil #articles .liste { border-top: 0; }
 }
 
 /* Sans édito enregistré (site-data/edito.json absent), la rubrique disparaît ;
