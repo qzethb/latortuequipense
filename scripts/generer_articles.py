@@ -28,6 +28,7 @@ from typing import Any, Optional
 ROOT_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT_DIR / "articles-data"
 CRITIQUES_DATA_DIR = ROOT_DIR / "critiques-data"
+CRITIQUES_AVENIR_DIR = ROOT_DIR / "critiques-data-avenir"
 AVENIR_DIR = ROOT_DIR / "articles-data-avenir"
 EDITO_PATH = ROOT_DIR / "site-data" / "edito.json"
 ARTICLES_DIR = ROOT_DIR / "articles"
@@ -809,19 +810,23 @@ def generer_edito(corps: str) -> str:
     return f"\n{lignes}\n        "
 
 
-def generer_avenir(articles: list[dict[str, Any]]) -> str:
+def generer_avenir(articles: list[dict[str, Any]], critiques: list[dict[str, Any]] = ()) -> str:
+    entrees = [(article["date_obj"], echapper(article["titre"]), article) for article in articles]
+    for critique in critiques:
+        titre = f"Critique de <em>{echapper(critique['titre'])}</em>"
+        if critique["auteur"]:
+            titre += f" ({echapper(critique['auteur'])})"
+        entrees.append((critique["date_obj"], titre, critique))
+    entrees.sort(key=lambda entree: (entree[0], entree[2]["slug"]))
+
     elements = []
-    for article in articles:
-        libelle = f"Prévu le {article['date_affichee']}" if AFFICHER_DATE_AVENIR else "À venir"
-        elements.append(
-            f'''        <div class="article article--avenir">
-          <span class="date">{echapper(libelle)}</span>
-          <h2>{echapper(article["titre"])}</h2>
-        </div>'''
-        )
+    for _, titre, element in entrees:
+        if AFFICHER_DATE_AVENIR:
+            titre += f", prévu le {echapper(element['date_affichee'])}"
+        elements.append(f"          <li>{titre}</li>")
     if not elements:
-        return "\n        "
-    return "\n" + "\n".join(elements) + "\n        "
+        return "\n          "
+    return "\n" + "\n".join(elements) + "\n          "
 
 
 def generer_apercu_critique(critique: dict[str, Any]) -> str:
@@ -913,6 +918,14 @@ def main() -> None:
     avenir = [article for article in avenir if article["slug"] not in publies]
     avenir.sort(key=lambda article: (article["date_obj"], article["slug"]))
 
+    critiques_publiees = {critique["slug"] for critique in critiques}
+    critiques_avenir = []
+    for critique in charger_critiques(CRITIQUES_AVENIR_DIR):
+        if critique["slug"] in critiques_publiees:
+            print(f"Avertissement : la critique « {critique['slug']} » est déjà publiée ; l'entrée « à venir » est ignorée.")
+        else:
+            critiques_avenir.append(critique)
+
     edito = charger_edito()
 
     # On vérifie tout avant d'écrire quoi que ce soit.
@@ -942,13 +955,14 @@ def main() -> None:
         CRITIQUE_LIST_PATH,
         [generer_apercu_critique(critique) for critique in critiques],
     )
-    remplacer_entre_marqueurs(INDEX_PATH, AVENIR_START, AVENIR_END, generer_avenir(avenir))
+    remplacer_entre_marqueurs(INDEX_PATH, AVENIR_START, AVENIR_END, generer_avenir(avenir, critiques_avenir))
     if edito is not None:
         remplacer_entre_marqueurs(INDEX_PATH, EDITO_START, EDITO_END, generer_edito(edito))
     generer_sitemap(articles, critiques)
 
     print(
-        f"{len(articles)} article(s) et {len(critiques)} critique(s) généré(s), {len(avenir)} à venir ; "
+        f"{len(articles)} article(s) et {len(critiques)} critique(s) généré(s), "
+        f"{len(avenir)} article(s) et {len(critiques_avenir)} critique(s) à venir ; "
         "index.html, articles.html, critique.html et sitemap.xml mis à jour."
     )
 

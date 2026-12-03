@@ -9,6 +9,7 @@ on:
       - "articles-data/**"
       - "articles-data-avenir/**"
       - "critiques-data/**"
+      - "critiques-data-avenir/**"
       - "site-data/**"
       - "scripts/**"
   schedule:
@@ -37,7 +38,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Publier les articles à venir dont la date est atteinte
+      - name: Publier les articles et critiques à venir dont la date est atteinte
         run: python scripts/promouvoir_articles.py
 
       - name: Générer les pages, les listes, l'édito et le sitemap

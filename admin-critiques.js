@@ -13,6 +13,25 @@
     "image/webp": "webp",
   };
   const MAX_IMAGE_BYTES = 10 * 1024 * 1024;
+  const DATA_FOLDER = "critiques-data";
+  const AVENIR_FOLDER = "critiques-data-avenir";
+  const MODE_LABELS = {
+    nouveau: {
+      titre: "Nouvelle critique",
+      bouton: "Publier la critique",
+      intro: "Rédigez une critique de livre, de film ou de série. Sa page et ses aperçus seront générés après l’enregistrement.",
+    },
+    avenir: {
+      titre: "Critique à venir",
+      bouton: "Programmer la critique",
+      intro: "Programmez une critique : elle sera publiée automatiquement à la date choisie (génération quotidienne à 6 h UTC). D’ici là, son titre figure dans la ligne « À paraître » de l’accueil.",
+    },
+    modifier: {
+      titre: "Modifier ou supprimer une critique",
+      bouton: "Enregistrer les modifications",
+      intro: "Choisissez une critique pour la modifier ou la supprimer ; une critique « à venir » peut aussi être publiée tout de suite.",
+    },
+  };
   const $ = (id) => document.getElementById(id);
   const tokenInput = $("jeton");
   const rememberInput = $("memoriser");
@@ -23,6 +42,7 @@
   const authorInput = $("critique-auteur");
   const subtitleInput = $("critique-soustitre");
   const dateInput = $("critique-date");
+  const dateLabel = $("critique-date-libelle");
   const slugInput = $("critique-slug");
   const tagsChoices = $("critique-tags-choix");
   const tagsOtherInput = $("critique-tags-autres");
@@ -108,6 +128,18 @@
     changeCritiqueButton.hidden = !editingCritique;
     deleteButton.hidden = !editingCritique;
     refreshState();
+  };
+  const applyModeLabels = () => {
+    const labels = MODE_LABELS[mode];
+    heading.textContent = labels.titre;
+    intro.textContent = labels.intro;
+    if (!editing) {
+      saveButton.textContent = labels.bouton;
+      $("titre-formulaire-critique").textContent = labels.titre;
+    }
+    dateLabel.textContent = mode === "avenir" || editing?.avenir
+      ? "Date de mise en ligne (publication automatique)"
+      : "Date de publication";
   };
   const showStep = (name) => {
     stepButtons.forEach((button) => {
@@ -587,9 +619,8 @@
     slugInput.disabled = false;
     dateInput.value = todayString();
     imageInput.required = true;
-    saveButton.textContent = "Publier la critique";
     deleteButton.hidden = true;
-    $("titre-formulaire-critique").textContent = "Nouvelle critique";
+    applyModeLabels();
     setImagePreview("", "", "Aucune image sélectionnée.");
     updatePreview();
     setStatus("");
@@ -606,10 +637,7 @@
       tab.setAttribute("aria-selected", String(active));
       tab.tabIndex = active ? 0 : -1;
     });
-    heading.textContent = mode === "modifier" ? "Modifier ou supprimer une critique" : "Nouvelle critique";
-    intro.textContent = mode === "modifier"
-      ? "Choisissez une critique publiée pour la modifier ou la supprimer."
-      : "Rédigez une critique de livre, de film ou de série. Sa page et ses aperçus seront générés après l’enregistrement.";
+    applyModeLabels();
     updateFormVisibility();
     setStatus("");
     if (mode === "modifier") loadList();
@@ -631,6 +659,15 @@
     });
   });
 
+  const listFolder = async (folder) => {
+    const response = await fetch(contentsUrl(folder), { headers: headers() });
+    if (response.status === 404) return [];
+    if (!response.ok) throw new Error(await explain(response));
+    return (await response.json())
+      .filter((file) => file.type === "file" && file.name.endsWith(".json"))
+      .sort((a, b) => a.name.localeCompare(b.name, "fr"));
+  };
+
   const loadList = async () => {
     if (!token()) {
       setListStatus("Saisissez un jeton GitHub pour charger les critiques.");
@@ -639,60 +676,64 @@
     setListStatus("Chargement des critiques…");
     list.replaceChildren();
     try {
-      const response = await fetch(contentsUrl("critiques-data"), { headers: headers() });
-      if (response.status === 404) {
-        setListStatus("Aucune critique publiée pour le moment.");
-        return;
-      }
-      if (!response.ok) throw new Error(await explain(response));
-      const files = (await response.json())
-        .filter((file) => file.type === "file" && file.name.endsWith(".json"))
-        .sort((a, b) => a.name.localeCompare(b.name, "fr"));
+      const [published, upcoming] = await Promise.all([listFolder(DATA_FOLDER), listFolder(AVENIR_FOLDER)]);
+      const files = [
+        ...upcoming.map((file) => ({ name: file.name, path: file.path, avenir: true })),
+        ...published.map((file) => ({ name: file.name, path: file.path, avenir: false })),
+      ];
       if (!files.length) {
-        setListStatus("Aucune critique publiée pour le moment.");
+        setListStatus("Aucune critique pour le moment.");
         return;
       }
       files.forEach((file) => {
+        const slugName = file.name.replace(/\.json$/, "");
         const row = document.createElement("div");
         row.className = "admin-article-row";
         row.dataset.name = file.name.toLocaleLowerCase("fr");
-        const name = document.createElement("span");
+        const name = document.createElement("div");
         name.className = "admin-article-nom";
-        name.textContent = file.name.replace(/\.json$/, "");
+        const slugText = document.createElement("span");
+        slugText.textContent = slugName;
+        const badge = document.createElement("em");
+        badge.className = `admin-badge${file.avenir ? " admin-badge--avenir" : ""}`;
+        badge.textContent = file.avenir ? "À venir" : "Publiée";
+        name.append(slugText, badge);
         const actions = document.createElement("div");
         actions.className = "admin-article-actions";
-        const button = document.createElement("button");
-        button.type = "button";
-        button.textContent = "Modifier";
-        button.setAttribute("aria-label", `Modifier ${file.name.replace(/\.json$/, "")}`);
-        button.addEventListener("click", () => loadCritique(file.name));
-        const removeButton = document.createElement("button");
-        removeButton.type = "button";
-        removeButton.className = "admin-danger";
-        removeButton.textContent = "Supprimer";
-        removeButton.setAttribute("aria-label", `Supprimer ${file.name.replace(/\.json$/, "")}`);
-        removeButton.addEventListener("click", () => removeCritique(file.name));
-        actions.append(button, removeButton);
+        const addButton = (label, handler, className = "") => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.textContent = label;
+          if (className) button.className = className;
+          button.setAttribute("aria-label", `${label} : ${slugName}`);
+          button.addEventListener("click", handler);
+          actions.append(button);
+        };
+        addButton("Modifier", () => loadCritique(file));
+        if (file.avenir) addButton("Publier maintenant", () => promoteNow(file));
+        addButton("Supprimer", () => removeCritique(file), "admin-danger");
         row.append(name, actions);
         list.append(row);
       });
-      setListStatus(`${files.length} critique${files.length > 1 ? "s" : ""} dans le dépôt.`);
+      setListStatus(`${published.length} critique${published.length > 1 ? "s" : ""} publiée${published.length > 1 ? "s" : ""}, ${upcoming.length} à venir.`);
       filterInput.dispatchEvent(new Event("input"));
     } catch (error) {
       setListStatus(`Impossible de charger la liste : ${error.message}`);
     }
   };
 
-  const loadCritique = async (filename) => {
+  const loadCritique = async (entry) => {
+    const filename = entry.name;
     try {
       setStatus("Chargement de la critique…");
-      const file = await getFile(`critiques-data/${filename}`);
+      const file = await getFile(entry.path);
       const data = JSON.parse(file.text);
       if (!data || typeof data !== "object") throw new Error("fichier de critique invalide");
       editing = {
-        path: `critiques-data/${filename}`,
+        path: entry.path,
         sha: file.sha,
         image: data.image || "",
+        avenir: entry.avenir,
       };
       titleInput.value = String(data.titre || "");
       typeInput.value = String(data.type || "Livre");
@@ -713,7 +754,8 @@
       imageInput.value = "";
       imageInput.required = false;
       saveButton.textContent = "Enregistrer les modifications";
-      $("titre-formulaire-critique").textContent = `Modifier : ${titleInput.value}`;
+      $("titre-formulaire-critique").textContent = `Modifier : ${titleInput.value}${entry.avenir ? " (à venir)" : ""}`;
+      applyModeLabels();
       setImagePreview(data.image || "", titleInput.value, data.image ? "Image actuelle ; sélectionnez un nouveau fichier pour la remplacer." : "Aucune image enregistrée.");
       dirty = false;
       updateFormVisibility();
@@ -775,16 +817,21 @@
       imageInput.focus();
       return;
     }
+    const scheduling = mode === "avenir" && !editing;
+    if (scheduling && dateInput.value <= todayString()
+      && !window.confirm("Cette date est déjà atteinte : la critique sera publiée dès la prochaine génération (quelques minutes). Continuer ?")) {
+      return;
+    }
 
     busy = true;
     saveButton.disabled = true;
     deleteButton.disabled = true;
     let imageUploaded = false;
     try {
-      const dataPath = editing ? editing.path : `critiques-data/${slug}.json`;
+      const dataPath = editing ? editing.path : `${scheduling ? AVENIR_FOLDER : DATA_FOLDER}/${slug}.json`;
       let sha = editing ? editing.sha : null;
-      if (!editing && await getSha(dataPath)) {
-        throw new Error(`une critique portant l’identifiant « ${slug} » existe déjà`);
+      if (!editing && (await getSha(`${DATA_FOLDER}/${slug}.json`) || await getSha(`${AVENIR_FOLDER}/${slug}.json`))) {
+        throw new Error(`une critique portant l’identifiant « ${slug} » existe déjà (publiée ou à venir)`);
       }
 
       let image = editing ? editing.image : "";
@@ -810,7 +857,8 @@
       };
       const json = `${JSON.stringify(data, null, 2)}\n`;
       setStatus("Enregistrement de la critique sur GitHub…");
-      const savedFile = await putFile(dataPath, `${editing ? "Mise à jour" : "Publication"} de la critique ${slug}`, new TextEncoder().encode(json), sha);
+      const verb = editing ? "Mise à jour" : scheduling ? "Programmation" : "Publication";
+      const savedFile = await putFile(dataPath, `${verb} de la critique ${slug}`, new TextEncoder().encode(json), sha);
       let cleanupMessage = "";
       if (editing?.image && editing.image !== image
         && editing.image.startsWith("images-critiques/") && !editing.image.includes("..")) {
@@ -823,7 +871,9 @@
           cleanupMessage = ` L’ancienne image n’a pas pu être supprimée : ${error.message}.`;
         }
       }
-      const successMessage = `Critique enregistrée. GitHub Actions va générer la page et actualiser la liste sous quelques minutes.${cleanupMessage}`;
+      const successMessage = (scheduling || editing?.avenir
+        ? `Critique programmée dans ${AVENIR_FOLDER}/. Elle sera publiée automatiquement à partir de sa date (génération quotidienne à 6 h UTC) ; son titre apparaîtra d’ici quelques minutes dans « À paraître » sur l’accueil.`
+        : "Critique enregistrée. GitHub Actions va générer la page et actualiser la liste sous quelques minutes.") + cleanupMessage;
       if (editing) {
         editing.sha = savedFile.content.sha;
         editing.image = image;
@@ -846,9 +896,40 @@
     }
   };
 
-  const removeCritique = async (filename = "") => {
+  const promoteNow = async (entry) => {
     if (busy) return;
-    const fromLibrary = Boolean(filename);
+    const slug = entry.name.replace(/\.json$/, "");
+    if (!token()) {
+      setListStatus("Saisissez un jeton GitHub pour publier cette critique.");
+      tokenInput.focus();
+      return;
+    }
+    if (!window.confirm(`Publier « ${slug} » maintenant ?\n\nSa date sera remplacée par celle d’aujourd’hui.`)) return;
+    busy = true;
+    setListStatus(`Publication de ${slug}…`);
+    try {
+      const target = `${DATA_FOLDER}/${entry.name}`;
+      if (await getSha(target)) throw new Error(`une critique « ${slug} » est déjà publiée`);
+      const file = await getFile(entry.path);
+      const data = JSON.parse(file.text);
+      data.date = todayString();
+      await putFile(target, `Publication de la critique ${slug}`, new TextEncoder().encode(`${JSON.stringify(data, null, 2)}\n`));
+      await deleteFile(entry.path, file.sha, `Retrait de ${slug} des critiques à venir`);
+      if (editing?.path === entry.path) resetForm();
+      busy = false;
+      await loadList();
+      setListStatus(`« ${slug} » publiée ; GitHub Actions génère sa page (1 à 2 minutes). ${listStatus.textContent}`);
+    } catch (error) {
+      setListStatus(`Publication impossible : ${error.message}.`);
+    } finally {
+      busy = false;
+    }
+  };
+
+  const removeCritique = async (entry = null) => {
+    if (busy) return;
+    const fromLibrary = Boolean(entry);
+    const filename = entry ? entry.name : "";
     if (!token()) {
       const message = "Saisissez un jeton GitHub pour supprimer cette critique.";
       if (fromLibrary) setListStatus(message);
@@ -861,11 +942,11 @@
     let title = titleInput.value.trim();
     try {
       if (fromLibrary) {
-        const file = await getFile(`critiques-data/${filename}`);
+        const file = await getFile(entry.path);
         const data = JSON.parse(file.text);
         if (!data || typeof data !== "object") throw new Error("fichier de critique invalide");
         target = {
-          path: `critiques-data/${filename}`,
+          path: entry.path,
           sha: file.sha,
           image: typeof data.image === "string" ? data.image : "",
         };
@@ -954,7 +1035,7 @@
     resetForm();
   });
   $("charger-critiques").addEventListener("click", loadList);
-  deleteButton.addEventListener("click", removeCritique);
+  deleteButton.addEventListener("click", () => removeCritique());
   filterInput.addEventListener("input", () => {
     const query = filterInput.value.trim().toLocaleLowerCase("fr");
     list.querySelectorAll(".admin-article-row").forEach((row) => {
