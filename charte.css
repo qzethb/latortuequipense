@@ -1998,6 +1998,14 @@ footer.pied {
   :root body:not(.adm) .liste .article-row:nth-child(7n+5) > .article::before { background-image: url("images/caricatures/caricature-5.jpg"); }
   :root body:not(.adm) .liste .article-row:nth-child(7n+6) > .article::before { background-image: url("images/caricatures/caricature-6.jpg"); }
   :root body:not(.adm) .liste .article-row:nth-child(7n) > .article::before { background-image: url("images/caricatures/caricature-7.jpg"); }
+  /* Caricature propre à chaque article (attribuée par scripts/generer_articles.py) : prioritaire sur la rotation ci-dessus. */
+  :root body:not(.adm) .liste .article-row > .article[data-caricature="1"]::before { background-image: url("images/caricatures/caricature-1.jpg"); }
+  :root body:not(.adm) .liste .article-row > .article[data-caricature="2"]::before { background-image: url("images/caricatures/caricature-2.jpg"); }
+  :root body:not(.adm) .liste .article-row > .article[data-caricature="3"]::before { background-image: url("images/caricatures/caricature-3.jpg"); }
+  :root body:not(.adm) .liste .article-row > .article[data-caricature="4"]::before { background-image: url("images/caricatures/caricature-4.jpg"); }
+  :root body:not(.adm) .liste .article-row > .article[data-caricature="5"]::before { background-image: url("images/caricatures/caricature-5.jpg"); }
+  :root body:not(.adm) .liste .article-row > .article[data-caricature="6"]::before { background-image: url("images/caricatures/caricature-6.jpg"); }
+  :root body:not(.adm) .liste .article-row > .article[data-caricature="7"]::before { background-image: url("images/caricatures/caricature-7.jpg"); }
   :root body:not(.adm) .liste .article-row > .article .date {
     color: var(--gris);
     font: 500 12px/1.4 var(--police-affiche);

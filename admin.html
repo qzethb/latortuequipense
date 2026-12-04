@@ -155,7 +155,7 @@
               </div>
               <details class="adm-aide-details">
                 <summary>Aide à la rédaction</summary>
-                <p class="admin-aide">Rédigez ou collez votre texte dans la zone ; un clic droit ouvre le menu d’édition complet. L’image est insérée à l’endroit du curseur. Pour chacune, renseignez une description détaillée (texte alternatif) et, si utile, une légende. Les images PNG, JPEG, GIF et WebP jusqu’à 10 Mo chacune seront ajoutées au dépôt.</p>
+                <p class="admin-aide">Rédigez ou collez votre texte dans la zone ; un clic droit ouvre le menu d’édition complet. L’image est insérée à l’endroit du curseur. Pour chacune, renseignez une description détaillée (texte alternatif) et, si utile, une légende. Les images PNG, JPEG, GIF et WebP jusqu’à 10 Mo chacune seront ajoutées au dépôt. L’illustration de l’article dans les listes, Google Actualités, Discover et les partages est sa caricature de Daumier, attribuée automatiquement (voir l’étape « Informations »).</p>
               </details>
               <div id="corps" class="admin-editeur" contenteditable="true" role="textbox" aria-label="Corps de l’article" aria-multiline="true" data-placeholder="Commencez à rédiger votre article…"></div>
 
@@ -244,12 +244,12 @@
                 <label class="admin-champ admin-champ--large">
                   <span>Titre SEO (facultatif)</span>
                   <input id="meta-title" name="meta_title" type="text" maxlength="180">
-                  <small>Utilisé dans l’onglet et les partages. Par défaut : le titre de l’article suivi de « — La Tortue ».</small>
+                  <small>Utilisé dans l’onglet, Google Actualités, Discover et les partages. Par défaut : le titre de l’article (suivi de « — La Tortue » dans l’onglet).</small>
                 </label>
                 <label class="admin-champ admin-champ--large">
                   <span>Méta-description SEO (facultative)</span>
                   <textarea id="meta-description" name="meta_description" rows="3" maxlength="320"></textarea>
-                  <small>Résumé destiné aux moteurs de recherche et aux aperçus de partage. Par défaut : la description courte ci-dessus.</small>
+                  <small>Résumé destiné aux moteurs de recherche, à Google Actualités, au flux RSS et aux aperçus de partage. Par défaut : la description courte ci-dessus.</small>
                 </label>
               </div>
             </section>
@@ -308,6 +308,20 @@
                 <span id="serp-titre-compte"></span>
                 <span id="serp-desc-compte"></span>
               </p>
+            </div>
+            <div class="admin-apercu-bloc">
+              <h2 class="admin-apercu-titre">Dans Google Actualités et Discover</h2>
+              <div class="admin-discover" aria-label="Aperçu dans Google Actualités et Discover">
+                <div class="admin-discover-image" id="discover-image"></div>
+                <div class="admin-discover-texte">
+                  <p class="admin-discover-source"><img src="favicon/favicon.svg" alt="" width="16" height="16"><span>La Tortue</span><span id="discover-date"></span></p>
+                  <p class="admin-discover-titre" id="discover-titre"></p>
+                </div>
+              </div>
+              <p class="admin-serp-compteurs">
+                <span id="discover-conseil"></span>
+              </p>
+              <small class="admin-aide">L’illustration est la caricature de Daumier propre à l’article, la même que sur sa carte dans les listes ; elle est fixée à la publication et ne change plus ensuite. Le titre est le titre SEO s’il est rempli, sinon le titre de l’article. Les mêmes éléments servent aux partages sur les réseaux sociaux.</small>
             </div>
           </aside>
         </div>

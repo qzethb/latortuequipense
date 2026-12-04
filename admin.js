@@ -422,6 +422,43 @@
     else delete element.dataset.etat;
   };
 
+  /* ---------- Illustration pour Google Actualités / Discover ---------- */
+  // Chaque article a sa caricature de Daumier, attribuée une fois pour toutes par scripts/generer_articles.py
+  // (fichier caricatures.json) : elle illustre sa carte et sert d'image dans Google Actualités et Discover.
+  let caricatures = null;
+  fetch("caricatures.json", { cache: "no-store" })
+    .then((response) => (response.ok ? response.json() : null))
+    .then((data) => { caricatures = data; renderDiscoverImage(); })
+    .catch(() => {});
+
+  // Caricature de l'article en cours ; « prevue » : article pas encore publié (il recevra la suivante).
+  const currentCaricature = () => {
+    if (!caricatures) return null;
+    const known = editing?.kind === "article" ? caricatures.articles?.[editing.slug] : undefined;
+    if (known) return { numero: known, prevue: false };
+    return caricatures.prochaine ? { numero: caricatures.prochaine, prevue: true } : null;
+  };
+
+  function renderDiscoverImage() {
+    const frame = $("discover-image");
+    const advice = $("discover-conseil");
+    const caricature = mode === "edito" ? null : currentCaricature();
+    if (!caricature) {
+      frame.replaceChildren(Object.assign(document.createElement("span"), {
+        textContent: "Caricature attribuée automatiquement à la publication.",
+      }));
+      advice.textContent = "";
+      return;
+    }
+    const src = `images/caricatures/caricature-${caricature.numero}.jpg`;
+    if (frame.querySelector("img")?.getAttribute("src") !== src) {
+      frame.replaceChildren(Object.assign(document.createElement("img"), { src, alt: "" }));
+    }
+    advice.textContent = caricature.prevue
+      ? `Caricature n° ${caricature.numero} : celle que recevra le prochain article publié.`
+      : `Caricature n° ${caricature.numero} : celle de cet article.`;
+  }
+
   function updateMeta() {
     const title = $("titre").value.trim();
     const subtitle = $("soustitre").value.trim();
@@ -457,6 +494,11 @@
     setPlaceholderText($("serp-desc"), truncate(seoDescription, SEO_DESCRIPTION_MAX), "La description s’affichera ici.");
     setCounter($("serp-titre-compte"), "Titre", seoTitle.length, SEO_TITLE_MAX);
     setCounter($("serp-desc-compte"), "Description", seoDescription.length, SEO_DESCRIPTION_MAX);
+
+    // Google Actualités et Discover (mêmes règles que scripts/generer_articles.py)
+    setPlaceholderText($("discover-titre"), metaTitle || title, "Titre de l’article");
+    $("discover-date").textContent = dateText ? ` · ${dateText}` : "";
+    renderDiscoverImage();
 
     // Statistiques du texte et estimation du temps de lecture
     const minutes = readingMinutes();

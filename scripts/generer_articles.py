@@ -37,7 +37,24 @@ INDEX_PATH = ROOT_DIR / "index.html"
 LIST_PATH = ROOT_DIR / "articles.html"
 CRITIQUE_LIST_PATH = ROOT_DIR / "critique.html"
 SITEMAP_PATH = ROOT_DIR / "sitemap.xml"
+# Sitemap au format Google Actualités : seuls les articles des 2 derniers jours y figurent (règle de Google).
+SITEMAP_ACTUALITES_PATH = ROOT_DIR / "sitemap-actualites.xml"
+FLUX_RSS_PATH = ROOT_DIR / "flux.xml"
 DOMAINE_SITE = "https://latortuequipense.fr"
+NOM_PUBLICATION = "La Tortue"
+DESCRIPTION_PUBLICATION = (
+    "Journal en ligne d’analyse de l’actualité au prisme des sciences humaines et sociales."
+)
+LOGO_PUBLICATION = f"{DOMAINE_SITE}/favicon/web-app-manifest-512x512.png"
+JOURS_SITEMAP_ACTUALITES = 2
+# Chaque article a sa caricature de Daumier (images/caricatures/caricature-N.jpg), fixée une fois pour toutes :
+# elle illustre sa carte dans les listes et sert d'image dans Google Actualités, Discover et les partages.
+NOMBRE_CARICATURES = 7
+# Décalage choisi pour que les articles existants gardent la caricature qu'ils affichaient déjà.
+DECALAGE_CARICATURES = 4
+CARICATURES_PATH = ROOT_DIR / "caricatures.json"
+PRESSE_START = "<!-- PRESSE_DEBUT -->"
+PRESSE_END = "<!-- PRESSE_FIN -->"
 # Pages de articles/ en ligne mais pas encore publiées : elles restent hors du sitemap.
 PAGES_HORS_SITEMAP = {"test"}
 
@@ -490,6 +507,178 @@ def contient_formules(corps: str) -> bool:
     return bool(re.search(r"\\\(|\\\[|\$\$", corps))
 
 
+def numero_caricature(rang_chronologique: int) -> int:
+    """Numéro (1 à 7) de la caricature d'un article ; rang 0 = l'article le plus ancien.
+
+    Le rang ne dépend que des articles plus anciens : publier un nouvel article ne change
+    jamais la caricature des précédents.
+    """
+    return (DECALAGE_CARICATURES - rang_chronologique) % NOMBRE_CARICATURES + 1
+
+
+def image_caricature(numero: int) -> str:
+    return f"{DOMAINE_SITE}/images/caricatures/caricature-{numero}.jpg"
+
+
+def attribuer_caricatures(tous_articles: list[dict[str, Any]]) -> dict[str, int]:
+    """Associe à chaque slug sa caricature, de l'article le plus ancien au plus récent."""
+    ordre = sorted(tous_articles, key=lambda article: (article["date_obj"], article["slug"]))
+    return {article["slug"]: numero_caricature(rang) for rang, article in enumerate(ordre)}
+
+
+def appliquer_caricatures_aux_listes(chemin: Path, caricatures: dict[str, int]) -> None:
+    """Ajoute data-caricature="N" à chaque carte d'article (générée ou écrite à la main)."""
+    contenu = lire(chemin)
+
+    def remplacer(correspondance: re.Match) -> str:
+        balise = re.sub(r'\s+data-caricature="\d+"', "", correspondance.group(0))
+        slug = correspondance.group("slug")
+        if slug not in caricatures:
+            return balise
+        return balise[:-1] + f' data-caricature="{caricatures[slug]}">'
+
+    nouveau = re.sub(
+        r'<a class="article" href="articles/(?P<slug>[a-z0-9-]+)\.html"[^>]*>', remplacer, contenu
+    )
+    if nouveau != contenu:
+        with chemin.open("w", encoding="utf-8", newline="") as fichier:
+            fichier.write(nouveau)
+
+
+def balises_presse(article: dict[str, Any]) -> str:
+    """Balises lues par Google Actualités, Discover et les réseaux sociaux.
+
+    `article` contient : slug, titre, description, date_obj, image (URL absolue),
+    et éventuellement titre_partage et motscles.
+    """
+    url = f"{DOMAINE_SITE}/articles/{article['slug']}.html"
+    titre_partage = article.get("titre_partage") or article["titre"]
+    date_iso = article["date_obj"].isoformat()
+    donnees = {
+        "@context": "https://schema.org",
+        "@type": "NewsArticle",
+        "headline": article["titre"][:110],
+        "description": article["description"],
+        "image": [article["image"]],
+        "datePublished": date_iso,
+        "dateModified": date_iso,
+        "inLanguage": "fr-FR",
+        "isAccessibleForFree": True,
+        "mainEntityOfPage": {"@type": "WebPage", "@id": url},
+        "url": url,
+        "author": {
+            "@type": "Organization",
+            "name": NOM_PUBLICATION,
+            "url": f"{DOMAINE_SITE}/a-propos.html",
+        },
+        "publisher": {
+            "@type": "NewsMediaOrganization",
+            "name": NOM_PUBLICATION,
+            "url": f"{DOMAINE_SITE}/",
+            "logo": {"@type": "ImageObject", "url": LOGO_PUBLICATION, "width": 512, "height": 512},
+        },
+    }
+    if article.get("motscles"):
+        donnees["keywords"] = list(article["motscles"])
+    structured_data = json.dumps(donnees, ensure_ascii=False).replace("</", "<\\/")
+    return f"""
+<link rel="canonical" href="{echapper(url)}">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="alternate" type="application/rss+xml" title="{NOM_PUBLICATION}" href="{DOMAINE_SITE}/flux.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="{NOM_PUBLICATION}">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="{echapper(titre_partage)}">
+<meta property="og:description" content="{echapper(article["description"])}">
+<meta property="og:url" content="{echapper(url)}">
+<meta property="og:image" content="{echapper(article["image"])}">
+<meta property="article:published_time" content="{date_iso}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{echapper(titre_partage)}">
+<meta name="twitter:description" content="{echapper(article["description"])}">
+<meta name="twitter:image" content="{echapper(article["image"])}">
+<script type="application/ld+json">{structured_data}</script>
+"""
+
+
+class LecteurArticleManuel(HTMLParser):
+    """Relève le titre, la description, la date et la première image d'une page écrite à la main."""
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.titre = ""
+        self.description = ""
+        self.date = ""
+        self.dans_h1 = False
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, Optional[str]]]) -> None:
+        attributs = {cle: valeur or "" for cle, valeur in attrs}
+        if tag == "h1" and not self.titre:
+            self.dans_h1 = True
+        elif tag == "meta" and attributs.get("name") == "description" and not self.description:
+            self.description = attributs.get("content", "")
+        elif tag == "time" and not self.date:
+            self.date = attributs.get("datetime", "")
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "h1":
+            self.dans_h1 = False
+
+    def handle_data(self, data: str) -> None:
+        if self.dans_h1:
+            self.titre += data
+
+
+def charger_articles_manuels(slugs_generes: set[str]) -> list[dict[str, Any]]:
+    """Articles écrits à la main dans articles/ (hors pages générées, de test ou sans date)."""
+    if not ARTICLES_DIR.exists():
+        return []
+    articles = []
+    for page in sorted(ARTICLES_DIR.glob("*.html")):
+        if page.stem in slugs_generes or page.stem in PAGES_HORS_SITEMAP:
+            continue
+        contenu = lire(page)
+        if MARQUEUR_GENERE in contenu[:600]:
+            continue
+        lecteur = LecteurArticleManuel()
+        lecteur.feed(contenu)
+        titre = re.sub(r"\s+", " ", lecteur.titre).strip()
+        try:
+            date_article = date.fromisoformat(lecteur.date[:10])
+        except ValueError:
+            continue  # page en préparation : pas de date, pas d'article de presse
+        if not titre:
+            continue
+        articles.append({
+            "slug": page.stem,
+            "titre": titre,
+            "description": lecteur.description.strip() or titre,
+            "date_obj": date_article,
+            "chemin": page,
+        })
+    return articles
+
+
+def mettre_a_jour_balises_presse(article: dict[str, Any]) -> None:
+    """Ajoute (ou rafraîchit) les balises de presse d'une page écrite à la main, juste avant </head>."""
+    chemin = article["chemin"]
+    contenu = lire(chemin)
+    fin_de_ligne = "\r\n" if "\r\n" in contenu else "\n"
+    if contenu.count(PRESSE_START) != 1 or contenu.count(PRESSE_END) != 1:
+        if "</head>" not in contenu:
+            print(f"Avertissement : pas de </head> dans {chemin.name} ; balises de presse non ajoutées.")
+            return
+        contenu = contenu.replace(
+            "</head>", f"{PRESSE_START}{PRESSE_END}{fin_de_ligne}</head>", 1
+        )
+    debut = contenu.index(PRESSE_START) + len(PRESSE_START)
+    bloc = balises_presse(article).replace("\n", fin_de_ligne)
+    nouveau = contenu[:debut] + bloc + contenu[contenu.index(PRESSE_END):]
+    if nouveau != lire(chemin):
+        with chemin.open("w", encoding="utf-8", newline="") as fichier:
+            fichier.write(nouveau)
+
+
 def generer_page_article(article: dict[str, Any]) -> None:
     titre = echapper(article["titre"])
     meta_title = echapper(article["meta_title"] or f'{article["titre"]} — La Tortue')
@@ -517,17 +706,15 @@ def generer_page_article(article: dict[str, Any]) -> None:
         if re.search(r"<figure\b", article["corps"], re.IGNORECASE) else ""
     )
     formule_assets = KATEX_ASSETS if contient_formules(article["corps"]) else ""
-    structured_data = json.dumps(
-        {
-            "@context": "https://schema.org",
-            "@type": "Article",
-            "headline": article["titre"],
-            "description": meta_description_brute,
-            "datePublished": date_iso,
-            "mainEntityOfPage": f"{DOMAINE_SITE}/articles/{article['slug']}.html",
-        },
-        ensure_ascii=False,
-    ).replace("</", "<\\/")
+    presse = balises_presse({
+        "slug": article["slug"],
+        "titre": article["titre"],
+        "titre_partage": article["meta_title"] or article["titre"],
+        "description": meta_description_brute,
+        "date_obj": article["date_obj"],
+        "image": article["image"],
+        "motscles": article["motscles"],
+    }).strip("\n")
 
     html_content = f"""<!DOCTYPE html>
 {MARQUEUR_GENERE}
@@ -543,20 +730,12 @@ def generer_page_article(article: dict[str, Any]) -> None:
 <link rel="stylesheet" href="../charte.css">
 <script src="../menu.js" defer></script>
 <link rel="stylesheet" href="../article.css">
-{figure_script}{formule_assets}<link rel="canonical" href="{DOMAINE_SITE}/articles/{slug}.html">
-<meta property="og:type" content="article">
-<meta property="og:title" content="{meta_title}">
-<meta property="og:description" content="{meta_description}">
-<meta property="og:url" content="{DOMAINE_SITE}/articles/{slug}.html">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="{meta_title}">
-<meta name="twitter:description" content="{meta_description}">
+{figure_script}{formule_assets}{presse}
 <link rel="icon" type="image/png" href="../favicon/favicon-96x96.png" sizes="96x96">
 <link rel="icon" type="image/svg+xml" href="../favicon/favicon.svg">
 <link rel="shortcut icon" href="../favicon/favicon.ico">
 <link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png">
 <link rel="manifest" href="../favicon/site.webmanifest">
-<script type="application/ld+json">{structured_data}</script>
 </head>
 <body class="page-article">
   <div class="progression" aria-hidden="true"></div>
@@ -889,10 +1068,21 @@ def generer_sitemap(articles: list[dict[str, Any]], critiques: list[dict[str, An
         )
 
     slugs_generes = {article["slug"] for article in articles}
+    dates_manuelles = {
+        article["slug"]: article["date_obj"].isoformat()
+        for article in charger_articles_manuels(slugs_generes)
+    }
     if ARTICLES_DIR.exists():
         for page in sorted(ARTICLES_DIR.glob("*.html")):
             if page.stem not in slugs_generes and page.stem not in PAGES_HORS_SITEMAP:
-                url_elements.append(f"  <url>\n    <loc>{DOMAINE_SITE}/articles/{echapper(page.stem)}.html</loc>\n  </url>")
+                lastmod = (
+                    f"\n    <lastmod>{dates_manuelles[page.stem]}</lastmod>"
+                    if page.stem in dates_manuelles else ""
+                )
+                url_elements.append(
+                    f"  <url>\n    <loc>{DOMAINE_SITE}/articles/{echapper(page.stem)}.html</loc>"
+                    f"{lastmod}\n  </url>"
+                )
 
     corps_sitemap = "\n".join(url_elements)
     sitemap_content = f"""<?xml version="1.0" encoding="UTF-8"?>
@@ -901,6 +1091,85 @@ def generer_sitemap(articles: list[dict[str, Any]], critiques: list[dict[str, An
 </urlset>
 """
     ecrire(SITEMAP_PATH, sitemap_content)
+
+
+def generer_sitemap_actualites(tous_articles: list[dict[str, Any]], aujourd_hui: date) -> None:
+    """Sitemap Google Actualités : uniquement les articles publiés ces 2 derniers jours.
+
+    Google n'y lit que les articles récents ; un sitemap vide entre deux publications est normal.
+    """
+    elements = []
+    for article in tous_articles:
+        age = (aujourd_hui - article["date_obj"]).days
+        if not 0 <= age < JOURS_SITEMAP_ACTUALITES:
+            continue
+        elements.append(f"""  <url>
+    <loc>{DOMAINE_SITE}/articles/{echapper(article["slug"])}.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>{NOM_PUBLICATION}</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>{article["date_obj"].isoformat()}</news:publication_date>
+      <news:title>{echapper(article["titre"])}</news:title>
+    </news:news>
+  </url>""")
+    corps = ("\n".join(elements) + "\n") if elements else ""
+    ecrire(SITEMAP_ACTUALITES_PATH, f"""<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
+{corps}</urlset>
+""")
+
+
+def date_rfc822(jour: date) -> str:
+    jours = ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
+    mois = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
+    return f"{jours[jour.weekday()]}, {jour.day:02d} {mois[jour.month - 1]} {jour.year} 06:00:00 +0000"
+
+
+def generer_flux_rss(tous_articles: list[dict[str, Any]]) -> None:
+    """Flux RSS des articles : utilisé par Google Publisher Center, Discover et les lecteurs de flux."""
+    items = []
+    for article in tous_articles[:50]:
+        url = f"{DOMAINE_SITE}/articles/{echapper(article['slug'])}.html"
+        items.append(f"""    <item>
+      <title>{echapper(article["titre"])}</title>
+      <link>{url}</link>
+      <guid isPermaLink="true">{url}</guid>
+      <pubDate>{date_rfc822(article["date_obj"])}</pubDate>
+      <description>{echapper(article["description"])}</description>
+      <media:content url="{echapper(article["image"])}" medium="image"/>
+    </item>""")
+    derniere = date_rfc822(tous_articles[0]["date_obj"]) if tous_articles else date_rfc822(date.today())
+    ecrire(FLUX_RSS_PATH, f"""<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
+  <channel>
+    <title>{NOM_PUBLICATION}</title>
+    <link>{DOMAINE_SITE}/</link>
+    <description>{echapper(DESCRIPTION_PUBLICATION)}</description>
+    <language>fr-FR</language>
+    <lastBuildDate>{derniere}</lastBuildDate>
+    <atom:link href="{DOMAINE_SITE}/flux.xml" rel="self" type="application/rss+xml"/>
+    <image>
+      <url>{LOGO_PUBLICATION}</url>
+      <title>{NOM_PUBLICATION}</title>
+      <link>{DOMAINE_SITE}/</link>
+    </image>
+{chr(10).join(items)}
+  </channel>
+</rss>
+""")
+
+
+def ecrire_caricatures(caricatures: dict[str, int]) -> None:
+    """Fichier lu par l'administration pour afficher la caricature d'un article (et celle du prochain)."""
+    contenu = {
+        "nombre": NOMBRE_CARICATURES,
+        "prochaine": numero_caricature(len(caricatures)),
+        "articles": dict(sorted(caricatures.items())),
+    }
+    ecrire(CARICATURES_PATH, json.dumps(contenu, ensure_ascii=False, indent=2) + "\n")
 
 
 def main() -> None:
@@ -934,6 +1203,12 @@ def main() -> None:
     verifier_marqueurs(LIST_PATH)
     verifier_marqueurs(CRITIQUE_LIST_PATH)
 
+    # Caricature fixe de chaque article (pages générées et écrites à la main) : image de l'article.
+    articles_manuels = charger_articles_manuels(publies)
+    caricatures = attribuer_caricatures(articles + articles_manuels)
+    for article in articles + articles_manuels:
+        article["image"] = image_caricature(caricatures[article["slug"]])
+
     for article in articles:
         generer_page_article(article)
     supprimer_pages_orphelines(publies)
@@ -955,10 +1230,25 @@ def main() -> None:
         CRITIQUE_LIST_PATH,
         [generer_apercu_critique(critique) for critique in critiques],
     )
+    appliquer_caricatures_aux_listes(INDEX_PATH, caricatures)
+    appliquer_caricatures_aux_listes(LIST_PATH, caricatures)
     remplacer_entre_marqueurs(INDEX_PATH, AVENIR_START, AVENIR_END, generer_avenir(avenir, critiques_avenir))
     if edito is not None:
         remplacer_entre_marqueurs(INDEX_PATH, EDITO_START, EDITO_END, generer_edito(edito))
     generer_sitemap(articles, critiques)
+
+    # Google Actualités / Discover : balises des pages écrites à la main, sitemap d'actualités et flux RSS.
+    for article in articles_manuels:
+        mettre_a_jour_balises_presse(article)
+    tous_articles = [
+        {**article, "description": article["meta_description"] or article["description"]}
+        for article in articles
+    ] + articles_manuels
+    tous_articles.sort(key=lambda article: article["slug"])
+    tous_articles.sort(key=lambda article: article["date_obj"], reverse=True)
+    generer_sitemap_actualites(tous_articles, date.today())
+    generer_flux_rss(tous_articles)
+    ecrire_caricatures(caricatures)
 
     print(
         f"{len(articles)} article(s) et {len(critiques)} critique(s) généré(s), "
