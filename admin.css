@@ -759,6 +759,39 @@ body.adm { background: var(--fond); }
 .admin-serp-compteurs [data-etat="long"] { color: var(--danger); }
 .admin-serp-compteurs [data-etat="ok"] { color: var(--succes); }
 
+/* Aperçu Google Actualités / Discover : grande image 16:9, source puis titre */
+.admin-discover {
+  max-width: 420px;
+  overflow: hidden;
+  border: 1px solid var(--lilas);
+  border-radius: var(--adm-rayon, 12px);
+  background: var(--surface);
+  font-family: Arial, Helvetica, sans-serif;
+}
+.admin-discover-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 16 / 9;
+  background: var(--lilas);
+  color: var(--texte-doux);
+  font-size: 13px;
+  font-style: italic;
+  text-align: center;
+}
+.admin-discover-image img { width: 100%; height: 100%; object-fit: cover; }
+.admin-discover-texte { padding: 12px 14px 14px; }
+.admin-discover-texte p { margin: 0; overflow-wrap: anywhere; }
+.admin-discover-source {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--texte-doux);
+  font-size: 12px;
+}
+.admin-discover-titre { margin-top: 6px !important; color: var(--texte); font-size: 17px; line-height: 1.35; }
+.admin-discover .is-vide { color: var(--texte-doux); font-style: italic; }
+
 @media (min-width: 1100px) {
   .adm-infos { grid-template-columns: minmax(0, 1fr) minmax(300px, 420px); gap: 48px; }
   .adm-infos-apercus { position: sticky; top: calc(var(--adm-barre-h) + 20px); align-self: start; }

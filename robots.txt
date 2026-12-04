@@ -5,3 +5,4 @@ Allow: /
 
 # Emplacement du plan du site XML
 Sitemap: https://latortuequipense.fr/sitemap.xml
+Sitemap: https://latortuequipense.fr/sitemap-actualites.xml

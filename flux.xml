@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
+  <channel>
+    <title>La Tortue</title>
+    <link>https://latortuequipense.fr/</link>
+    <description>Journal en ligne d’analyse de l’actualité au prisme des sciences humaines et sociales.</description>
+    <language>fr-FR</language>
+    <lastBuildDate>Thu, 29 Oct 2026 06:00:00 +0000</lastBuildDate>
+    <atom:link href="https://latortuequipense.fr/flux.xml" rel="self" type="application/rss+xml"/>
+    <image>
+      <url>https://latortuequipense.fr/favicon/web-app-manifest-512x512.png</url>
+      <title>La Tortue</title>
+      <link>https://latortuequipense.fr/</link>
+    </image>
+    <item>
+      <title>Le grand retour de la peine de mort en spectacle aux États-Unis</title>
+      <link>https://latortuequipense.fr/articles/peine-de-mort-usa.html</link>
+      <guid isPermaLink="true">https://latortuequipense.fr/articles/peine-de-mort-usa.html</guid>
+      <pubDate>Thu, 29 Oct 2026 06:00:00 +0000</pubDate>
+      <description>Analyse du projet d&#x27;exécution publique de Nidal Hassan aux États-Unis : vers une redéfinition sécuritaire de l&#x27;État et du spectacle punitif ?</description>
+      <media:content url="https://latortuequipense.fr/images/caricatures/caricature-1.jpg" medium="image"/>
+    </item>
+    <item>
+      <title>Littérature &amp; Politique sur Internet : étude de cas du Hussard</title>
+      <link>https://latortuequipense.fr/articles/le-hussard.html</link>
+      <guid isPermaLink="true">https://latortuequipense.fr/articles/le-hussard.html</guid>
+      <pubDate>Fri, 23 Oct 2026 06:00:00 +0000</pubDate>
+      <description>Le Hussard se présente comme une chaîne de vulgarisation littéraire. Que révèlent ses titres polémiques ? Une analyse de réseaux explore les mécanismes à l’œuvre.</description>
+      <media:content url="https://latortuequipense.fr/images/caricatures/caricature-2.jpg" medium="image"/>
+    </item>
+    <item>
+      <title>Thélyson Orélien, un scandale littéraire ? Une analyse statistique</title>
+      <link>https://latortuequipense.fr/articles/thelyson-orelien.html</link>
+      <guid isPermaLink="true">https://latortuequipense.fr/articles/thelyson-orelien.html</guid>
+      <pubDate>Mon, 12 Oct 2026 06:00:00 +0000</pubDate>
+      <description>Dans cet article, nous verrons comment le livre de Thélyson Orélien a pu se retrouver parmi la sélection du Goncourt</description>
+      <media:content url="https://latortuequipense.fr/images/caricatures/caricature-3.jpg" medium="image"/>
+    </item>
+    <item>
+      <title>Revendications lycéennes et traitement médiatique : une lutte asymétrique</title>
+      <link>https://latortuequipense.fr/articles/manifestations-lyceennes.html</link>
+      <guid isPermaLink="true">https://latortuequipense.fr/articles/manifestations-lyceennes.html</guid>
+      <pubDate>Sat, 10 Oct 2026 06:00:00 +0000</pubDate>
+      <description>Retour sur la façon dont a été traité le mouvement lycéen aux informations nationales</description>
+      <media:content url="https://latortuequipense.fr/images/caricatures/caricature-4.jpg" medium="image"/>
+    </item>
+    <item>
+      <title>Aujourd&#x27;hui, quels sont les privilèges ?</title>
+      <link>https://latortuequipense.fr/articles/le-masque-du-merite.html</link>
+      <guid isPermaLink="true">https://latortuequipense.fr/articles/le-masque-du-merite.html</guid>
+      <pubDate>Fri, 09 Oct 2026 06:00:00 +0000</pubDate>
+      <description>Jamais les inégalités ont atteint un tel niveau en France, mais les mobilisations échouent toutes les unes après les autres... Pourquoi ?</description>
+      <media:content url="https://latortuequipense.fr/images/caricatures/caricature-5.jpg" medium="image"/>
+    </item>
+  </channel>
+</rss>
