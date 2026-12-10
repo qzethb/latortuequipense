@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#1c1b19">
+  <title>Expression, le journal</title>
+  <link rel="icon" type="image/png" href="icone.png">
+  <link rel="stylesheet" href="liseuse.css">
+</head>
+<body>
+  <header>
+    <h1>Expression</h1>
+    <span id="titre-numero"></span>
+    <select id="choix-numero" aria-label="Choisir un numéro" hidden></select>
+    <span class="espace"></span>
+    <button type="button" id="son" aria-pressed="true">Son</button>
+    <button type="button" id="zoom">Agrandir</button>
+    <button type="button" id="plein-ecran" hidden>Plein écran</button>
+    <a id="telecharger" download>PDF</a>
+  </header>
+
+  <main id="scene">
+    <div id="livre"></div>
+    <p id="message" role="status">Chargement…</p>
+    <noscript><p>La liseuse a besoin de JavaScript.</p></noscript>
+  </main>
+
+  <footer>
+    <button type="button" id="precedent" aria-label="Page précédente">&#8249;</button>
+    <input type="range" id="curseur" min="1" max="1" value="1" aria-label="Aller à la page">
+    <output id="compteur" aria-live="polite"></output>
+    <button type="button" id="suivant" aria-label="Page suivante">&#8250;</button>
+  </footer>
+
+  <dialog id="loupe" aria-label="Page agrandie">
+    <button type="button" id="fermer-loupe">Fermer</button>
+    <div id="loupe-pages"></div>
+  </dialog>
+
+  <script src="son.js"></script>
+  <script src="feuille.js"></script>
+  <script src="liseuse.js"></script>
+</body>
+</html>
