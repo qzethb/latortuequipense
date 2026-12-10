@@ -112,6 +112,10 @@ footer button { font-size: 1.6rem; line-height: 1; padding: 4px 18px 8px; }
   padding: 0 8px 24px;
 }
 #loupe::backdrop { background: #1c1b19; }
+/* Glisser le doigt change de page : le navigateur ne doit pas l'interpréter
+   comme un « retour en arrière ». */
+#loupe { overscroll-behavior: contain; }
+#loupe:not(:has(img.grand)) { touch-action: pan-y pinch-zoom; }
 #fermer-loupe { position: sticky; top: 10px; left: 100%; background: #1c1b19; margin-bottom: 20px; }
 #loupe img { display: block; width: min(100%, 1000px); height: auto; margin: 0 auto 12px; background: #fff; cursor: zoom-in; }
 #loupe img.grand { width: max(220%, 1000px); max-width: 1400px; cursor: zoom-out; }

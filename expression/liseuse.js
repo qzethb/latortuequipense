@@ -309,12 +309,59 @@ function brancherGestes() {
   scene.addEventListener("pointercancel", () => lacher(true));
 }
 
-function ouvrirLoupe() {
+function remplirLoupe() {
   $("loupe-pages").replaceChildren(
     ...pagesVisibles().map((n) => creerFace(n, "").firstChild)
   );
+  loupe.scrollTo(0, 0);
+}
+
+function ouvrirLoupe() {
+  remplirLoupe();
   loupe.showModal();
-  loupe.scrollTop = 0;
+  loupe.scrollTo(0, 0);
+}
+
+// Changer de page sans quitter la vue agrandie.
+function feuilleter(sens) {
+  const cible = voisine(sens);
+  if (!changeDeVue(page, cible)) return;
+  aller(cible, false);
+  remplirLoupe();
+  Son.jouer();
+}
+
+// Glissement du doigt sur la page agrandie. Si la page dépasse de l'écran, le
+// doigt la fait d'abord défiler : on ne change de page qu'une fois au bord.
+function brancherLoupe() {
+  let depart = null;
+  loupe.addEventListener("touchstart", (e) => {
+    const doigt = e.touches[0];
+    depart = e.touches.length === 1 && (window.visualViewport?.scale ?? 1) <= 1.05
+      ? {
+          x: doigt.clientX,
+          y: doigt.clientY,
+          bordGauche: loupe.scrollLeft <= 2,
+          bordDroit: loupe.scrollLeft + loupe.clientWidth >= loupe.scrollWidth - 2,
+        }
+      : null;
+  }, { passive: true });
+  loupe.addEventListener("touchcancel", () => (depart = null));
+  loupe.addEventListener("touchend", (e) => {
+    if (!depart) return;
+    const dx = e.changedTouches[0].clientX - depart.x;
+    const dy = e.changedTouches[0].clientY - depart.y;
+    const { bordGauche, bordDroit } = depart;
+    depart = null;
+    if (Math.abs(dx) < 50 || Math.abs(dx) < 1.5 * Math.abs(dy)) return;
+    if (dx < 0 ? bordDroit : bordGauche) feuilleter(dx < 0 ? 1 : -1);
+  });
+  loupe.addEventListener("keydown", (e) => {
+    // Page plus large que l'écran : les flèches servent à la faire défiler.
+    if (loupe.scrollWidth > loupe.clientWidth + 2) return;
+    if (e.key === "ArrowRight") feuilleter(1);
+    else if (e.key === "ArrowLeft") feuilleter(-1);
+  });
 }
 
 function brancherCommandes() {
@@ -363,6 +410,7 @@ function brancherCommandes() {
     feuille.toile.addEventListener("webglcontextlost", () => location.reload());
   }
   brancherGestes();
+  brancherLoupe();
 
   const boutonSon = $("son");
   boutonSon.setAttribute("aria-pressed", Son.actif);
