@@ -75,7 +75,7 @@ function tranche(n, cote) {
     ombres.push(`${cote * (2 * i - 1)}px ${i}px 0 -0.5px #d9d5cc`);
     ombres.push(`${cote * 2 * i}px ${i}px 0 -0.5px #8f8b83`);
   }
-  ombres.push("0 18px 40px rgb(0 0 0 / 0.55)", "0 3px 10px rgb(0 0 0 / 0.35)");
+  ombres.push("0 6px 16px rgb(0 0 0 / 0.25)", "0 2px 6px rgb(0 0 0 / 0.2)");
   return ombres.join(", ");
 }
 

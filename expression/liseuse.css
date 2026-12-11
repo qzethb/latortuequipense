@@ -1,3 +1,6 @@
+/* Charte d’Expression : rouge, vague blanche cernée de noir, pastilles blanches. */
+:root { --rouge: #fe3231; --noir: #111; --blanc: #fff; --vague: 38px; }
+
 * { box-sizing: border-box; margin: 0; padding: 0; }
 [hidden] { display: none !important; }
 
@@ -9,9 +12,9 @@ body {
   height: 100vh;
   height: 100dvh;
   overflow: hidden;
-  background: radial-gradient(ellipse at 50% 42%, #38342e, #1c1b19 62%, #141311);
-  color: #f4f1ea;
-  font: 15px/1.4 Georgia, "Times New Roman", serif;
+  background: var(--rouge);
+  color: var(--noir);
+  font: 15px/1.4 Alice, Georgia, serif;
 }
 
 header, footer {
@@ -21,10 +24,12 @@ header, footer {
   padding: 10px 16px;
 }
 
-h1 { font-size: 1.35rem; letter-spacing: -0.02em; }
-#titre { border: 0; padding: 4px 0; font-weight: bold; }
-#titre:hover { background: transparent !important; }
-#titre::after { content: "+"; margin-left: 0.35em; font-weight: normal; opacity: 0.6; }
+h1 { font-size: 1.35rem; }
+h2 { font-family: Vidaloka, Georgia, serif; font-weight: normal; }
+#titre { display: inline-flex; align-items: center; border: 0; border-radius: 4px; padding: 4px 0; }
+#titre img { display: block; width: auto; height: 36px; }
+#titre:hover:not(:disabled) { border: 0; }
+#titre::after { content: "+"; margin-left: 0.35em; }
 #titre[aria-expanded="true"]::after { content: "\2212"; }
 
 /* Présentation : se déploie par-dessus le livre, sans le déplacer. */
@@ -38,10 +43,10 @@ header { position: relative; }
   z-index: 5;
   max-width: 28rem;
   padding: 16px 18px;
-  background: #f4f1ea;
-  color: #1c1b19;
-  border-radius: 6px;
-  box-shadow: 0 14px 40px rgb(0 0 0 / 0.55);
+  background: var(--blanc);
+  border: 3px solid var(--noir);
+  border-radius: 14px;
+  box-shadow: 0 14px 40px rgb(0 0 0 / 0.3);
   font-size: 1.05rem;
   line-height: 1.55;
   animation: deployer 0.25s ease;
@@ -54,10 +59,10 @@ header { position: relative; }
   max-height: calc(100% - 24px);
   margin: auto;
   padding: 18px;
-  border: 1px solid #55514a;
-  border-radius: 8px;
-  background: #1c1b19;
-  color: #f4f1ea;
+  border: 3px solid var(--noir);
+  border-radius: 14px;
+  background: var(--rouge);
+  color: var(--noir);
   overflow: auto;
 }
 #numeros::backdrop { background: rgb(0 0 0 / 0.7); }
@@ -65,24 +70,25 @@ header { position: relative; }
 #liste-numeros { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 20px; list-style: none; }
 #liste-numeros a { display: block; color: inherit; text-align: center; text-decoration: none; }
 #liste-numeros img { display: block; width: 100%; height: auto; margin-bottom: 8px; background: #fff; outline: 3px solid transparent; outline-offset: 2px; }
-#liste-numeros a:hover img { outline-color: #55514a; }
-#liste-numeros a[aria-current="page"] img { outline-color: #f4f1ea; }
+#liste-numeros a:hover img { outline-color: var(--blanc); }
+#liste-numeros a[aria-current="page"] img { outline-color: var(--noir); }
 .espace { flex: 1; }
 
 button, header a {
   font: inherit;
   color: inherit;
-  background: transparent;
-  border: 1px solid #55514a;
-  border-radius: 4px;
-  padding: 6px 12px;
+  background: var(--blanc);
+  border: 2px solid var(--blanc);
+  border-radius: 10px;
+  padding: 5px 12px;
   text-decoration: none;
   cursor: pointer;
   white-space: nowrap;
 }
-button:hover:not(:disabled), header a:hover { background: #35322d; }
+button:hover:not(:disabled), header a:hover { border-color: var(--noir); }
+#titre { background: transparent; }
 button:disabled { opacity: 0.3; cursor: default; }
-:focus-visible { outline: 2px solid #f4f1ea; outline-offset: 2px; }
+:focus-visible { outline: 3px solid var(--noir); outline-offset: 2px; }
 
 main {
   flex: 1;
@@ -138,9 +144,26 @@ main {
 
 #son[aria-pressed="false"] { text-decoration: line-through; opacity: 0.55; }
 
-footer { justify-content: center; padding-bottom: max(10px, env(safe-area-inset-bottom)); }
-footer button { font-size: 1.6rem; line-height: 1; padding: 4px 18px 8px; }
-#curseur { width: min(420px, 100%); min-width: 0; accent-color: #f4f1ea; }
+footer {
+  position: relative;
+  justify-content: center;
+  margin-top: var(--vague);
+  padding-bottom: max(10px, env(safe-area-inset-bottom));
+  background: var(--blanc);
+}
+/* La vague de la charte, au-dessus des commandes. */
+footer::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% - 1px);
+  height: var(--vague);
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40' preserveAspectRatio='none'%3E%3Cpath d='M0 30C5 14 11 5 19 5C42 5 74 20 100 32V40H0Z' fill='%23fff'/%3E%3Cpath d='M0 30C5 14 11 5 19 5C42 5 74 20 100 32' fill='none' stroke='%23111' stroke-width='6' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+footer button { font-size: 1.6rem; line-height: 1; padding: 3px 18px 7px; border-color: var(--noir); }
+#curseur { width: min(420px, 100%); min-width: 0; accent-color: var(--rouge); }
 #compteur { min-width: 5.5em; text-align: center; white-space: nowrap; }
 
 #loupe {
@@ -149,21 +172,23 @@ footer button { font-size: 1.6rem; line-height: 1; padding: 4px 18px 8px; }
   max-width: 100%;
   max-height: 100%;
   border: 0;
-  background: #1c1b19;
-  color: #f4f1ea;
+  background: var(--rouge);
+  color: var(--noir);
   overflow: auto;
   padding: 0 8px 24px;
 }
-#loupe::backdrop { background: #1c1b19; }
+#loupe::backdrop { background: var(--rouge); }
 /* Glisser le doigt change de page : le navigateur ne doit pas l'interpréter
    comme un « retour en arrière ». */
 #loupe { overscroll-behavior: contain; }
 #loupe:not(:has(img.grand)) { touch-action: pan-y pinch-zoom; }
-#fermer-loupe { position: sticky; top: 10px; left: 100%; background: #1c1b19; margin-bottom: 20px; }
+#fermer-loupe { position: sticky; top: 10px; left: 100%; margin-bottom: 20px; }
 #loupe img { display: block; width: min(100%, 1000px); height: auto; margin: 0 auto 12px; background: #fff; cursor: zoom-in; }
 #loupe img.grand { width: max(220%, 1000px); max-width: 1400px; cursor: zoom-out; }
 
 @media (max-width: 560px) {
+  :root { --vague: 24px; }
+  #titre img { height: 30px; }
   header { gap: 8px; padding: 8px 10px; }
   #presentation { font-size: 1rem; }
   main { margin: 0 6px; }
