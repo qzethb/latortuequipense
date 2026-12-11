@@ -2494,37 +2494,59 @@ footer.pied {
    APPLICATION (PWA) : boutons « Installer » et « Notifications »
    ======================================================================== */
 
+/* Les boutons reprennent le bouton standard du site (comme « S'inscrire »). */
 .pwa-bouton {
-  display: inline;
   margin: 0;
-  padding: 0 0 2px;
-  border: 0;
-  background: linear-gradient(var(--violet), var(--violet)) 0 100% / 0 1px no-repeat;
-  color: var(--texte-doux);
-  font: inherit;
-  text-align: left;
+  padding: 10px 18px;
+  border: 1px solid var(--violet);
+  border-radius: 0;
+  background: transparent;
+  color: var(--violet);
+  font-family: var(--police-ui);
+  font-weight: 500;
+  font-size: var(--t-micro);
+  line-height: 1;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  text-align: center;
   cursor: pointer;
-  transition: color var(--transition), background-size var(--transition);
+  transition: background var(--transition), color var(--transition);
 }
 .pwa-bouton:hover,
-.pwa-bouton:focus-visible { color: var(--violet); background-size: 100% 1px; }
+.pwa-bouton:focus-visible { background: var(--violet); color: var(--texte-sur-accent); }
 .pwa-bouton:disabled { opacity: .6; cursor: progress; }
+:root body:not(.adm) .pwa-bouton {
+  display: inline-block;
+  border-color: var(--encre);
+  background: var(--carte);
+  color: var(--encre);
+  font: 500 13px/1 var(--police-affiche);
+  box-shadow: none;
+}
+:root body:not(.adm) .pwa-bouton:hover,
+:root body:not(.adm) .pwa-bouton:focus-visible { background: var(--encre); color: var(--papier); }
 .pwa-bouton[hidden],
-.pwa-item[hidden],
 .pwa-commande[hidden],
+.pwa-rangee[hidden],
 .pwa-bloc[hidden] { display: none; }
 
 .pwa-statut {
-  margin: 6px 0 0;
-  max-width: 38ch;
-  font-size: 12px;
+  margin: 8px 0 0;
+  max-width: 46ch;
+  font-size: 13px;
   line-height: 1.5;
   color: var(--texte-doux);
 }
 .pwa-statut:empty { display: none; }
 
-/* Dans le pied de page, les boutons ont la taille des liens voisins. */
-.pied .pwa-bouton { font-size: 12px; overflow-wrap: anywhere; }
+/* Rangée de boutons : les boutons côte à côte, les messages sur leur propre ligne. */
+.pwa-rangee { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px; }
+.pwa-commande:not([hidden]) { display: contents; }
+.pwa-rangee .pwa-statut { flex-basis: 100%; margin: 0; }
+
+/* Pied de page : centrée, entre les colonnes et le copyright. */
+.pwa-rangee--pied { justify-content: center; margin: 0 0 44px; }
+.pwa-rangee--pied .pwa-statut { text-align: center; max-width: none; }
 
 /* Bloc complet de la page Newsletter. */
 .pwa-bloc {
@@ -2533,20 +2555,8 @@ footer.pied {
   border-top: 1px solid var(--lilas);
 }
 .pwa-bloc h2 { margin: 0 0 14px; }
-.pwa-commande + .pwa-commande { margin-top: 14px; }
-.pwa-bloc .pwa-bouton {
-  padding: 7px 14px;
-  border: 1px solid var(--violet);
-  background: transparent;
-  color: var(--violet);
-  font-family: var(--police-ui);
-  font-weight: 600;
-  font-size: var(--t-petit);
-  transition: background var(--transition), color var(--transition);
-}
-.pwa-bloc .pwa-bouton:hover,
-.pwa-bloc .pwa-bouton:focus-visible { background: var(--violet); color: var(--texte-sur-accent); }
-.pwa-bloc .pwa-statut { font-size: var(--t-petit); max-width: 60ch; }
+.pwa-rangee--bloc { margin-top: 18px; }
+.pwa-bloc .pwa-statut { max-width: 60ch; }
 
 /* Fenêtre « Quelle application installer ? » : une tuile par application, à ses couleurs. */
 .pwa-fenetre {

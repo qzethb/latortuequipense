@@ -260,7 +260,9 @@
     // La Tortue est déjà installée : Expression reste alors proposée.
     const peutInstaller = invitation || surIphone || "onbeforeinstallprompt" in window;
     if (installee() || !peutInstaller) return regler(commande, "");
-    return regler(commande, "Installer une application");
+    commande.bouton.title = "Installer une application";
+    commande.bouton.setAttribute("aria-haspopup", "dialog");
+    return regler(commande, "Installer");
   }
 
   function afficher() {
@@ -268,6 +270,8 @@
       if (commande.type === "notifications") afficherNotifications(commande);
       else afficherInstallation(commande);
     }
+    // Une rangée sans aucun bouton ni message ne doit laisser aucun vide.
+    for (const rangee of rangees) rangee.hidden = !rangee.querySelector(".pwa-commande:not([hidden])");
   }
 
   async function cliquer(commande) {
@@ -296,25 +300,32 @@
     }
   }
 
-  function monter() {
-    // Petit lien discret dans le pied de page, sur toutes les pages qui en ont un.
-    const liste = document.querySelector('.pied nav[aria-label="Newsletter"] ul');
-    if (liste) {
-      for (const type of ["notifications", "installation"]) {
-        const element = document.createElement("li");
-        liste.append(element);
-        creerCommande(type, element, false);
-      }
+  // Chaque rangée regroupe les deux boutons (notifications, installation) à un endroit de la page.
+  const rangees = [];
+
+  function creerRangee(parent, avant, classe) {
+    const rangee = document.createElement("div");
+    rangee.className = `pwa-rangee ${classe}`;
+    rangee.hidden = true;
+    parent.insertBefore(rangee, avant || null);
+    for (const type of ["notifications", "installation"]) {
+      const element = document.createElement("div");
+      element.className = "pwa-commande";
+      rangee.append(element);
+      creerCommande(type, element, classe === "pwa-rangee--bloc");
     }
+    rangees.push(rangee);
+    return rangee;
+  }
+
+  function monter() {
+    // Pied de page : une rangée de deux boutons, entre les colonnes et la mention de copyright.
+    const pied = document.querySelector("footer.pied");
+    if (pied) creerRangee(pied, pied.querySelector(".pied-copy"), "pwa-rangee--pied");
     // Bloc d'explication complet, sur la page Newsletter.
     const bloc = document.getElementById("notifications-pwa");
     if (bloc) {
-      for (const type of ["notifications", "installation"]) {
-        const element = document.createElement("div");
-        element.className = "pwa-commande";
-        bloc.append(element);
-        creerCommande(type, element, true);
-      }
+      creerRangee(bloc, null, "pwa-rangee--bloc");
       bloc.hidden = false;
     }
   }
