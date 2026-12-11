@@ -1,0 +1,5 @@
+# Dépendances et secrets : ne jamais publier
+node_modules/
+notifications/secrets/
+.claude/
+__pycache__/

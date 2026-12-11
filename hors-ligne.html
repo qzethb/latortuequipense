@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Hors connexion — La Tortue</title>
+  <meta name="description" content="Vous n’êtes pas connecté à Internet. Les pages déjà lues restent disponibles.">
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&amp;family=Oswald:wght@400;500;600&amp;family=Playfair+Display:wght@500;700;800&amp;display=swap">
+  <link rel="stylesheet" href="/charte.css">
+  <link rel="stylesheet" href="/report.css">
+  <script src="/menu.js" defer></script>
+  <link rel="icon" type="image/png" href="/favicon/favicon-96x96.png" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="/favicon/favicon.svg">
+  <link rel="shortcut icon" href="/favicon/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="/favicon/site.webmanifest">
+</head>
+<body>
+  <div class="page page--lecture page-hors-ligne">
+    <header>
+      <a class="marque" href="/index.html">
+        <img class="logo" src="/logo.svg" alt="La Tortue">
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navigation-principale">
+        <span class="menu-toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+      <nav id="navigation-principale" class="navigation" aria-label="Navigation principale">
+        <a href="/articles.html">Articles</a>
+        <a href="/critique.html">Critiques</a>
+        <a href="/a-propos.html">À propos</a>
+      </nav>
+    </header>
+
+    <main>
+      <div class="billet-entete">
+        <h1>Hors connexion</h1>
+        <div class="ornement"></div>
+      </div>
+
+      <div class="billet-texte">
+        <p>Cette page n’est pas disponible sans connexion Internet. Vérifiez votre réseau, puis <a class="lien" href="" id="reessayer">réessayez</a>.</p>
+
+        <section id="pages-disponibles" hidden>
+          <h2>Disponibles hors connexion</h2>
+          <p>Ces pages ont déjà été lues sur cet appareil :</p>
+          <ul id="liste-hors-ligne"></ul>
+        </section>
+      </div>
+    </main>
+
+    <footer class="pied">
+      <div class="pied-colonnes">
+        <nav class="pied-col" aria-label="Plan du site">
+          <h2>Plan du site</h2>
+          <ul>
+            <li><a href="/index.html">Accueil</a></li>
+            <li><a href="/articles.html">Articles</a></li>
+            <li><a href="/critique.html">Critiques</a></li>
+            <li><a href="/a-propos.html">À propos</a></li>
+          </ul>
+        </nav>
+        <nav class="pied-col" aria-label="Informations">
+          <h2>Informations</h2>
+          <ul>
+            <li><a href="/confidentialite.html">Politique de confidentialité</a></li>
+            <li><a href="/accessibilite.html">Déclaration d’accessibilité</a></li>
+            <li><a href="/mentions-legales.html">Mentions légales</a></li>
+            <li><a href="/charte-utilisation-IA.html">Charte d’utilisation de l’IA</a></li>
+          </ul>
+        </nav>
+        <nav class="pied-col" aria-label="Newsletter">
+          <h2>Newsletter</h2>
+          <ul><li><a href="/newsletter.html">S’abonner</a></li></ul>
+        </nav>
+      </div>
+      <p class="pied-copy">© 2026 La Tortue</p>
+    </footer>
+  </div>
+
+  <script>
+    // Liste les articles et critiques déjà gardés en mémoire sur cet appareil.
+    (async () => {
+      document.getElementById("reessayer").addEventListener("click", (evenement) => {
+        evenement.preventDefault();
+        window.location.reload();
+      });
+      // Dès que la connexion revient, on recharge la page que le lecteur voulait ouvrir.
+      window.addEventListener("online", () => window.location.reload());
+
+      if (!("caches" in window)) return;
+      try {
+        const noms = (await caches.keys()).filter((nom) => nom.startsWith("tortue-pages-"));
+        const pages = [];
+        for (const nom of noms) {
+          const cache = await caches.open(nom);
+          for (const requete of await cache.keys()) {
+            const chemin = new URL(requete.url).pathname;
+            if (!/^\/(articles|critiques)\/[^/]+\.html$/.test(chemin)) continue;
+            const reponse = await cache.match(requete);
+            if (!reponse) continue;
+            const document_ = new DOMParser().parseFromString(await reponse.text(), "text/html");
+            const titre = (document_.querySelector("h1") || document_.querySelector("title"))?.textContent.replace(/\s+/g, " ").trim();
+            if (titre) pages.push({ chemin, titre });
+          }
+        }
+        if (!pages.length) return;
+        const liste = document.getElementById("liste-hors-ligne");
+        for (const { chemin, titre } of pages) {
+          const element = document.createElement("li");
+          const lien = document.createElement("a");
+          lien.className = "lien";
+          lien.href = chemin;
+          lien.textContent = titre;
+          element.append(lien);
+          liste.append(element);
+        }
+        document.getElementById("pages-disponibles").hidden = false;
+      } catch (erreur) {
+        console.warn("Impossible de lister les pages disponibles hors connexion.", erreur);
+      }
+    })();
+  </script>
+</body>
+</html>

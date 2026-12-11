@@ -54,7 +54,7 @@
       <p>Le respect de la vie privée et la protection des données personnelles sont une priorité. Cette politique vous informe des données traitées lors de votre navigation, lors de l’envoi d’un signalement et lors de votre éventuelle inscription à la newsletter.</p>
 
       <h2>2. Formulaires</h2>
-      <p>Ce site est un site statique, sans base de données ni espace membre : aucun profilage ni analyse automatisée de vos habitudes de navigation n’est effectué.</p>
+      <p>Ce site est un site statique, sans espace membre : aucun profilage ni analyse automatisée de vos habitudes de navigation n’est effectué. La seule liste que le site conserve est celle des appareils abonnés aux notifications, décrite à la rubrique 4.</p>
       <p>Les deux formulaires du site s’appuient sur le service tiers <strong>FormSubmit</strong> (<a href="https://formsubmit.app" rel="noopener">formsubmit.app</a>), qui agit comme sous-traitant : il transmet par courriel au responsable de la publication les informations saisies.</p>
       <ul>
         <li><strong>Signaler un problème :</strong> seuls le type de signalement et votre description sont transmis. Aucun nom ni aucune adresse électronique ne vous sont demandés ; évitez d’indiquer des informations personnelles dans la description.</li>
@@ -68,10 +68,18 @@
         <li>Ce site ne dépose <strong>aucun cookie</strong> (ni cookie technique, ni cookie publicitaire, ni cookie tiers).</li>
         <li>La fréquentation du site est mesurée avec <strong>GoatCounter</strong>, un outil qui n’utilise ni cookie ni stockage dans votre navigateur (voir ci-dessous).</li>
       </ul>
-      <p>Seules vos préférences d’affichage et de lecture sont enregistrées dans le stockage local de votre navigateur, afin d’être conservées lors de vos prochaines visites : le choix entre le mode clair et le mode sombre et, dans la liseuse de journal, l’activation ou non du bruit des pages. Ces préférences restent sur votre appareil et ne sont jamais transmises au site ; vous pouvez les effacer depuis les réglages de votre navigateur. Elles sont strictement nécessaires au service que vous avez demandé et ne requièrent donc pas de consentement.</p>
+      <p>Hormis ce qui concerne les notifications (rubrique 4), seules vos préférences d’affichage et de lecture sont enregistrées dans le stockage local de votre navigateur, afin d’être conservées lors de vos prochaines visites : le choix entre le mode clair et le mode sombre et, dans la liseuse de journal, l’activation ou non du bruit des pages. Ces préférences restent sur votre appareil et ne sont jamais transmises au site ; vous pouvez les effacer depuis les réglages de votre navigateur. Elles sont strictement nécessaires au service que vous avez demandé et ne requièrent donc pas de consentement.</p>
       <p><strong>Mesure d’audience.</strong> Afin de connaître le nombre de visites et les pages les plus lues, le site utilise <a href="https://www.goatcounter.com" rel="noopener">GoatCounter</a>. Sont comptabilisés : la page consultée, la page de provenance, le navigateur, le système d’exploitation, la largeur de l’écran, la langue et le pays approximatif. L’adresse IP et l’identifiant du navigateur servent à ne pas compter plusieurs fois une même visite : ils sont conservés en mémoire pendant 8 heures au plus et ne sont pas enregistrés. Les statistiques sont hébergées en Allemagne et en Finlande. Ce traitement repose sur l’intérêt légitime à connaître la fréquentation du site. Pour en savoir plus, consultez la <a href="https://www.goatcounter.com/help/privacy" rel="noopener">politique de confidentialité de GoatCounter</a>.</p>
 
-      <h2>4. Ressources chargées depuis des services tiers</h2>
+      <h2 id="notifications">4. Application et notifications</h2>
+      <p>Le site peut être installé comme une application et, si vous le souhaitez, vous prévenir de chaque nouvelle publication par une notification. Ces deux fonctions sont facultatives.</p>
+      <ul>
+        <li><strong>Lecture hors connexion :</strong> votre navigateur garde sur votre appareil une copie des pages que vous avez lues, des feuilles de style et des polices. Ces copies ne sont pas transmises au site et s’effacent avec les données de navigation.</li>
+        <li><strong>Notifications :</strong> elles ne sont activées que si vous cliquez sur « Activer les notifications », puis acceptez la demande de votre navigateur. Aucun nom ni aucune adresse électronique ne sont demandés. Pour pouvoir vous écrire, le site enregistre l’adresse technique de l’abonnement fournie par votre navigateur (propre à votre appareil et à ce site), les deux clés de chiffrement qui l’accompagnent et la date d’inscription. Ces données sont conservées sur le service <strong>Cloudflare</strong> (Workers KV), jusqu’à ce que vous désactiviez les notifications ou que votre navigateur indique que l’abonnement n’existe plus. Elles ne servent qu’à envoyer les notifications de l’application concernée : le site enregistre aussi, avec chaque abonnement, s’il vient de La Tortue ou d’Expression (le journal), afin de ne vous envoyer que les notifications de l’application où vous les avez activées. Votre navigateur retient aussi, dans son stockage local, la date de la dernière synchronisation de votre abonnement.</li>
+      </ul>
+      <p>Les notifications transitent par le service de notification de votre navigateur ou de votre système (Google pour Chrome et Android, Mozilla pour Firefox, Apple pour Safari, Microsoft pour Edge), qui reçoit à cette occasion des informations techniques, dont votre adresse IP, selon sa propre politique de confidentialité. Vous pouvez à tout moment désactiver les notifications avec le bouton « Désactiver les notifications » (en bas des pages et sur la page <a href="newsletter.html">Newsletter</a>, ou le bouton « Notifications » du journal Expression) ou dans les réglages de votre navigateur : votre abonnement est alors supprimé de notre liste.</p>
+
+      <h2>5. Ressources chargées depuis des services tiers</h2>
       <p>Pour afficher correctement les pages, votre navigateur télécharge certaines ressources hébergées par des tiers. Comme pour toute connexion à un serveur, ces services reçoivent alors techniquement votre adresse IP et des informations sur votre navigateur :</p>
       <ul>
         <li><strong>Google Fonts</strong> (Google LLC) : les polices de caractères du site, chargées sur la plupart des pages. Voir la <a href="https://policies.google.com/privacy?hl=fr" rel="noopener">politique de confidentialité de Google</a>.</li>
@@ -79,15 +87,15 @@
       </ul>
       <p>Aucun de ces services ne dépose de cookie par l’intermédiaire de ce site.</p>
 
-      <h2>5. Journaux d’accès et hébergement</h2>
+      <h2>6. Journaux d’accès et hébergement</h2>
       <p>Le site est hébergé par la société GitHub, Inc. (via le service GitHub Pages). Lors de votre navigation, l’infrastructure technique de l’hébergeur peut enregistrer de manière automatisée des journaux d’accès serveur (logs comprenant notamment l'adresse IP, le type de navigateur et la date de la requête).</p>
       <p>Ces journaux sont gérés directement et exclusivement par l’hébergeur pour des motifs strictement techniques et de sécurité réseau. Pour en savoir plus sur la gestion des données par l’hébergeur, vous pouvez consulter la <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-privacy-statement">déclaration de confidentialité de GitHub</a>.</p>
 
-      <h2>6. Vos droits (RGPD)</h2>
+      <h2>7. Vos droits (RGPD)</h2>
       <p>Pour les données que vous transmettez via les formulaires du site (notamment l’adresse e-mail fournie lors de l’inscription à la newsletter), vous disposez conformément au RGPD et à la loi « Informatique et Libertés » de droits d’accès, de rectification et d’effacement. Vous pouvez les exercer en contactant le responsable de la publication.</p>
       <p>Si vous souhaitez exercer un droit ou poser une question relative au fonctionnement du site, vous pouvez contacter le responsable de la publication à l’adresse indiquée dans la rubrique <a href="a-propos.html#contact">Contact</a>. Vous pouvez également adresser une réclamation à la <a href="https://www.cnil.fr/fr/plaintes" rel="noopener">CNIL</a>.</p>
 
-      <h2>7. Évolution de la politique</h2>
+      <h2>8. Évolution de la politique</h2>
       <p>Dans l’hypothèse où les fonctionnalités du site viendraient à évoluer (par exemple en intégrant de nouveaux services), la présente politique de confidentialité sera mise à jour au préalable pour refléter ces changements de manière transparente.</p>
 
     </div>

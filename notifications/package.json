@@ -1,0 +1,13 @@
+{
+  "name": "tortue-notifications",
+  "private": true,
+  "type": "module",
+  "description": "Notifications push de La Tortue : Worker Cloudflare (abonnements) et script d'envoi lancé par GitHub Actions.",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test tests/"
+  },
+  "dependencies": {
+    "web-push": "^3.6.7"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "id": "/expression/",
+  "name": "Expression, le journal",
+  "short_name": "Expression",
+  "description": "Expression, le journal : lisez les numéros en ligne, même sans connexion.",
+  "lang": "fr",
+  "dir": "ltr",
+  "start_url": "/expression/",
+  "scope": "/expression/",
+  "display": "standalone",
+  "categories": ["news", "magazines"],
+  "theme_color": "#fe3231",
+  "background_color": "#fe3231",
+  "icons": [
+    { "src": "/expression/icones/icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/expression/icones/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/expression/icones/icone-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/expression/icones/icone-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
