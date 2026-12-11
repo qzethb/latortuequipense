@@ -31,7 +31,7 @@ const PRECACHE = [
 
 // Jamais mis en cache : l'administration (toujours à jour), l'API des notifications
 // et les fichiers lourds (PDF, sons, vidéos).
-const EXCLUS = /^\/(admin\.html|admin-app\/|api\/)|^\/expression\/(numeros|sons)\/|\.(pdf|mp3|m4a|ogg|wav|mp4|webm|zip)$/i;
+const EXCLUS = /^\/(admin\.html|admin-app\/|moderation\.(html|js|css)|api\/)|^\/expression\/(numeros|sons)\/|\.(pdf|mp3|m4a|ogg|wav|mp4|webm|zip)$/i;
 
 self.addEventListener("install", (event) => {
   event.waitUntil((async () => {

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Modération des commentaires — La Tortue</title>
+<link rel="icon" type="image/svg+xml" href="favicon/favicon.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&amp;family=Playfair+Display:wght@500;700;800&amp;display=swap">
+<link rel="stylesheet" href="admin-app/admin.css">
+<link rel="stylesheet" href="moderation.css">
+<script src="moderation.js" defer></script>
+</head>
+<body class="moderation">
+<main class="moderation-cadre">
+  <header class="barre-action">
+    <h1>Modération des commentaires</h1>
+    <a class="bouton" href="admin.html">Administration</a>
+    <a class="bouton" href="index.html">Le site</a>
+  </header>
+
+  <form id="connexion-moderation" class="bloc formulaire" autocomplete="off">
+    <h2>Connexion</h2>
+    <label class="champ">
+      <span>Clé de modération</span>
+      <input id="cle" type="password" autocomplete="off" spellcheck="false" required>
+      <small>La clé La Tortue modère les commentaires de La Tortue et d’Expression. La clé Expression ne montre que ceux d’Expression.</small>
+    </label>
+    <label class="case"><input id="memoriser" type="checkbox"> Se souvenir sur cet appareil</label>
+    <div class="actions"><button class="bouton bouton--fort" type="submit">Se connecter</button></div>
+    <p id="erreur-connexion" class="alerte" role="alert" hidden></p>
+  </form>
+
+  <section id="espace-moderation" hidden>
+    <p id="identite" class="identite"></p>
+    <div class="sous-barre">
+      <div class="segment" id="onglets" role="group" aria-label="Statut des commentaires">
+        <button type="button" data-statut="attente" aria-pressed="true">À modérer <span data-compte="attente"></span></button>
+        <button type="button" data-statut="publie" aria-pressed="false">Publiés <span data-compte="publie"></span></button>
+        <button type="button" data-statut="refuse" aria-pressed="false">Refusés <span data-compte="refuse"></span></button>
+      </div>
+      <div class="actions">
+        <button type="button" id="actualiser" class="bouton">Actualiser</button>
+        <button type="button" id="deconnexion" class="bouton bouton--nu">Se déconnecter</button>
+      </div>
+    </div>
+    <p id="etat" class="aide" role="status"></p>
+    <ul id="liste" class="commentaires-moderation"></ul>
+  </section>
+</main>
+</body>
+</html>

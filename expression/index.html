@@ -13,13 +13,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alice&amp;family=Vidaloka&amp;display=swap">
-  <link rel="stylesheet" href="liseuse.css?v=7">
+  <link rel="stylesheet" href="liseuse.css?v=9">
 </head>
 <body>
   <header>
     <h1><button type="button" id="titre" aria-expanded="false" aria-controls="presentation"><img src="logo.png" alt="Expression" width="600" height="139"></button></h1>
     <span class="espace"></span>
     <button type="button" id="ouvrir-numeros" aria-haspopup="dialog">Numéros</button>
+    <button type="button" id="ouvrir-commentaires" aria-haspopup="dialog">Commentaires</button>
     <button type="button" id="son" aria-pressed="true">Son</button>
     <button type="button" id="zoom">Agrandir</button>
     <button type="button" id="plein-ecran" hidden>Plein écran</button>
@@ -59,9 +60,19 @@
     <ul id="liste-numeros"></ul>
   </dialog>
 
+  <dialog id="commentaires-expression" aria-labelledby="commentaires-expression-titre">
+    <div class="numeros-entete">
+      <h2 id="commentaires-expression-titre">Réagir à ce numéro</h2>
+      <button type="button" id="fermer-commentaires">Fermer</button>
+    </div>
+    <div class="commentaires-contenu"></div>
+  </dialog>
+
   <script src="son.js"></script>
   <script src="feuille.js"></script>
   <script src="liseuse.js?v=2"></script>
+  <script src="/commentaires.js"></script>
+  <script src="commentaires-expression.js"></script>
   <script src="appli.js"></script>
   <script data-goatcounter="https://latortue.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>

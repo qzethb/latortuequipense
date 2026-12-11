@@ -5,13 +5,21 @@ goatcounter.src = "https://gc.zgo.at/count.js";
 goatcounter.dataset.goatcounter = "https://latortue.goatcounter.com/count";
 document.head.append(goatcounter);
 
-// Application : service worker, installation et notifications (voir pwa.js).
+// Application : service worker et bouton « Installer » (voir pwa.js).
 // Les scripts ajoutés ainsi s'exécutent dans l'ordre : la configuration d'abord.
 for (const source of ["/pwa-config.js", "/pwa.js"]) {
   const scriptPwa = document.createElement("script");
   scriptPwa.async = false;
   scriptPwa.src = source;
   document.head.append(scriptPwa);
+}
+
+// Commentaires sous les articles et les critiques (voir commentaires.js).
+if (/^\/(articles|critiques)\/[a-z0-9-]+(\.html)?\/?$/.test(window.location.pathname)) {
+  const scriptCommentaires = document.createElement("script");
+  scriptCommentaires.defer = true;
+  scriptCommentaires.src = "/commentaires.js";
+  document.head.append(scriptCommentaires);
 }
 
 const themePreference = window.matchMedia("(prefers-color-scheme: dark)");

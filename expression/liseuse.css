@@ -23,6 +23,12 @@ header, footer {
   gap: 12px;
   padding: 10px 16px;
 }
+header { flex-wrap: wrap; row-gap: 8px; }
+@media (max-width: 960px) {
+  header { gap: 6px; padding-inline: 10px; }
+  header button, header a { padding: 4px 8px; font-size: 0.9rem; }
+  #titre img { height: 30px; }
+}
 
 h1 { font-size: 1.35rem; }
 h2 { font-family: Vidaloka, Georgia, serif; font-weight: normal; }
@@ -221,3 +227,41 @@ footer button { font-size: 1.6rem; line-height: 1; padding: 3px 18px 7px; border
 #installer.attire { animation: attire 1.2s ease-in-out 3; }
 @keyframes attire { 50% { background: var(--noir); color: var(--blanc); } }
 @media (prefers-reduced-motion: reduce) { #installer.attire { animation: none; outline: 3px solid var(--noir); } }
+
+/* Commentaires du numéro : même fenêtre blanche cernée de noir que la galerie des numéros. */
+#commentaires-expression {
+  width: min(640px, calc(100% - 24px));
+  max-height: calc(100% - 24px);
+  margin: auto;
+  padding: 18px;
+  border: 3px solid var(--noir);
+  border-radius: 14px;
+  background: var(--blanc);
+  color: var(--noir);
+  overflow: auto;
+}
+#commentaires-expression::backdrop { background: rgb(0 0 0 / 0.7); }
+#commentaires-expression .commentaires { border-top: 0; padding-top: 0; }
+#commentaires-expression h2 { font-size: 1.3rem; margin: 0 0 14px; }
+#commentaires-expression .numeros-entete h2 { margin: 0; }
+#commentaires-expression .commentaires-liste { list-style: none; display: grid; gap: 16px; margin: 0 0 24px; }
+#commentaires-expression .commentaire { padding-bottom: 14px; border-bottom: 1px solid #ccc; }
+#commentaires-expression .commentaire:last-child { border-bottom: 0; }
+#commentaires-expression .commentaire-entete { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-bottom: 4px; font-size: 0.85rem; color: #555; }
+#commentaires-expression .commentaire-entete strong { color: var(--noir); font-size: 1rem; }
+#commentaires-expression .commentaire-texte { white-space: pre-line; overflow-wrap: anywhere; }
+#commentaires-expression .commentaires-vide { color: #555; font-style: italic; }
+#commentaires-expression h3 { margin: 0 0 6px; font-size: 1.05rem; }
+#commentaires-expression .commentaires-aide { margin-bottom: 14px; font-size: 0.85rem; color: #555; }
+#commentaires-expression .commentaires-aide a { color: inherit; }
+#commentaires-expression .commentaires-champ { display: grid; gap: 4px; margin-bottom: 12px; }
+#commentaires-expression .commentaires-champ label { font-size: 0.85rem; font-weight: bold; }
+#commentaires-expression input,
+#commentaires-expression textarea { width: 100%; padding: 8px 10px; border: 2px solid var(--noir); border-radius: 10px; background: var(--blanc); color: var(--noir); font: inherit; }
+#commentaires-expression textarea { min-height: 110px; resize: vertical; }
+#commentaires-expression .commentaires-compteur { justify-self: end; font-size: 0.8rem; color: #555; }
+#commentaires-expression .commentaires-piege { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+#commentaires-expression .commentaires-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+#commentaires-expression .commentaires-statut { margin: 0; font-size: 0.9rem; }
+#commentaires-expression .commentaires-statut[data-etat="erreur"] { color: #b3261e; }
+#commentaires-expression .commentaires-statut[data-etat="ok"] { font-weight: bold; }

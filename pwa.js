@@ -68,8 +68,8 @@
   // Un navigateur n'installe que l'application de la page où l'on se trouve : pour proposer
   // La Tortue ou Expression, on ouvre cette fenêtre, et « Expression » mène à sa propre page.
   const APPLIS = [
-    { id: "tortue", nom: "La Tortue", detail: "Articles et critiques", icone: "/favicon/web-app-manifest-192x192.png" },
-    { id: "expression", nom: "Expression", detail: "Journal de Sciences Po Aix", icone: "/expression/icones/icone-192.png" },
+    { id: "tortue", nom: "La Tortue", detail: "Articles et critiques", icone: "/favicon/icone-ronde-192.png" },
+    { id: "expression", nom: "Expression", detail: "Journal de Sciences Po Aix", icone: "/expression/icones/icone-ronde-192.png" },
   ];
   let fenetreChoix = null;
 

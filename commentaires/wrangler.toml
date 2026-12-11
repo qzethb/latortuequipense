@@ -1,0 +1,24 @@
+# Worker des commentaires de La Tortue et d'Expression (voir README.md pour le déploiement).
+name = "tortue-commentaires"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+# Pas d'adresse *.workers.dev : le Worker n'est joignable que par le domaine du site.
+workers_dev = false
+
+routes = [
+  { pattern = "latortuequipense.fr/api/commentaires/*", zone_name = "latortuequipense.fr" }
+]
+
+[vars]
+ORIGINES_AUTORISEES = "https://latortuequipense.fr"
+SITE = "https://latortuequipense.fr"
+
+# Créer la base avec « npx wrangler d1 create tortue-commentaires », coller l'identifiant ci-dessous,
+# puis appliquer schema.sql (voir README.md).
+[[d1_databases]]
+binding = "BASE"
+database_name = "tortue-commentaires"
+database_id = "23711a50-220b-4f2d-8afd-f9bd62942161"
+
+# Secrets (jamais écrits ici) : « npx wrangler secret put ADMIN_TORTUE_TOKEN », ADMIN_EXPRESSION_TOKEN, SEL_IP.

@@ -2596,7 +2596,7 @@ footer.pied {
   cursor: pointer;
   transition: transform .15s ease, box-shadow .15s ease;
 }
-.pwa-tuile img { display: block; width: 72px; height: 72px; margin-bottom: 4px; border-radius: 18px; }
+.pwa-tuile img { display: block; width: 72px; height: 72px; margin-bottom: 4px; border-radius: 50%; }
 .pwa-tuile-nom { font-family: var(--police-ui); font-weight: 700; font-size: 19px; line-height: 1.2; }
 .pwa-tuile-detail { font-size: 13px; line-height: 1.35; }
 .pwa-tuile--tortue { background: var(--fond); border-color: var(--violet); color: var(--violet-profond); }
@@ -2611,3 +2611,63 @@ footer.pied {
 @media (prefers-reduced-motion: reduce) { .pwa-tuile { transition: none; } }
 /* Les logos de la fenêtre d'installation gardent leurs vraies couleurs (le site grise les autres images). */
 .pwa-fenetre .pwa-tuile img { filter: none !important; }
+
+/* ========================================================================
+   COMMENTAIRES sous les articles et les critiques (commentaires.js)
+   ======================================================================== */
+
+.commentaires-conteneur { margin-top: clamp(48px, 7vw, 80px); }
+.commentaires { padding-top: 28px; border-top: 1px solid var(--lilas); }
+.commentaires h2 { margin: 0 0 22px; }
+
+.commentaires-liste { list-style: none; margin: 0 0 40px; padding: 0; display: grid; gap: 22px; }
+.commentaire { padding: 0 0 18px; border-bottom: 1px solid var(--lilas); }
+.commentaire:last-child { border-bottom: 0; }
+.commentaire-entete {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px;
+  margin: 0 0 6px; font-size: 13px; color: var(--texte-doux);
+}
+.commentaire-entete strong { font-family: var(--police-ui); font-weight: 600; font-size: var(--t-petit); color: var(--texte); }
+.commentaire-texte { margin: 0; white-space: pre-line; overflow-wrap: anywhere; }
+.commentaires-vide { color: var(--texte-doux); font-style: italic; }
+
+.commentaires-formulaire { max-width: 640px; }
+.commentaires-formulaire h3 { margin: 0 0 8px; font-family: var(--police-ui); font-weight: 600; font-size: 18px; }
+.commentaires-aide { margin: 0 0 18px; font-size: 13px; line-height: 1.55; color: var(--texte-doux); }
+.commentaires-aide a { color: inherit; text-decoration: underline; }
+.commentaires-champ { display: grid; gap: 6px; margin: 0 0 16px; }
+.commentaires-champ label {
+  font-family: var(--police-ui); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--texte-doux);
+}
+.commentaires-champ input,
+.commentaires-champ textarea {
+  width: 100%; padding: 10px 12px;
+  border: 1px solid var(--violet-doux, var(--lilas)); border-radius: 0;
+  background: transparent; color: var(--texte);
+  font: inherit; font-size: var(--t-petit);
+}
+.commentaires-champ textarea { min-height: 130px; resize: vertical; line-height: 1.5; }
+.commentaires-champ input:focus-visible,
+.commentaires-champ textarea:focus-visible { outline: 2px solid var(--violet); outline-offset: 2px; }
+.commentaires-compteur { justify-self: end; font-size: 12px; color: var(--texte-doux); }
+
+/* Champ piège pour les robots : hors écran, jamais visible ni atteignable au clavier. */
+.commentaires-piege { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+
+.commentaires-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+.commentaires-envoyer {
+  padding: 12px 22px;
+  border: 1px solid var(--encre, var(--violet)); border-radius: 0;
+  background: var(--carte, transparent); color: var(--encre, var(--violet));
+  font: 500 13px/1 var(--police-affiche, var(--police-ui));
+  letter-spacing: .16em; text-transform: uppercase;
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition);
+}
+.commentaires-envoyer:hover:not(:disabled),
+.commentaires-envoyer:focus-visible { background: var(--encre, var(--violet)); color: var(--papier, var(--texte-sur-accent)); }
+.commentaires-envoyer:disabled { opacity: .6; cursor: progress; }
+.commentaires-statut { margin: 0; font-size: 14px; }
+.commentaires-statut[data-etat="erreur"] { color: #b3261e; }
+.commentaires-statut[data-etat="ok"] { color: var(--violet-profond); font-weight: 600; }
+:root[data-theme="dark"] .commentaires-statut[data-etat="erreur"] { color: #ff9c94; }

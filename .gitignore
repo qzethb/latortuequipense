@@ -3,3 +3,5 @@ node_modules/
 notifications/secrets/
 .claude/
 __pycache__/
+commentaires/secrets/
+.wrangler/
