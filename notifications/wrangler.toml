@@ -1,0 +1,22 @@
+# Worker des notifications de La Tortue (voir README.md pour le déploiement).
+name = "tortue-notifications"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+# Pas d'adresse *.workers.dev : le Worker n'est joignable que par le domaine du site.
+workers_dev = false
+
+routes = [
+  { pattern = "latortuequipense.fr/api/push/*", zone_name = "latortuequipense.fr" }
+]
+
+[vars]
+ORIGINES_AUTORISEES = "https://latortuequipense.fr"
+
+# Créer l'espace de stockage avec « npx wrangler kv namespace create ABONNES »,
+# puis coller l'identifiant obtenu ci-dessous.
+[[kv_namespaces]]
+binding = "ABONNES"
+id = "REMPLACER_PAR_L_IDENTIFIANT_KV"
+
+# Le jeton ENVOI_TOKEN n'est jamais écrit ici : « npx wrangler secret put ENVOI_TOKEN ».

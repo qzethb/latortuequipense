@@ -53,7 +53,7 @@ header { position: relative; }
 }
 @keyframes deployer { from { opacity: 0; transform: translateY(-8px); } }
 
-/* Galerie des numéros */
+/* Galerie des numéros : neutre (blanc et noir), car chaque numéro aura sa propre couleur. */
 #numeros {
   width: min(760px, calc(100% - 24px));
   max-height: calc(100% - 24px);
@@ -61,7 +61,7 @@ header { position: relative; }
   padding: 18px;
   border: 3px solid var(--noir);
   border-radius: 14px;
-  background: var(--rouge);
+  background: var(--blanc);
   color: var(--noir);
   overflow: auto;
 }
@@ -69,8 +69,8 @@ header { position: relative; }
 .numeros-entete { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
 #liste-numeros { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 20px; list-style: none; }
 #liste-numeros a { display: block; color: inherit; text-align: center; text-decoration: none; }
-#liste-numeros img { display: block; width: 100%; height: auto; margin-bottom: 8px; background: #fff; outline: 3px solid transparent; outline-offset: 2px; }
-#liste-numeros a:hover img { outline-color: var(--blanc); }
+#liste-numeros img { display: block; width: 100%; height: auto; margin-bottom: 8px; background: #fff; outline: 3px solid transparent; outline-offset: 2px; box-shadow: 0 2px 8px rgb(0 0 0 / 0.25); }
+#liste-numeros a:hover img { outline-color: #8a8a8a; }
 #liste-numeros a[aria-current="page"] img { outline-color: var(--noir); }
 .espace { flex: 1; }
 
@@ -143,6 +143,7 @@ main {
 }
 
 #son[aria-pressed="false"] { text-decoration: line-through; opacity: 0.55; }
+#notifications[aria-pressed="true"] { background: var(--noir); color: var(--blanc); }
 
 footer {
   position: relative;
@@ -209,3 +210,15 @@ footer button { font-size: 1.6rem; line-height: 1; padding: 3px 18px 7px; border
 }
 
 @media print { body { display: none; } }
+
+/* Installation de l'application : consigne et bouton mis en avant. */
+#aide-installation {
+  margin: 0 16px 8px;
+  padding: 8px 14px;
+  border: 2px solid var(--noir);
+  border-radius: 10px;
+  background: var(--blanc);
+}
+#installer.attire { animation: attire 1.2s ease-in-out 3; }
+@keyframes attire { 50% { background: var(--noir); color: var(--blanc); } }
+@media (prefers-reduced-motion: reduce) { #installer.attire { animation: none; outline: 3px solid var(--noir); } }

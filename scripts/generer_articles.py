@@ -832,6 +832,8 @@ def generer_page_critique(critique: dict[str, Any]) -> None:
 <meta property="og:image" content="{DOMAINE_SITE}/{echapper(critique["image"])}">
 <meta property="og:url" content="{DOMAINE_SITE}/critiques/{slug}.html">
 <link rel="icon" type="image/svg+xml" href="../favicon/favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png">
+<link rel="manifest" href="../favicon/site.webmanifest">
 <script type="application/ld+json">{structured_data}</script>
 </head>
 <body class="page-critique-detail">

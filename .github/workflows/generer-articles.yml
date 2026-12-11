@@ -33,6 +33,10 @@ jobs:
         with:
           ref: main
 
+      # Sert à repérer, après la génération, les articles et critiques qui viennent de paraître.
+      - name: Garder le plan du site d'avant la génération
+        run: cp sitemap.xml "$RUNNER_TEMP/plan-avant.xml"
+
       - name: Installer Python
         uses: actions/setup-python@v5
         with:
@@ -58,3 +62,27 @@ jobs:
           git commit -m "Génération automatique du site"
           git pull --rebase origin main
           git push origin main
+
+      # Après la publication : on prévient les lecteurs abonnés aux notifications.
+      # Cette étape ne doit jamais empêcher le site de paraître : en cas de souci, on continue.
+      # Sans les trois secrets GitHub (voir notifications/README.md), elle ne fait rien.
+      - name: Installer Node pour les notifications
+        continue-on-error: true
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Prévenir les abonnés des nouvelles publications
+        continue-on-error: true
+        working-directory: notifications
+        env:
+          VAPID_PUBLIC_KEY: ${{ secrets.VAPID_PUBLIC_KEY }}
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+          PUSH_ENVOI_TOKEN: ${{ secrets.PUSH_ENVOI_TOKEN }}
+        run: |
+          if [ -z "$VAPID_PRIVATE_KEY" ]; then
+            echo "Notifications non configurées : étape ignorée."
+            exit 0
+          fi
+          npm ci --ignore-scripts --no-audit --no-fund
+          node envoyer.mjs nouveautes "$RUNNER_TEMP/plan-avant.xml" ../sitemap.xml

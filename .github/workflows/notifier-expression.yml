@@ -1,0 +1,47 @@
+name: Prévenir d'un nouveau numéro d'Expression
+
+# Se lance quand expression/numeros.json change (publication d'un nouveau numéro).
+# Seuls les appareils qui ont installé Expression sont prévenus.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "expression/numeros.json"
+
+permissions:
+  contents: read
+
+jobs:
+  prevenir:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Garder la liste des numéros d'avant la publication
+        env:
+          AVANT: ${{ github.event.before }}
+        run: git show "$AVANT:expression/numeros.json" > "$RUNNER_TEMP/numeros-avant.json" || true
+
+      - name: Installer Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      # Ne doit jamais bloquer la publication ; sans les trois secrets (notifications/README.md), ne fait rien.
+      - name: Prévenir les abonnés d'Expression
+        continue-on-error: true
+        working-directory: notifications
+        env:
+          VAPID_PUBLIC_KEY: ${{ secrets.VAPID_PUBLIC_KEY }}
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+          PUSH_ENVOI_TOKEN: ${{ secrets.PUSH_ENVOI_TOKEN }}
+        run: |
+          if [ -z "$VAPID_PRIVATE_KEY" ]; then
+            echo "Notifications non configurées : étape ignorée."
+            exit 0
+          fi
+          npm ci --ignore-scripts --no-audit --no-fund
+          node envoyer.mjs numero "$RUNNER_TEMP/numeros-avant.json" ../expression/numeros.json
