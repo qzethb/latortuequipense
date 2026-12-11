@@ -11,15 +11,18 @@
 </head>
 <body>
   <header>
-    <h1>Expression</h1>
-    <span id="titre-numero"></span>
-    <select id="choix-numero" aria-label="Choisir un numéro" hidden></select>
+    <h1><button type="button" id="titre" aria-expanded="false" aria-controls="presentation">Expression</button></h1>
     <span class="espace"></span>
+    <button type="button" id="ouvrir-numeros" aria-haspopup="dialog">Numéros</button>
     <button type="button" id="son" aria-pressed="true">Son</button>
     <button type="button" id="zoom">Agrandir</button>
     <button type="button" id="plein-ecran" hidden>Plein écran</button>
     <a id="telecharger" download>PDF</a>
   </header>
+
+  <div id="presentation" hidden>
+    <p><em>Expression</em> est un nouveau périodique créé cette année à Sciences Po Aix. Vous pourrez retrouver des exemplaires papier au sein de l’établissement.</p>
+  </div>
 
   <main id="scene">
     <div id="livre"></div>
@@ -37,6 +40,14 @@
   <dialog id="loupe" aria-label="Page agrandie">
     <button type="button" id="fermer-loupe">Fermer</button>
     <div id="loupe-pages"></div>
+  </dialog>
+
+  <dialog id="numeros" aria-labelledby="numeros-titre">
+    <div class="numeros-entete">
+      <h2 id="numeros-titre">Les numéros</h2>
+      <button type="button" id="fermer-numeros">Fermer</button>
+    </div>
+    <ul id="liste-numeros"></ul>
   </dialog>
 
   <script src="son.js"></script>

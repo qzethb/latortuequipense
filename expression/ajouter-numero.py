@@ -1,7 +1,10 @@
 """Ajoute (ou remplace) un numéro dans la liseuse Expression.
 
 Usage :
-    python expression/ajouter-numero.py "chemin/vers/numero.pdf" 2026-12 "Décembre 2026"
+    python expression/ajouter-numero.py "chemin/vers/numero.pdf" 2026-12-18
+
+La date sert à classer les numéros. Le nom affiché (« Numéro 2 », « Numéro 3 »…)
+est attribué tout seul ; on peut en imposer un autre en troisième argument.
 
 Nécessite PyMuPDF et Pillow :  pip install pymupdf pillow
 """
@@ -19,9 +22,9 @@ LARGEUR = 1400  # largeur des pages en pixels : assez net pour zoomer
 
 
 def main():
-    if len(sys.argv) != 4 or not re.fullmatch(r"[a-z0-9-]+", sys.argv[2]):
+    if len(sys.argv) not in (3, 4) or not re.fullmatch(r"[a-z0-9-]+", sys.argv[2]):
         sys.exit(__doc__)
-    source, identifiant, titre = Path(sys.argv[1]), sys.argv[2], sys.argv[3]
+    source, identifiant = Path(sys.argv[1]), sys.argv[2]
 
     dossier = RACINE / "numeros" / identifiant
     dossier.mkdir(parents=True, exist_ok=True)
@@ -42,7 +45,10 @@ def main():
 
     liste = RACINE / "numeros.json"
     numeros = json.loads(liste.read_text(encoding="utf-8")) if liste.exists() else []
+    ancien = next((n for n in numeros if n["id"] == identifiant), None)
     numeros = [n for n in numeros if n["id"] != identifiant]
+    titre = (sys.argv[3] if len(sys.argv) == 4
+             else ancien["titre"] if ancien else f"Numéro {len(numeros) + 1}")
     numeros.append({
         "id": identifiant,
         "titre": titre,

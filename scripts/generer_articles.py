@@ -869,6 +869,21 @@ def supprimer_critiques_orphelines(slugs: set[str]) -> None:
             print(f"Page supprimée (critique retirée) : {page.name}")
 
 
+def debut_article(corps: str, limite: int = 600) -> str:
+    """Premiers mots de l'article, en texte brut, pour les listes."""
+    corps = re.sub(r"<sup\b.*?</sup>", "", corps, flags=re.IGNORECASE | re.DOTALL)
+    texte = ""
+    for paragraphe in re.findall(r"<p\b[^>]*>(.*?)</p>", corps, re.IGNORECASE | re.DOTALL):
+        brut = texte_critique_sans_html(paragraphe)
+        # Les avertissements placés en tête ne sont pas le début de l'article.
+        if not brut or (not texte and brut.upper().startswith("IMPORTANT")):
+            continue
+        texte = f"{texte} {brut}".strip()
+        if len(texte) >= limite:
+            return texte[:limite].rsplit(" ", 1)[0].rstrip(" ,;:") + "…"
+    return texte
+
+
 def generer_apercu(article: dict[str, Any], liste_complete: bool) -> str:
     slug = echapper(article["slug"])
     description_id = f"description-{slug}-genere"
@@ -893,7 +908,7 @@ def generer_apercu(article: dict[str, Any], liste_complete: bool) -> str:
     <span class="date">{echapper(article["date_affichee"])}</span>
     <div class="article-corps">
       <h2>{echapper(article["titre"])}</h2>
-      <span class="article-description" id="{description_id}" aria-hidden="true">{echapper(article["description"])}</span>
+      <span class="article-description" id="{description_id}">{echapper(debut_article(article["corps"]))}</span>
       <div class="article-tags">{tags_html}</div>
     </div>
     <span class="fleche" aria-hidden="true">→</span>

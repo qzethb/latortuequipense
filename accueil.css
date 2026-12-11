@@ -205,3 +205,14 @@
 /* Sans édito enregistré (site-data/edito.json absent), la rubrique disparaît ;
    elle revient d'elle-même dès qu'un édito est publié depuis l'admin. */
 :root body.page-accueil .accueil-edito:not(:has(.lecture-texte > *)) { display: none; }
+
+/* --------------------------------------------------------------------------
+   7. ÉPURE — images en couleur, pas de flèches, moins de filets
+   -------------------------------------------------------------------------- */
+@media screen {
+  /* Plus de flèches. */
+  :root body.page-accueil .suite a::after { content: none; }
+
+  /* Filet superflu : le gros trait sous la une (chaque rubrique a déjà le sien). */
+  :root body.page-accueil .accueil-une { border-bottom: 0; padding-bottom: 0; }
+}

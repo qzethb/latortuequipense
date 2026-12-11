@@ -22,10 +22,53 @@ header, footer {
 }
 
 h1 { font-size: 1.35rem; letter-spacing: -0.02em; }
-#titre-numero { color: #b9b3a7; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#titre { border: 0; padding: 4px 0; font-weight: bold; }
+#titre:hover { background: transparent !important; }
+#titre::after { content: "+"; margin-left: 0.35em; font-weight: normal; opacity: 0.6; }
+#titre[aria-expanded="true"]::after { content: "\2212"; }
+
+/* Présentation : se déploie par-dessus le livre, sans le déplacer. */
+header { position: relative; }
+#presentation {
+  position: absolute;
+  top: 56px;
+  left: 12px;
+  right: 12px;
+  z-index: 5;
+  max-width: 28rem;
+  padding: 16px 18px;
+  background: #f4f1ea;
+  color: #1c1b19;
+  border-radius: 6px;
+  box-shadow: 0 14px 40px rgb(0 0 0 / 0.55);
+  font-size: 1.05rem;
+  line-height: 1.55;
+  animation: deployer 0.25s ease;
+}
+@keyframes deployer { from { opacity: 0; transform: translateY(-8px); } }
+
+/* Galerie des numéros */
+#numeros {
+  width: min(760px, calc(100% - 24px));
+  max-height: calc(100% - 24px);
+  margin: auto;
+  padding: 18px;
+  border: 1px solid #55514a;
+  border-radius: 8px;
+  background: #1c1b19;
+  color: #f4f1ea;
+  overflow: auto;
+}
+#numeros::backdrop { background: rgb(0 0 0 / 0.7); }
+.numeros-entete { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+#liste-numeros { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 20px; list-style: none; }
+#liste-numeros a { display: block; color: inherit; text-align: center; text-decoration: none; }
+#liste-numeros img { display: block; width: 100%; height: auto; margin-bottom: 8px; background: #fff; outline: 3px solid transparent; outline-offset: 2px; }
+#liste-numeros a:hover img { outline-color: #55514a; }
+#liste-numeros a[aria-current="page"] img { outline-color: #f4f1ea; }
 .espace { flex: 1; }
 
-button, select, header a {
+button, header a {
   font: inherit;
   color: inherit;
   background: transparent;
@@ -36,7 +79,6 @@ button, select, header a {
   cursor: pointer;
   white-space: nowrap;
 }
-select option { color: #000; }
 button:hover:not(:disabled), header a:hover { background: #35322d; }
 button:disabled { opacity: 0.3; cursor: default; }
 :focus-visible { outline: 2px solid #f4f1ea; outline-offset: 2px; }
@@ -122,11 +164,22 @@ footer button { font-size: 1.6rem; line-height: 1; padding: 4px 18px 8px; }
 
 @media (max-width: 560px) {
   header { gap: 8px; padding: 8px 10px; }
-  header button, header a, select { padding: 5px 8px; font-size: 0.9rem; }
-  #titre-numero, #plein-ecran { display: none !important; }
-  h1 { font-size: 1.15rem; }
+  #presentation { font-size: 1rem; }
   main { margin: 0 6px; }
   footer { gap: 8px; padding-left: 10px; padding-right: 10px; }
+}
+
+/* Fenêtre étroite : le titre sur une ligne, tous les boutons sur la suivante. */
+@media (max-width: 760px) {
+  header { flex-wrap: wrap; gap: 6px; }
+  h1 { flex-basis: 100%; }
+  header .espace { display: none; }
+  header > button, header > a { flex: 1 0 auto; padding: 5px 6px; font-size: 0.85rem; text-align: center; }
+}
+
+@media (max-width: 380px) {
+  header { gap: 4px; padding-left: 8px; padding-right: 8px; }
+  header > button, header > a { padding: 5px 4px; font-size: 0.78rem; }
 }
 
 @media print { body { display: none; } }

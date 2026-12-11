@@ -1,0 +1,261 @@
+/* ==========================================================================
+   LISTE DES CRITIQUES — accueil (#critiques) et page Critiques
+   (#section-critiques). La couverture comme un livre posé, le texte à côté.
+   Chargée en dernier : elle remplace les anciennes cartes de charte.css.
+   ========================================================================== */
+@media screen {
+  :root body:not(.adm) :is(#critiques, #section-critiques) .critique-liste {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: auto;
+    gap: 0;
+  }
+  :root body:not(.adm) :is(#critiques, #section-critiques) .critique-article {
+    position: relative;
+    display: grid;
+    grid-template-columns: 168px minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto 1fr;
+    column-gap: clamp(26px, 5vw, 56px);
+    align-content: start;
+    margin: 0;
+    padding: 32px 12px;
+    border: 0;
+    border-bottom: 1px solid var(--filet);
+    background: transparent;
+  }
+  :root body:not(.adm) :is(#critiques, #section-critiques) :is(.critique-liste, .critique-article)[hidden] { display: none; }
+  :root body:not(.adm) :is(#critiques, #section-critiques) .critique-article:first-of-type { padding-top: 8px; }
+  :root body:not(.adm) :is(#critiques, #section-critiques) .critique-article:last-of-type { border-bottom: 0; }
+
+  :root body:not(.adm) :is(#critiques, #section-critiques) .critique-article > :not(.critique-corps),
+  :root body:not(.adm) :is(#critiques, #section-critiques) .critique-corps > :not(img) {
+    grid-column: 2;
+    max-width: 64ch;
+    margin-inline: 0;
+  }
+
+  /* Couverture */
+  :root body:not(.adm) :is(#critiques, #section-critiques) img.critique-couverture {
+    grid-column: 1;
+    grid-row: 1 / span 5;
+    align-self: start;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    border: 0;
+    aspect-ratio: auto;
+    filter: none;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .28), 0 10px 24px rgba(0, 0, 0, .16);
+    transition: transform .35s ease, box-shadow .35s ease;
+  }
+  :root[data-theme="dark"] body:not(.adm) :is(#critiques, #section-critiques) img.critique-couverture {
+    filter: brightness(.85);
+  }
+
+  /* Texte réduit à l'essentiel : œuvre, auteur, début de la critique. Une
+     seule police, une seule graisse, aucun soulignement. */
+  :root body:not(.adm) :is(#critiques, #section-critiques) :is(.critique-meta, .critique-sous-titre) { display: none; }
+  :root body:not(.adm) :is(#critiques, #section-critiques) .critique-corps > :not(img, p, .critique-lire) { display: none; }
+  :root body:not(.adm) :is(#critiques, #section-critiques) .critique-article { grid-template-rows: 1fr auto auto 1fr; }
+  :root body:not(.adm) :is(#critiques, #section-critiques) img.critique-couverture { grid-row: 1 / -1; }
+  :root body:not(.adm) :is(#critiques, #section-critiques) :is(.critique-titre, .critique-corps > p) {
+  font: 400 16px/1.65 var(--police);
+  letter-spacing: 0;
+}
+  :root body:not(.adm) :is(#critiques, #section-critiques) .critique-titre { grid-row: 2; display: block; overflow: visible; margin: 0 0 14px; color: var(--gris); }
+  :root body:not(.adm) :is(#critiques, #section-critiques) .critique-titre > em:first-child {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--encre);
+  font: italic 400 clamp(23px, 2.8vw, 30px)/1.25 var(--police);
+}
+  :root body:not(.adm) :is(#critiques, #section-critiques) .critique-corps > p {
+  grid-row: 3;
+  margin-block: 0;
+  color: var(--encre);
+  text-align: left;
+  -webkit-line-clamp: 7;
+  line-clamp: 7;
+}
+  :root body:not(.adm) :is(#critiques, #section-critiques) .critique-corps > p ~ p { display: none; }
+  :root body:not(.adm) :is(#critiques, #section-critiques) .critique-corps > p :is(a, strong, b) {
+  color: inherit;
+  background: none;
+  border: 0;
+  font-weight: inherit;
+  text-decoration: none;
+}
+
+  /* Le lien n'est plus affiché mais couvre toujours toute la ligne (voir
+     critique.css) ; au clavier, c'est la ligne qui est encadrée. */
+  :root body:not(.adm) :is(#critiques, #section-critiques) .critique-lire {
+  grid-column: 1;
+  grid-row: 1;
+  width: 0;
+  height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 0;
+}
+  :root body:not(.adm) :is(#critiques, #section-critiques) .critique-article:focus-within { outline: 2px solid var(--encre); outline-offset: -2px; }
+  :root body:not(.adm) :is(#critiques, #section-critiques) .critique-article:focus-within:not(:has(:focus-visible)) { outline: 0; }
+
+  /* Page Critiques : les filtres suffisent à séparer, sans le gros trait. */
+  :root body.page-critiques:not(.adm) .outils.outils-critiques { border-bottom: 0; padding-bottom: 0; }
+}
+
+@media screen and (hover: hover) {
+  :root body:not(.adm) :is(#critiques, #section-critiques) .critique-article:hover img.critique-couverture {
+    transform: translateY(-5px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, .25), 0 20px 36px rgba(0, 0, 0, .22);
+  }
+}
+
+@media screen and (max-width: 640px) {
+  :root body:not(.adm) :is(#critiques, #section-critiques) .critique-article {
+  grid-template-columns: 92px minmax(0, 1fr);
+  column-gap: 16px;
+  padding: 22px 0;
+}
+  :root body:not(.adm) :is(#critiques, #section-critiques) :is(.critique-titre, .critique-corps > p) { font-size: 14px; line-height: 1.55; }
+  :root body:not(.adm) :is(#critiques, #section-critiques) .critique-titre { margin-bottom: 8px; }
+  :root body:not(.adm) :is(#critiques, #section-critiques) .critique-titre > em:first-child { font-size: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root body:not(.adm) :is(#critiques, #section-critiques) img.critique-couverture { transition: none; }
+}
+
+/* ==========================================================================
+   LISTE DES ARTICLES — même format que les critiques : l'image à gauche, le
+   titre puis le début du résumé.
+   ========================================================================== */
+@media screen {
+  :root body:is(.page-accueil, .page-articles):not(.adm) .liste { border: 0; }
+  :root body:is(.page-accueil, .page-articles):not(.adm) .liste .article-row { display: block; border: 0; border-bottom: 1px solid var(--filet); }
+  :root body:is(.page-accueil, .page-articles):not(.adm) .liste .article-row[hidden],
+  :root body:is(.page-accueil, .page-articles):not(.adm) .liste .article-row:has(> .article[hidden]),
+  :root body:is(.page-accueil, .page-articles):not(.adm) .liste .article-row > .article.article[hidden] { display: none; }
+  :root body:is(.page-accueil, .page-articles):not(.adm) .liste .article-row:last-of-type { border-bottom: 0; }
+  :root body:is(.page-accueil, .page-articles):not(.adm) .liste .article-row > .article,
+  :root body:is(.page-accueil, .page-articles):not(.adm) .liste .article-row > .article:hover,
+  :root body:is(.page-accueil, .page-articles):not(.adm) .liste .article-row > .article:focus-visible {
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1fr);
+  grid-template-rows: auto;
+  column-gap: clamp(26px, 5vw, 56px);
+  align-items: center;
+  padding: 32px 12px;
+  border: 0;
+  background: transparent;
+}
+  :root body:is(.page-accueil, .page-articles):not(.adm) .liste .article-row > .article::before {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: center;
+  aspect-ratio: 4 / 5;
+  border: 0;
+  filter: none;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .28), 0 10px 24px rgba(0, 0, 0, .16);
+  transition: transform .35s ease, box-shadow .35s ease;
+}
+  :root body:is(.page-accueil, .page-articles):not(.adm) .liste .article-row > .article > :is(.date, .fleche),
+  :root body:is(.page-accueil, .page-articles):not(.adm) .liste .article-row > .article-toggle,
+  :root body:is(.page-accueil, .page-articles):not(.adm) .liste .article-row > .article .article-tags { display: none; }
+  :root body:is(.page-accueil, .page-articles):not(.adm) .liste .article-row > .article > .article-corps { display: block; grid-column: 2; grid-row: 1; max-width: 64ch; }
+  :root body:is(.page-accueil, .page-articles):not(.adm) .liste .article-row > .article h2 {
+  margin: 0 0 12px;
+  color: var(--encre);
+  font: 400 clamp(23px, 2.8vw, 30px)/1.25 var(--police);
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+  :root body:is(.page-accueil, .page-articles):not(.adm) .liste .article-row > .article .article-description {
+  display: -webkit-box;
+  max-height: none;
+  margin: 0;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 7;
+  line-clamp: 7;
+  color: var(--encre);
+  font: 400 16px/1.65 var(--police);
+  opacity: 1;
+  transform: none;
+}
+
+  /* Page Articles : pas de gros trait sous les filtres. */
+  :root body.page-articles:not(.adm) .outils.outils { border-bottom: 0; padding-bottom: 0; }
+}
+
+@media screen and (hover: hover) {
+  :root body:is(.page-accueil, .page-articles):not(.adm) .liste .article-row > .article:hover::before {
+  transform: translateY(-5px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, .25), 0 20px 36px rgba(0, 0, 0, .22);
+}
+}
+
+/* Téléphone : pas de caricatures, toute la largeur au texte. */
+@media screen and (max-width: 640px) {
+  :root body:is(.page-accueil, .page-articles):not(.adm) .liste .article-row > .article,
+  :root body:is(.page-accueil, .page-articles):not(.adm) .liste .article-row > .article:hover,
+  :root body:is(.page-accueil, .page-articles):not(.adm) .liste .article-row > .article:focus-visible { grid-template-columns: minmax(0, 1fr); padding: 22px 0; }
+  :root body:is(.page-accueil, .page-articles):not(.adm) .liste .article-row > .article::before { display: none; }
+  :root body:is(.page-accueil, .page-articles):not(.adm) .liste .article-row > .article > .article-corps { grid-column: 1; }
+  :root body:is(.page-accueil, .page-articles):not(.adm) .liste .article-row > .article h2 { margin-bottom: 8px; font-size: 20px; }
+  :root body:is(.page-accueil, .page-articles):not(.adm) .liste .article-row > .article .article-description { font-size: 14px; line-height: 1.55; -webkit-line-clamp: 5; line-clamp: 5; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root body:is(.page-accueil, .page-articles):not(.adm) .liste .article-row > .article::before { transition: none; }
+}
+
+/* Vignettes propres à certains articles, à la place des caricatures de Daumier,
+   avec leur origine en petit dessous (détails dans les mentions légales). */
+@media screen {
+  :root body:is(.page-accueil, .page-articles):not(.adm) .liste .article-row > .article[href="articles/le-hussard.html"]::before {
+    background-image: url("images/vignettes/le-hussard.jpg");
+  }
+  :root body:is(.page-accueil, .page-articles):not(.adm) .liste .article-row > .article[href="articles/le-hussard.html"]::after { content: "Dessin : chaîne YouTube Le Hussard"; }
+  :root body:is(.page-accueil, .page-articles):not(.adm) .liste .article-row > .article[href="articles/le-hussard.html"] { grid-template-rows: auto auto; row-gap: 8px; }
+  :root body:is(.page-accueil, .page-articles):not(.adm) .liste .article-row > .article[href="articles/le-hussard.html"] > .article-corps { grid-row: 1 / span 2; }
+  :root body:is(.page-accueil, .page-articles):not(.adm) .liste .article-row > .article[href="articles/thelyson-orelien.html"]::before {
+    background-image: url("images/vignettes/thelyson-orelien.jpg");
+  }
+  :root body:is(.page-accueil, .page-articles):not(.adm) .liste .article-row > .article[href="articles/thelyson-orelien.html"]::after { content: "Photo : Jean Laposte, domaine public"; }
+  :root body:is(.page-accueil, .page-articles):not(.adm) .liste .article-row > .article[href="articles/thelyson-orelien.html"] { grid-template-rows: auto auto; row-gap: 8px; }
+  :root body:is(.page-accueil, .page-articles):not(.adm) .liste .article-row > .article[href="articles/thelyson-orelien.html"] > .article-corps { grid-row: 1 / span 2; }
+  :root body:is(.page-accueil, .page-articles):not(.adm) .liste .article-row > .article[href="articles/manifestations-lyceennes.html"]::before {
+    background-image: url("images/vignettes/manifestations-lyceennes.jpg");
+    aspect-ratio: 1; /* police et feu doivent rester visibles */
+  }
+  :root body:is(.page-accueil, .page-articles):not(.adm) .liste .article-row > .article[href="articles/manifestations-lyceennes.html"]::after { content: "Photo : Jorge Jaramillo, CC BY-SA 4.0, recadrée"; }
+  :root body:is(.page-accueil, .page-articles):not(.adm) .liste .article-row > .article[href="articles/manifestations-lyceennes.html"] { grid-template-rows: auto auto; row-gap: 8px; }
+  :root body:is(.page-accueil, .page-articles):not(.adm) .liste .article-row > .article[href="articles/manifestations-lyceennes.html"] > .article-corps { grid-row: 1 / span 2; }
+  :root body:is(.page-accueil, .page-articles):not(.adm) .liste .article-row > .article[href="articles/peine-de-mort-usa.html"]::before {
+    background-image: url("images/vignettes/peine-de-mort-usa.jpg");
+    aspect-ratio: 1;
+  }
+  :root body:is(.page-accueil, .page-articles):not(.adm) .liste .article-row > .article[href="articles/peine-de-mort-usa.html"]::after { content: "Prison de Sing Sing, vers 1900. George Eastman House, domaine public"; }
+  :root body:is(.page-accueil, .page-articles):not(.adm) .liste .article-row > .article[href="articles/peine-de-mort-usa.html"] { grid-template-rows: auto auto; row-gap: 8px; }
+  :root body:is(.page-accueil, .page-articles):not(.adm) .liste .article-row > .article[href="articles/peine-de-mort-usa.html"] > .article-corps { grid-row: 1 / span 2; }
+  :root body:is(.page-accueil, .page-articles):not(.adm) .liste .article-row > .article[href="articles/le-masque-du-merite.html"]::before {
+    background-image: url("images/vignettes/le-masque-du-merite.jpg");
+  }
+  :root body:is(.page-accueil, .page-articles):not(.adm) .liste .article-row > .article[href="articles/le-masque-du-merite.html"]::after { content: "Photo : Radwan Menzer"; }
+  :root body:is(.page-accueil, .page-articles):not(.adm) .liste .article-row > .article[href="articles/le-masque-du-merite.html"] { grid-template-rows: auto auto; row-gap: 8px; }
+  :root body:is(.page-accueil, .page-articles):not(.adm) .liste .article-row > .article[href="articles/le-masque-du-merite.html"] > .article-corps { grid-row: 1 / span 2; }
+  :root body:is(.page-accueil, .page-articles):not(.adm) .liste .article-row > .article[href]::after {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: start;
+    color: var(--gris);
+    font: 400 10px/1.4 var(--police);
+    text-align: left;
+  }
+}
+
+@media screen and (max-width: 640px) {
+  :root body:is(.page-accueil, .page-articles):not(.adm) .liste .article-row > .article[href]::after { display: none; }
+}

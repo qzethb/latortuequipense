@@ -395,8 +395,8 @@ function brancherCommandes() {
   }
 
   document.addEventListener("keydown", (e) => {
-    if (loupe.open || e.altKey || e.ctrlKey || e.metaKey) return;
-    if (e.target.matches("input, select")) return;
+    if (loupe.open || $("numeros").open || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.target.matches("input")) return;
     if (e.key === "ArrowRight" || e.key === "PageDown") avancer(1);
     else if (e.key === "ArrowLeft" || e.key === "PageUp") avancer(-1);
     else if (e.key === "Home") aller(1);
@@ -411,6 +411,7 @@ function brancherCommandes() {
   }
   brancherGestes();
   brancherLoupe();
+  brancherEntete();
 
   const boutonSon = $("son");
   boutonSon.setAttribute("aria-pressed", Son.actif);
@@ -428,6 +429,45 @@ function brancherCommandes() {
   }).observe(scene);
 }
 
+// La galerie des numéros : une couverture par numéro, le plus récent d'abord.
+function afficherNumeros(numeros) {
+  $("liste-numeros").replaceChildren(...numeros.map((n) => {
+    const lien = document.createElement("a");
+    lien.href = `?n=${n.id}`;
+    if (n === numero) lien.setAttribute("aria-current", "page");
+    const couverture = new Image();
+    couverture.src = `numeros/${n.id}/page-01.webp`;
+    couverture.alt = "";
+    couverture.loading = "lazy";
+    lien.append(couverture, n.titre);
+    const element = document.createElement("li");
+    element.append(lien);
+    return element;
+  }));
+}
+
+function brancherEntete() {
+  const titre = $("titre");
+  const presentation = $("presentation");
+  const deployer = (oui) => {
+    titre.setAttribute("aria-expanded", oui);
+    presentation.style.top = `${document.querySelector("header").offsetHeight}px`;
+    presentation.hidden = !oui;
+  };
+  titre.onclick = () => deployer(presentation.hidden);
+  // Un clic ailleurs ou la touche Échap referme le texte.
+  document.addEventListener("pointerdown", (e) => {
+    if (!presentation.contains(e.target) && !titre.contains(e.target)) deployer(false);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") deployer(false);
+  });
+
+  const galerie = $("numeros");
+  $("ouvrir-numeros").onclick = () => galerie.showModal();
+  $("fermer-numeros").onclick = () => galerie.close();
+}
+
 async function demarrer() {
   try {
     const reponse = await fetch("numeros.json", { cache: "no-cache" });
@@ -437,14 +477,7 @@ async function demarrer() {
     const demande = new URLSearchParams(location.search).get("n");
     numero = numeros.find((n) => n.id === demande) || numeros[0];
 
-    const choix = $("choix-numero");
-    if (numeros.length > 1) {
-      choix.append(...numeros.map((n) => new Option(n.titre, n.id, false, n === numero)));
-      choix.hidden = false;
-      choix.onchange = () => (location.href = `?n=${choix.value}`);
-    } else {
-      $("titre-numero").textContent = numero.titre;
-    }
+    afficherNumeros(numeros);
 
     $("telecharger").href = `numeros/${numero.id}/${numero.pdf}`;
     curseur.max = numero.pages;
