@@ -2544,20 +2544,36 @@ footer.pied {
 .pwa-commande:not([hidden]) { display: contents; }
 .pwa-rangee .pwa-statut { flex-basis: 100%; margin: 0; }
 
-/* Pied de page : centrée, entre les colonnes et le copyright. Les boutons y portent la
-   même police que les liens voisins (mêmes capitales, même graisse, même taille). */
-:root body:not(.adm) .pwa-rangee--pied .pwa-bouton,
-.pwa-rangee--pied .pwa-bouton {
-  padding: 9px 16px;
+/* Pied de page : « Installer » et « Notifications » sont des entrées de la colonne Newsletter,
+   écrites exactement comme les liens voisins (même police, mêmes capitales, même couleur). */
+.pwa-item[hidden] { display: none; }
+:root body:not(.adm) .pied .pwa-item .pwa-bouton,
+.pied .pwa-item .pwa-bouton {
+  display: inline;
+  padding: 0 0 2px;
+  border: 0;
+  border-radius: 0;
+  background: linear-gradient(var(--violet), var(--violet)) 0 100% / 0 1px no-repeat;
+  box-shadow: none;
+  color: var(--texte-doux);
   font-family: var(--police);
   font-weight: 600;
   font-size: 12px;
-  line-height: 1;
+  line-height: inherit;
   letter-spacing: .065em;
   text-transform: uppercase;
+  text-align: left;
+  overflow-wrap: anywhere;
 }
-.pwa-rangee--pied { justify-content: center; margin: 0 0 44px; }
-.pwa-rangee--pied .pwa-statut { text-align: center; max-width: none; }
+:root body:not(.adm) .pied .pwa-item .pwa-bouton:hover,
+:root body:not(.adm) .pied .pwa-item .pwa-bouton:focus-visible,
+.pied .pwa-item .pwa-bouton:hover,
+.pied .pwa-item .pwa-bouton:focus-visible { background-color: transparent; color: var(--violet); background-size: 100% 1px; }
+.pied .pwa-item .pwa-statut { max-width: 30ch; font-size: 12px; }
+/* Mode nocturne : les liens du pied (des « nav a ») sont en blanc, les boutons aussi. */
+:root[data-theme="dark"] body:not(.adm) .pied .pwa-item .pwa-bouton { color: var(--violet-profond); }
+:root[data-theme="dark"] body:not(.adm) .pied .pwa-item .pwa-bouton:hover,
+:root[data-theme="dark"] body:not(.adm) .pied .pwa-item .pwa-bouton:focus-visible { color: var(--violet); }
 
 /* Bloc complet de la page Newsletter. */
 .pwa-bloc {

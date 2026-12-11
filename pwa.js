@@ -319,9 +319,16 @@
   }
 
   function monter() {
-    // Pied de page : une rangée de deux boutons, entre les colonnes et la mention de copyright.
-    const pied = document.querySelector("footer.pied");
-    if (pied) creerRangee(pied, pied.querySelector(".pied-copy"), "pwa-rangee--pied");
+    // Pied de page : sous « S'abonner », dans la liste de la colonne Newsletter, comme les autres liens.
+    const liste = document.querySelector('.pied nav[aria-label="Newsletter"] ul');
+    if (liste) {
+      for (const type of ["installation", "notifications"]) {
+        const element = document.createElement("li");
+        element.className = "pwa-item";
+        liste.append(element);
+        creerCommande(type, element, false);
+      }
+    }
     // Bloc d'explication complet, sur la page Newsletter.
     const bloc = document.getElementById("notifications-pwa");
     if (bloc) {
