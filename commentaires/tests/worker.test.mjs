@@ -23,6 +23,11 @@ function stockageMemoire() {
     limites,
     async compterPage(page) { return commentaires.filter((c) => c.page === page && c.statut !== "refuse").length; },
     async compterPageAttente(page) { return commentaires.filter((c) => c.page === page && c.statut === "attente").length; },
+    async attenteParEspace() {
+      const total = { tortue: 0, expression: 0 };
+      for (const c of commentaires) if (c.statut === "attente") total[c.espace] += 1;
+      return total;
+    },
     async compterAttente() { return commentaires.filter((c) => c.statut === "attente").length; },
     async existeDoublon(page, texte) { return commentaires.some((c) => c.page === page && c.statut !== "refuse" && cleDoublon(c.texte) === cleDoublon(texte)); },
     async compterLimite(h, depuis) { return limites.filter((l) => l.h === h && l.t > depuis).length; },
@@ -360,4 +365,19 @@ test("toutes les réponses portent des en-têtes de sécurité", async () => {
     assert.equal(r.headers.get("Referrer-Policy"), "no-referrer");
     assert.match(r.headers.get("Content-Type"), /^application\/json/);
   }
+});
+
+test("le compteur public ne donne que des nombres, par espace", async () => {
+  const { poster, appeler, stockage } = monter();
+  assert.deepEqual((await (await appeler("attente")).json()).attente, { tortue: 0, expression: 0 });
+  await poster("articles/le-hussard", { texte: "Premier" }, { ip: "198.51.100.40" });
+  await poster("expression/2026-12", { texte: "Deuxième" }, { ip: "198.51.100.41" });
+  await poster("expression/2026-12", { texte: "Troisième" }, { ip: "198.51.100.42" });
+  const reponse = await appeler("attente");
+  const brut = await reponse.text();
+  assert.deepEqual(JSON.parse(brut), { attente: { tortue: 1, expression: 2 } });
+  assert.ok(!/Premier|Deuxième|Alice/.test(brut), "aucun texte ni pseudo");
+  stockage.commentaires[0].statut = "publie";
+  assert.deepEqual((await (await appeler("attente")).json()).attente, { tortue: 0, expression: 2 });
+  assert.equal((await appeler("attente", { methode: "POST" })).status, 404, "lecture seule");
 });

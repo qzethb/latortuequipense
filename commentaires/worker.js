@@ -3,6 +3,7 @@
 // Adresses (même domaine que le site, donc pas de CORS) :
 //   GET  /api/commentaires/liste?page=articles/le-hussard   commentaires publiés d'une page (public)
 //   POST /api/commentaires/ajouter  { page, pseudo, texte, site, ouvert }   dépôt d'un commentaire (public)
+//   GET  /api/commentaires/attente                           nombre de commentaires en attente, par espace (public, sans texte)
 //   GET  /api/commentaires/role                              rôle de la clé de modération
 //   GET  /api/commentaires/moderation?statut=attente         commentaires à modérer (clé de modération)
 //   POST /api/commentaires/decision { id, action }           publier / refuser / supprimer (clé de modération)
@@ -184,6 +185,12 @@ export function stockageD1(base) {
       const ligne = await base.prepare("SELECT COUNT(*) AS n FROM commentaires WHERE page = ? AND statut = 'attente'").bind(page).first();
       return ligne ? ligne.n : 0;
     },
+    async attenteParEspace() {
+      const { results } = await base.prepare("SELECT espace, COUNT(*) AS n FROM commentaires WHERE statut = 'attente' GROUP BY espace").all();
+      const total = { tortue: 0, expression: 0 };
+      for (const ligne of results || []) if (ligne.espace in total) total[ligne.espace] = ligne.n;
+      return total;
+    },
     async compterAttente() {
       const ligne = await base.prepare("SELECT COUNT(*) AS n FROM commentaires WHERE statut = 'attente'").first();
       return ligne ? ligne.n : 0;
@@ -335,6 +342,11 @@ export function creerGestionnaire({ stockage, maintenant = Date.now, pageExiste 
     return reponseJson({ ok: true, attente: true }, 201);
   }
 
+  // Public, uniquement des nombres : sert à prévenir l'équipe qu'il y a des commentaires à relire.
+  async function attente(requete, env) {
+    return reponseJson({ attente: await base(env).attenteParEspace() });
+  }
+
   async function role(requete, env) {
     const r = await roleDe(requete, env);
     if (!r) return erreur("Accès refusé.", 401);
@@ -383,6 +395,7 @@ export function creerGestionnaire({ stockage, maintenant = Date.now, pageExiste 
     try {
       if (chemin === "liste" && requete.method === "GET") return await liste(requete, env);
       if (chemin === "ajouter" && requete.method === "POST") return await ajouter(requete, env);
+      if (chemin === "attente" && requete.method === "GET") return await attente(requete, env);
       if (chemin === "role" && requete.method === "GET") return await role(requete, env);
       if (chemin === "moderation" && requete.method === "GET") return await moderation(requete, env);
       if (chemin === "decision" && requete.method === "POST") {

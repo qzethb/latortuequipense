@@ -1,0 +1,42 @@
+name: Prévenir des commentaires à modérer
+
+# Toutes les 15 minutes, regarde s'il y a des commentaires en attente (nombre seulement, aucun texte).
+# S'il y en a, ouvre ou met à jour l'alerte « Commentaires à modérer » : GitHub envoie alors un e-mail au
+# propriétaire du dépôt. L'alerte se ferme toute seule quand tout est relu. Aucun secret n'est nécessaire.
+# Se lance aussi quand le script change, et à la demande (onglet Actions → Run workflow).
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/prevenir-moderation.yml"
+      - "scripts/prevenir-moderation*.mjs"
+
+permissions:
+  contents: read
+  issues: write
+
+# Une seule vérification à la fois, pour ne jamais ouvrir deux alertes.
+concurrency:
+  group: prevenir-moderation
+  cancel-in-progress: false
+
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Installer Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Prévenir s'il y a des commentaires à relire
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/prevenir-moderation.mjs
