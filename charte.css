@@ -2491,7 +2491,7 @@ footer.pied {
 }
 
 /* ========================================================================
-   APPLICATION (PWA) : boutons « Installer » et « Notifications »
+   APPLICATION (PWA) : bouton « Installer »
    ======================================================================== */
 
 /* Les boutons reprennent le bouton standard du site (comme « S'inscrire »). */
@@ -2526,9 +2526,7 @@ footer.pied {
 :root body:not(.adm) .pwa-bouton:hover,
 :root body:not(.adm) .pwa-bouton:focus-visible { background: var(--encre); color: var(--papier); }
 .pwa-bouton[hidden],
-.pwa-commande[hidden],
-.pwa-rangee[hidden],
-.pwa-bloc[hidden] { display: none; }
+.pwa-item[hidden] { display: none; }
 
 .pwa-statut {
   margin: 8px 0 0;
@@ -2539,14 +2537,8 @@ footer.pied {
 }
 .pwa-statut:empty { display: none; }
 
-/* Rangée de boutons : les boutons côte à côte, les messages sur leur propre ligne. */
-.pwa-rangee { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px; }
-.pwa-commande:not([hidden]) { display: contents; }
-.pwa-rangee .pwa-statut { flex-basis: 100%; margin: 0; }
-
-/* Pied de page : « Installer » et « Notifications » sont des entrées de la colonne Newsletter,
-   écrites exactement comme les liens voisins (même police, mêmes capitales, même couleur). */
-.pwa-item[hidden] { display: none; }
+/* Pied de page : « Installer » est une entrée de la colonne Newsletter, écrite exactement
+   comme les liens voisins (même police, mêmes capitales, même couleur). */
 :root body:not(.adm) .pied .pwa-item .pwa-bouton,
 .pied .pwa-item .pwa-bouton {
   display: inline;
@@ -2570,20 +2562,10 @@ footer.pied {
 .pied .pwa-item .pwa-bouton:hover,
 .pied .pwa-item .pwa-bouton:focus-visible { background-color: transparent; color: var(--violet); background-size: 100% 1px; }
 .pied .pwa-item .pwa-statut { max-width: 30ch; font-size: 12px; }
-/* Mode nocturne : les liens du pied (des « nav a ») sont en blanc, les boutons aussi. */
+/* Mode nocturne : les liens du pied (des « nav a ») sont en blanc, le bouton aussi. */
 :root[data-theme="dark"] body:not(.adm) .pied .pwa-item .pwa-bouton { color: var(--violet-profond); }
 :root[data-theme="dark"] body:not(.adm) .pied .pwa-item .pwa-bouton:hover,
 :root[data-theme="dark"] body:not(.adm) .pied .pwa-item .pwa-bouton:focus-visible { color: var(--violet); }
-
-/* Bloc complet de la page Newsletter. */
-.pwa-bloc {
-  margin-top: clamp(40px, 6vw, 64px);
-  padding-top: 28px;
-  border-top: 1px solid var(--lilas);
-}
-.pwa-bloc h2 { margin: 0 0 14px; }
-.pwa-rangee--bloc { margin-top: 18px; }
-.pwa-bloc .pwa-statut { max-width: 60ch; }
 
 /* Fenêtre « Quelle application installer ? » : une tuile par application, à ses couleurs. */
 .pwa-fenetre {
