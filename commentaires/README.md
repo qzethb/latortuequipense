@@ -119,5 +119,8 @@ Cloudflare (Sécurité → WAF → Règles de limitation) sur `/api/commentaires
 
 ## Les notifications « push » (téléphone)
 
-Elles existent côté serveur mais **aucun bouton ne permet de s'abonner** (retirés à votre demande) : aucun abonné, rien
-n'est envoyé. Détails et remise en service : `../notifications/README.md`.
+Elles sont **actives** : les lecteurs peuvent s'abonner avec « Activer les notifications » (pied de page du site, page
+Newsletter) ou avec « Notifications » dans le menu d'Expression. Chaque application a son propre canal : les lecteurs de
+La Tortue ne reçoivent que La Tortue, ceux d'Expression que Expression. Sans abonné, rien n'est envoyé. Ces notifications
+annoncent les publications aux **lecteurs** ; elles n'ont aucun rapport avec l'alerte e-mail de modération ci-dessus.
+Détails : `../notifications/README.md`.

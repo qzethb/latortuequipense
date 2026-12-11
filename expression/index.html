@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alice&amp;family=Vidaloka&amp;display=swap">
-  <link rel="stylesheet" href="liseuse.css?v=9">
+  <link rel="stylesheet" href="liseuse.css?v=11">
 </head>
 <body>
   <header>
@@ -21,15 +21,23 @@
     <span class="espace"></span>
     <button type="button" id="ouvrir-numeros" aria-haspopup="dialog">Numéros</button>
     <button type="button" id="ouvrir-commentaires" aria-haspopup="dialog">Commentaires</button>
-    <button type="button" id="son" aria-pressed="true">Son</button>
-    <button type="button" id="zoom">Agrandir</button>
-    <button type="button" id="plein-ecran" hidden>Plein écran</button>
-    <button type="button" id="notifications" aria-pressed="false" hidden>Notifications</button>
-    <button type="button" id="installer">Installer</button>
-    <a id="telecharger" download>PDF</a>
+    <button type="button" id="ouvrir-menu" aria-expanded="false" aria-controls="menu">Menu</button>
+
+    <!-- Options du journal : les mêmes boutons qu'avant, rangés dans un panneau (voir menu-journal.js). -->
+    <div id="menu" role="group" aria-label="Options du journal" hidden>
+      <p class="menu-titre">Lecture</p>
+      <button type="button" id="son" aria-pressed="true">Son</button>
+      <button type="button" id="zoom">Agrandir</button>
+      <button type="button" id="plein-ecran" hidden>Plein écran</button>
+      <p class="menu-titre">Journal</p>
+      <a id="telecharger" download>Télécharger le PDF</a>
+      <p class="menu-titre">Application</p>
+      <button type="button" id="installer">Installer</button>
+      <p id="aide-installation" role="status" hidden></p>
+      <button type="button" id="notifications" aria-pressed="false" hidden>Notifications</button>
+    </div>
   </header>
 
-  <p id="aide-installation" role="status" hidden></p>
 
   <div id="presentation" hidden>
     <p><em>Expression</em> est un nouveau périodique créé cette année à Sciences Po Aix. Vous pourrez retrouver des exemplaires papier au sein de l’établissement. Voir les <a href="../mentions-legales.html#expression">mentions légales</a>.</p>
@@ -74,6 +82,7 @@
   <script src="liseuse.js?v=2"></script>
   <script src="/commentaires.js"></script>
   <script src="commentaires-expression.js"></script>
+  <script src="menu-journal.js"></script>
   <script src="/pwa-config.js"></script>
   <script src="appli.js"></script>
   <script data-goatcounter="https://latortue.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>

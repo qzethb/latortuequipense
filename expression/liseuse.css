@@ -225,6 +225,8 @@ footer button { font-size: 1.6rem; line-height: 1; padding: 3px 18px 7px; border
   border-radius: 10px;
   background: var(--blanc);
 }
+/* Dans le menu, la consigne s'écrit sous « Installer », sans cadre. */
+#menu #aide-installation { margin: 2px 4px 6px; padding: 6px 10px; border: 0; border-left: 4px solid var(--noir); border-radius: 0; font-size: 0.9rem; line-height: 1.35; }
 #installer.attire { animation: attire 1.2s ease-in-out 3; }
 @keyframes attire { 50% { background: var(--noir); color: var(--blanc); } }
 @media (prefers-reduced-motion: reduce) { #installer.attire { animation: none; outline: 3px solid var(--noir); } }
@@ -267,3 +269,54 @@ footer button { font-size: 1.6rem; line-height: 1; padding: 3px 18px 7px; border
 #commentaires-expression .commentaires-statut { margin: 0; font-size: 0.9rem; }
 #commentaires-expression .commentaires-statut[data-etat="erreur"] { color: #b3261e; }
 #commentaires-expression .commentaires-statut[data-etat="ok"] { font-weight: bold; }
+
+/* Menu du journal : les options secondaires, dans un panneau blanc cerné de noir (comme la présentation). */
+#ouvrir-menu::after { content: "\25BE"; margin-left: 0.4em; }
+#ouvrir-menu[aria-expanded="true"]::after { content: "\25B4"; }
+#menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 12px;
+  z-index: 6;
+  display: grid;
+  gap: 2px;
+  width: min(19rem, calc(100% - 24px));
+  padding: 8px;
+  background: var(--blanc);
+  border: 3px solid var(--noir);
+  border-radius: 14px;
+  box-shadow: 0 14px 40px rgb(0 0 0 / 0.3);
+  animation: deployer 0.25s ease;
+}
+#menu .menu-titre {
+  margin: 10px 12px 2px;
+  font: 0.78rem/1.2 Vidaloka, Georgia, serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #555;
+}
+#menu .menu-titre:first-child { margin-top: 4px; }
+#menu button, #menu a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 9px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  text-align: left;
+  white-space: normal;
+  font-size: 1rem;
+}
+#menu button:hover:not(:disabled), #menu a:hover { background: var(--noir); color: var(--blanc); }
+/* L'état des réglages s'écrit à droite de la ligne. */
+#son::after { content: "activé"; }
+#son[aria-pressed="false"]::after { content: "coupé"; }
+#notifications::after { content: "désactivées"; }
+#notifications[aria-pressed="true"]::after { content: "activées"; }
+#son::after, #notifications::after { font-size: 0.85rem; opacity: 0.7; }
+#menu #son[aria-pressed="false"] { text-decoration: none; opacity: 1; }
+#menu #notifications[aria-pressed="true"] { background: transparent; color: inherit; }
+#menu #notifications[aria-pressed="true"]:hover { background: var(--noir); color: var(--blanc); }
