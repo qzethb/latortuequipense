@@ -17,6 +17,6 @@ ORIGINES_AUTORISEES = "https://latortuequipense.fr"
 # puis coller l'identifiant obtenu ci-dessous.
 [[kv_namespaces]]
 binding = "ABONNES"
-id = "REMPLACER_PAR_L_IDENTIFIANT_KV"
+id = "2385b1e1040144b9b2a1542d964e0558"
 
 # Le jeton ENVOI_TOKEN n'est jamais écrit ici : « npx wrangler secret put ENVOI_TOKEN ».
