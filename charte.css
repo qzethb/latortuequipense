@@ -2579,7 +2579,7 @@ footer.pied {
   text-align: center;
 }
 .pwa-fenetre::backdrop { background: rgb(0 0 0 / .62); }
-.pwa-fenetre h2 { margin: 0 0 6px; font-size: 24px; line-height: 1.2; color: var(--violet-profond); }
+.pwa-fenetre h2 { margin: 0 0 20px; font-size: 24px; line-height: 1.2; color: var(--violet-profond); }
 .pwa-fenetre p { margin: 0 0 20px; font-size: 14px; color: var(--texte-doux); }
 .pwa-tuiles { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 @media (max-width: 420px) { .pwa-tuiles { grid-template-columns: 1fr; } }
@@ -2621,6 +2621,7 @@ footer.pied {
 .commentaires h2 { margin: 0 0 22px; }
 
 .commentaires-liste { list-style: none; margin: 0 0 40px; padding: 0; display: grid; gap: 22px; }
+.commentaires-liste:empty { margin: 0 0 8px; }
 .commentaire { padding: 0 0 18px; border-bottom: 1px solid var(--lilas); }
 .commentaire:last-child { border-bottom: 0; }
 .commentaire-entete {

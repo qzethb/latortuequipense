@@ -30,10 +30,7 @@
 
   function dessinerListe(liste, commentaires) {
     liste.replaceChildren();
-    if (!commentaires.length) {
-      liste.append(el("li", { class: "commentaires-vide" }, "Aucun commentaire pour l’instant. Soyez le premier à réagir."));
-      return;
-    }
+    if (!commentaires.length) return; // rien à afficher : pas de message à la place
     for (const c of commentaires) {
       liste.append(el("li", { class: "commentaire" },
         el("p", { class: "commentaire-entete" },
@@ -46,7 +43,7 @@
   // Monte la zone de commentaires dans `parent` pour la page `page` (« articles/le-hussard », « expression/2026-12 »).
   function monter(parent, page, { titre = "Commentaires" } = {}) {
     const id = `commentaires-${Math.random().toString(36).slice(2, 8)}`;
-    const liste = el("ul", { class: "commentaires-liste", "aria-live": "polite" }, el("li", { class: "commentaires-vide" }, "Chargement…"));
+    const liste = el("ul", { class: "commentaires-liste", "aria-live": "polite" });
 
     const pseudo = el("input", { id: `${id}-pseudo`, name: "pseudo", type: "text", maxlength: PSEUDO_MAX, required: true, autocomplete: "nickname", "data-guillemets": "non" });
     const texte = el("textarea", { id: `${id}-texte`, name: "texte", rows: 5, maxlength: TEXTE_MAX, required: true });
@@ -59,7 +56,6 @@
     let ouvert = Date.now();
 
     const formulaire = el("form", { class: "commentaires-formulaire", novalidate: true },
-      el("h3", {}, "Laisser un commentaire"),
       el("p", { class: "commentaires-aide" },
         "Votre commentaire sera publié après relecture. Votre pseudo et votre texte seront visibles par tous ; aucune adresse e-mail n’est demandée. ",
         el("a", { href: "/confidentialite.html#commentaires" }, "En savoir plus")),

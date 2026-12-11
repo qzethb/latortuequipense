@@ -245,6 +245,7 @@ footer button { font-size: 1.6rem; line-height: 1; padding: 3px 18px 7px; border
 #commentaires-expression h2 { font-size: 1.3rem; margin: 0 0 14px; }
 #commentaires-expression .numeros-entete h2 { margin: 0; }
 #commentaires-expression .commentaires-liste { list-style: none; display: grid; gap: 16px; margin: 0 0 24px; }
+#commentaires-expression .commentaires-liste:empty { margin: 0 0 8px; }
 #commentaires-expression .commentaire { padding-bottom: 14px; border-bottom: 1px solid #ccc; }
 #commentaires-expression .commentaire:last-child { border-bottom: 0; }
 #commentaires-expression .commentaire-entete { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-bottom: 4px; font-size: 0.85rem; color: #555; }

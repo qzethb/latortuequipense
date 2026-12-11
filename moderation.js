@@ -52,7 +52,9 @@
     return reponse.json();
   }
 
+  const FORME_PAGE = /^(?:(?:articles|critiques)\/[a-z0-9][a-z0-9-]{0,100}|expression\/[a-z0-9][a-z0-9-]{0,30})$/;
   const adressePage = (page) => {
+    if (typeof page !== "string" || !FORME_PAGE.test(page)) return "#"; // jamais d'adresse inattendue dans un lien
     if (page.startsWith("expression/")) return `/expression/?n=${encodeURIComponent(page.slice("expression/".length))}`;
     return `/${page}.html`;
   };

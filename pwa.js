@@ -81,8 +81,6 @@
     const titre = document.createElement("h2");
     titre.id = "pwa-fenetre-titre";
     titre.textContent = "Quelle application installer ?";
-    const explication = document.createElement("p");
-    explication.textContent = "Chacune s’installe séparément, avec son propre logo.";
 
     const tuiles = document.createElement("div");
     tuiles.className = "pwa-tuiles";
@@ -117,7 +115,7 @@
     // Un clic en dehors de la fenêtre la ferme aussi.
     fenetre.addEventListener("click", (evenement) => { if (evenement.target === fenetre) fenetre.close(); });
 
-    fenetre.append(titre, explication, tuiles, fermer);
+    fenetre.append(titre, tuiles, fermer);
     document.body.append(fenetre);
     return fenetre;
   }
