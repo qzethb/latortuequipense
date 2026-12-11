@@ -1,3 +1,10 @@
+// Mesure d'audience sans cookies (GoatCounter)
+const goatcounter = document.createElement("script");
+goatcounter.async = true;
+goatcounter.src = "https://gc.zgo.at/count.js";
+goatcounter.dataset.goatcounter = "https://latortue.goatcounter.com/count";
+document.head.append(goatcounter);
+
 const themePreference = window.matchMedia("(prefers-color-scheme: dark)");
 const themeToggle = document.createElement("button");
 themeToggle.className = "theme-toggle";
