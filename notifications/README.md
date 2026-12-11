@@ -1,11 +1,5 @@
 # Notifications de La Tortue
 
-> **État actuel (11 décembre 2026) : les boutons de notifications sont retirés du site et d'Expression.**
-> Plus personne ne peut s'abonner ; le Worker Cloudflare, les workflows GitHub et les service workers
-> restent en place, inactifs, pour pouvoir remettre la fonction. Pour la rétablir : remettre le bouton
-> (voir l'historique git avant le commit « Retrait des boutons de notifications »), et la rubrique
-> « Application et notifications » de `confidentialite.html`.
-
 Ce dossier contient tout ce qu'il faut pour envoyer une notification aux lecteurs quand un article ou une critique paraît. Tout est gratuit.
 
 ## Comment ça marche

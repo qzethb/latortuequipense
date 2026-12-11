@@ -1,4 +1,4 @@
-// Expression en application : service worker propre au journal et bouton « Installer ».
+// Expression en application : service worker propre au journal, notifications et bouton « Installer ».
 (() => {
   "use strict";
   if (!("serviceWorker" in navigator)) return;
@@ -7,6 +7,90 @@
     .catch((erreur) => console.warn("Le service worker d’Expression n’a pas pu être enregistré.", erreur));
   if (document.readyState === "complete") enregistrer();
   else window.addEventListener("load", enregistrer);
+
+  /* ---- Notifications d'Expression (canal « expression ») ------------------------ */
+
+  const config = window.TORTUE_PWA;
+  const boutonNotifications = document.getElementById("notifications");
+  const CANAL = "expression";
+  const CLE_SYNCHRO = "expression-push-synchro";
+  const UN_JOUR = 24 * 60 * 60 * 1000;
+
+  const registration = () => Promise.race([
+    navigator.serviceWorker.ready,
+    new Promise((_, rejeter) => setTimeout(() => rejeter(new Error("Délai dépassé")), 6000)),
+  ]);
+  const envoyer = async (chemin, corps) => {
+    const reponse = await fetch(`${config.api}/${chemin}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(corps),
+    });
+    if (!reponse.ok) throw new Error(`Réponse ${reponse.status} du serveur de notifications`);
+  };
+  const noterSynchro = () => {
+    try { localStorage.setItem(CLE_SYNCHRO, String(Date.now())); } catch (erreur) { /* navigation privée */ }
+  };
+
+  async function actualiserNotifications() {
+    if (Notification.permission === "denied") {
+      boutonNotifications.hidden = true;
+      return;
+    }
+    let abonne = false;
+    try { abonne = Boolean(await (await registration()).pushManager.getSubscription()) && Notification.permission === "granted"; } catch (erreur) { /* pas encore prêt */ }
+    boutonNotifications.hidden = false;
+    boutonNotifications.setAttribute("aria-pressed", String(abonne));
+    boutonNotifications.title = abonne ? "Notifications activées : toucher pour les désactiver" : "Être prévenu à la sortie d’un nouveau numéro";
+    return abonne;
+  }
+
+  async function basculerNotifications() {
+    boutonNotifications.disabled = true;
+    try {
+      const reg = await registration();
+      const abonnement = await reg.pushManager.getSubscription();
+      if (abonnement && Notification.permission === "granted") {
+        const { endpoint } = abonnement;
+        await abonnement.unsubscribe();
+        await envoyer("desabonner", { endpoint }).catch(() => {});
+      } else {
+        // La demande d'autorisation doit partir d'un geste du lecteur : ici, ce clic.
+        if ((await Notification.requestPermission()) === "granted") {
+          const nouvel = abonnement || await reg.pushManager.subscribe({
+            userVisibleOnly: true,
+            applicationServerKey: config.cleVersOctets(config.cleVapid),
+          });
+          try {
+            await envoyer("abonner", { ...nouvel.toJSON(), canal: CANAL });
+          } catch (erreur) {
+            await nouvel.unsubscribe().catch(() => {});
+            throw erreur;
+          }
+          noterSynchro();
+        }
+      }
+    } catch (erreur) {
+      console.warn("Notifications d’Expression : échec.", erreur);
+    } finally {
+      boutonNotifications.disabled = false;
+      actualiserNotifications();
+    }
+  }
+
+  if (boutonNotifications && config && "PushManager" in window && "Notification" in window) {
+    boutonNotifications.addEventListener("click", basculerNotifications);
+    actualiserNotifications().then(async (abonne) => {
+      // Une fois par jour, on rappelle au serveur que cet appareil est abonné.
+      let derniere = 0;
+      try { derniere = Number(localStorage.getItem(CLE_SYNCHRO)) || 0; } catch (erreur) { /* navigation privée */ }
+      if (!abonne || Date.now() - derniere < UN_JOUR) return;
+      const abonnement = await (await registration()).pushManager.getSubscription();
+      if (abonnement) { await envoyer("abonner", { ...abonnement.toJSON(), canal: CANAL }); noterSynchro(); }
+    }).catch(() => {});
+  }
+
+  /* ---- Installation -------------------------------------------------------------- */
 
   const bouton = document.getElementById("installer");
   const aide = document.getElementById("aide-installation");

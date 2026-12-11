@@ -149,6 +149,7 @@ main {
 }
 
 #son[aria-pressed="false"] { text-decoration: line-through; opacity: 0.55; }
+#notifications[aria-pressed="true"] { background: var(--noir); color: var(--blanc); }
 
 footer {
   position: relative;
