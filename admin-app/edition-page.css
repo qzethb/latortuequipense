@@ -1,0 +1,3 @@
+/* Repères affichés pendant la modification d'une page (jamais publiés). */
+[contenteditable="true"] { outline: 1px dashed #8a8a8a; outline-offset: 4px; cursor: text; }
+[contenteditable="true"]:focus { outline: 2px solid #2563eb; }
