@@ -16,7 +16,11 @@ async function goat(chemin, parametres) {
     headers: { Authorization: `Bearer ${lireLocal(CLE_GOAT)}`, "Content-Type": "application/json" },
   });
   if (reponse.status === 401 || reponse.status === 403) throw new Error("Clé GoatCounter refusée : vérifiez-la dans les réglages.");
-  if (!reponse.ok) throw new Error(`GoatCounter a répondu ${reponse.status}.`);
+  if (!reponse.ok) {
+    // Le message de GoatCounter dit ce qui bloque : on l'affiche avec la requête concernée.
+    const detail = (await reponse.text().catch(() => "")).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().slice(0, 300);
+    throw new Error(`GoatCounter a répondu ${reponse.status} sur « ${chemin} »${detail ? ` : ${detail}` : "."}`);
+  }
   return reponse.json();
 }
 
