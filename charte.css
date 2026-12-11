@@ -2544,7 +2544,18 @@ footer.pied {
 .pwa-commande:not([hidden]) { display: contents; }
 .pwa-rangee .pwa-statut { flex-basis: 100%; margin: 0; }
 
-/* Pied de page : centrée, entre les colonnes et le copyright. */
+/* Pied de page : centrée, entre les colonnes et le copyright. Les boutons y portent la
+   même police que les liens voisins (mêmes capitales, même graisse, même taille). */
+:root body:not(.adm) .pwa-rangee--pied .pwa-bouton,
+.pwa-rangee--pied .pwa-bouton {
+  padding: 9px 16px;
+  font-family: var(--police);
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: .065em;
+  text-transform: uppercase;
+}
 .pwa-rangee--pied { justify-content: center; margin: 0 0 44px; }
 .pwa-rangee--pied .pwa-statut { text-align: center; max-width: none; }
 
