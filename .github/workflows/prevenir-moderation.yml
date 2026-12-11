@@ -4,6 +4,7 @@ name: Prévenir des commentaires à modérer
 # S'il y en a, ouvre ou met à jour l'alerte « Commentaires à modérer » : GitHub envoie alors un e-mail au
 # propriétaire du dépôt. L'alerte se ferme toute seule quand tout est relu. Aucun secret n'est nécessaire.
 # Se lance aussi quand le script change, et à la demande (onglet Actions → Run workflow).
+# Note : GitHub retarde parfois les tâches planifiées (jusqu'à une heure pour un workflow tout neuf).
 on:
   schedule:
     - cron: "*/15 * * * *"
