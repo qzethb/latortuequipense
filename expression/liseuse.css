@@ -29,6 +29,7 @@ h1 { font-size: 1.35rem; letter-spacing: -0.02em; }
 
 /* Présentation : se déploie par-dessus le livre, sans le déplacer. */
 header { position: relative; }
+#presentation a { color: inherit; text-decoration: underline; }
 #presentation {
   position: absolute;
   top: 56px;
