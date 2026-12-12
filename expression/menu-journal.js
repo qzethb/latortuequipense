@@ -1,5 +1,5 @@
 // Menu du journal : un bouton « Menu » ouvre le panneau des options (son, agrandir, plein écran, PDF,
-// installation, notifications). Les boutons gardent leurs identifiants : liseuse.js et appli.js n'ont rien à savoir.
+// installation). Les boutons gardent leurs identifiants : liseuse.js et appli.js n'ont rien à savoir.
 (() => {
   "use strict";
 
@@ -14,7 +14,7 @@
 
   bouton.addEventListener("click", () => ouvrir(menu.hidden));
 
-  // Les actions qui changent l'écran referment le panneau ; le son et les notifications restent ouverts :
+  // Les actions qui changent l'écran referment le panneau ; le son reste ouvert :
   // on voit tout de suite leur nouvel état. « Installer » ne referme que si le navigateur propose lui-même
   // l'installation ; sinon une consigne s'écrit sous le bouton et le panneau reste ouvert pour qu'on la lise.
   const REFERMENT = new Set(["zoom", "plein-ecran", "telecharger"]);

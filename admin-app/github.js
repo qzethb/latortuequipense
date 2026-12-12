@@ -74,6 +74,7 @@ export async function arborescence(ref = CONFIG.branche) {
 export const DOSSIERS = {
   article: { publie: "articles-data", avenir: "articles-data-avenir" },
   critique: { publie: "critiques-data", avenir: "critiques-data-avenir" },
+  vulgarisation: { publie: "vulgarisations-data", avenir: "vulgarisations-data-avenir" },
 };
 
 // Tous les articles et critiques, publiés et à venir.

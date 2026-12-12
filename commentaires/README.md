@@ -116,11 +116,3 @@ refuse.
 Cloudflare Workers : 100 000 requêtes par jour. D1 : 100 000 écritures et 5 millions de lectures par jour. Très au-delà
 de l'usage d'un journal. Si un jour le site est attaqué par des robots, une règle de limitation dans le tableau de bord
 Cloudflare (Sécurité → WAF → Règles de limitation) sur `/api/commentaires/ajouter` ajouterait une protection de plus.
-
-## Les notifications « push » (téléphone)
-
-Elles sont **actives** : les lecteurs peuvent s'abonner avec « Activer les notifications » (pied de page du site, page
-Newsletter) ou avec « Notifications » dans le menu d'Expression. Chaque application a son propre canal : les lecteurs de
-La Tortue ne reçoivent que La Tortue, ceux d'Expression que Expression. Sans abonné, rien n'est envoyé. Ces notifications
-annoncent les publications aux **lecteurs** ; elles n'ont aucun rapport avec l'alerte e-mail de modération ci-dessus.
-Détails : `../notifications/README.md`.

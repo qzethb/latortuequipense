@@ -29,13 +29,17 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT_DIR / "articles-data"
 CRITIQUES_DATA_DIR = ROOT_DIR / "critiques-data"
 CRITIQUES_AVENIR_DIR = ROOT_DIR / "critiques-data-avenir"
+VULGARISATIONS_DATA_DIR = ROOT_DIR / "vulgarisations-data"
+VULGARISATIONS_AVENIR_DIR = ROOT_DIR / "vulgarisations-data-avenir"
 AVENIR_DIR = ROOT_DIR / "articles-data-avenir"
 EDITO_PATH = ROOT_DIR / "site-data" / "edito.json"
 ARTICLES_DIR = ROOT_DIR / "articles"
 CRITIQUES_DIR = ROOT_DIR / "critiques"
+VULGARISATIONS_DIR = ROOT_DIR / "vulgarisations"
 INDEX_PATH = ROOT_DIR / "index.html"
 LIST_PATH = ROOT_DIR / "articles.html"
 CRITIQUE_LIST_PATH = ROOT_DIR / "critique.html"
+VULGARISATION_LIST_PATH = ROOT_DIR / "vulgarisation.html"
 SITEMAP_PATH = ROOT_DIR / "sitemap.xml"
 # Sitemap au format Google Actualités : seuls les articles des 2 derniers jours y figurent (règle de Google).
 SITEMAP_ACTUALITES_PATH = ROOT_DIR / "sitemap-actualites.xml"
@@ -66,6 +70,10 @@ AVENIR_START = "<!-- AVENIR_DEBUT -->"
 AVENIR_END = "<!-- AVENIR_FIN -->"
 CRITIQUES_ACCUEIL_START = "<!-- CRITIQUES_ACCUEIL_DEBUT -->"
 CRITIQUES_ACCUEIL_END = "<!-- CRITIQUES_ACCUEIL_FIN -->"
+VULGARISATIONS_ACCUEIL_START = "<!-- VULGARISATIONS_ACCUEIL_DEBUT -->"
+VULGARISATIONS_ACCUEIL_END = "<!-- VULGARISATIONS_ACCUEIL_FIN -->"
+# Vignette facultative d'une vulgarisation (affichée à la place de la caricature).
+VULGARISATION_IMAGE_PATTERN = re.compile(r"images/vignettes/[a-z0-9][a-z0-9._-]*\.(?:png|jpg|webp)")
 # Repère placé dans chaque page générée : seules ces pages peuvent être supprimées automatiquement.
 MARQUEUR_GENERE = "<!-- Page générée par scripts/generer_articles.py : ne pas modifier à la main -->"
 # Dans « Articles à venir » : True affiche « Prévu le 3 novembre 2026 », False affiche « À venir ».
@@ -94,6 +102,7 @@ ENTETE_NAVIGATION = """    <header>
       <nav id="navigation-principale" class="navigation" aria-label="Navigation principale">
         <a href="../index.html#articles">Articles</a>
         <a href="../critique.html">Critiques</a>
+        <a href="../vulgarisation.html">Vulgarisation</a>
         <a href="../a-propos.html">À propos</a>
       </nav>
     </header>"""
@@ -106,6 +115,7 @@ PIED_DE_PAGE = """    <footer class="pied">
             <li><a href="../index.html">Accueil</a></li>
             <li><a href="../articles.html">Articles</a></li>
             <li><a href="../critique.html">Critiques</a></li>
+            <li><a href="../vulgarisation.html">Vulgarisation</a></li>
             <li><a href="../a-propos.html">À propos et contact</a></li>
           </ul>
         </nav>
@@ -410,7 +420,16 @@ def valider_article(data: Any, source: Path) -> dict[str, Any]:
     return article
 
 
-def charger_articles(dossier: Path = DATA_DIR) -> list[dict[str, Any]]:
+def valider_vulgarisation(data: Any, source: Path) -> dict[str, Any]:
+    vulgarisation = valider_article(data, source)
+    image = vulgarisation.get("image", "")
+    if image and (not isinstance(image, str) or not VULGARISATION_IMAGE_PATTERN.fullmatch(image)):
+        raise ValueError(f"{source}: « image » doit désigner un fichier de images/vignettes/.")
+    vulgarisation["image"] = image
+    return vulgarisation
+
+
+def charger_articles(dossier: Path = DATA_DIR, valider=valider_article) -> list[dict[str, Any]]:
     # Git ne garde pas les dossiers vides : un dossier absent signifie « aucun article ».
     if not dossier.exists():
         return []
@@ -424,7 +443,7 @@ def charger_articles(dossier: Path = DATA_DIR) -> list[dict[str, Any]]:
             raise ValueError(
                 f"{fichier_json}:{erreur.lineno}:{erreur.colno}: JSON invalide ({erreur.msg})."
             ) from erreur
-        article = valider_article(data, fichier_json)
+        article = valider(data, fichier_json)
         if article["slug"] in slugs:
             raise ValueError(f"Slug d’article en double : {article['slug']}")
         slugs.add(article["slug"])
@@ -551,7 +570,7 @@ def balises_presse(article: dict[str, Any]) -> str:
     `article` contient : slug, titre, description, date_obj, image (URL absolue),
     et éventuellement titre_partage et motscles.
     """
-    url = f"{DOMAINE_SITE}/articles/{article['slug']}.html"
+    url = f"{DOMAINE_SITE}/{article.get('rubrique', 'articles')}/{article['slug']}.html"
     titre_partage = article.get("titre_partage") or article["titre"]
     date_iso = article["date_obj"].isoformat()
     donnees = {
@@ -679,7 +698,7 @@ def mettre_a_jour_balises_presse(article: dict[str, Any]) -> None:
             fichier.write(nouveau)
 
 
-def generer_page_article(article: dict[str, Any]) -> None:
+def generer_page_article(article: dict[str, Any], rubrique: str = "articles") -> None:
     titre = echapper(article["titre"])
     meta_title = echapper(article["meta_title"] or f'{article["titre"]} — La Tortue')
     meta_description = echapper(article["meta_description"] or article["description"])
@@ -707,15 +726,23 @@ def generer_page_article(article: dict[str, Any]) -> None:
     )
     formule_assets = KATEX_ASSETS if contient_formules(article["corps"]) else ""
     presse = balises_presse({
+        "rubrique": rubrique,
         "slug": article["slug"],
         "titre": article["titre"],
         "titre_partage": article["meta_title"] or article["titre"],
         "description": meta_description_brute,
         "date_obj": article["date_obj"],
-        "image": article["image"],
+        "image": (
+            f"{DOMAINE_SITE}/{article.get('image') or 'images/caricatures/caricature-1.jpg'}"
+            if rubrique == "vulgarisations" else article["image"]
+        ),
         "motscles": article["motscles"],
     }).strip("\n")
 
+    lien_retour = (
+        '<a class="lien" href="../vulgarisation.html">Retour à la vulgarisation scientifique</a>'
+        if rubrique == "vulgarisations" else '<a class="lien" href="../index.html">Retour à l’accueil</a>'
+    )
     html_content = f"""<!DOCTYPE html>
 {MARQUEUR_GENERE}
 <html lang="fr">
@@ -763,7 +790,7 @@ def generer_page_article(article: dict[str, Any]) -> None:
 
     <div class="billet-fin">
       <div class="ornement"></div>
-      <a class="lien" href="../index.html">Retour à l’accueil</a>
+      {lien_retour}
     </div>
 
 {PIED_DE_PAGE}
@@ -772,8 +799,9 @@ def generer_page_article(article: dict[str, Any]) -> None:
 </body>
 </html>
 """
-    ARTICLES_DIR.mkdir(parents=True, exist_ok=True)
-    ecrire(ARTICLES_DIR / f"{article['slug']}.html", html_content)
+    dossier_sortie = VULGARISATIONS_DIR if rubrique == "vulgarisations" else ARTICLES_DIR
+    dossier_sortie.mkdir(parents=True, exist_ok=True)
+    ecrire(dossier_sortie / f"{article['slug']}.html", html_content)
 
 
 def generer_page_critique(critique: dict[str, Any]) -> None:
@@ -877,8 +905,8 @@ def debut_article(corps: str, limite: int = 600) -> str:
     texte = ""
     for paragraphe in re.findall(r"<p\b[^>]*>(.*?)</p>", corps, re.IGNORECASE | re.DOTALL):
         brut = texte_critique_sans_html(paragraphe)
-        # Les avertissements placés en tête ne sont pas le début de l'article.
-        if not brut or (not texte and brut.upper().startswith("IMPORTANT")):
+        # Les avertissements et la mention des sources placés en tête ne sont pas le début de l’article.
+        if not brut or (not texte and (brut.upper().startswith("IMPORTANT") or brut.startswith("Cet article s’appuie sur"))):
             continue
         texte = f"{texte} {brut}".strip()
         if len(texte) >= limite:
@@ -886,7 +914,7 @@ def debut_article(corps: str, limite: int = 600) -> str:
     return texte
 
 
-def generer_apercu(article: dict[str, Any], liste_complete: bool) -> str:
+def generer_apercu(article: dict[str, Any], liste_complete: bool, rubrique: str = "articles") -> str:
     slug = echapper(article["slug"])
     description_id = f"description-{slug}-genere"
     tags = ", ".join(article["tags"])
@@ -905,8 +933,12 @@ def generer_apercu(article: dict[str, Any], liste_complete: bool) -> str:
             f' data-motscles="{echapper(motscles)}"'
         )
 
+    vignette = (
+        f' data-vignette style="--vignette: url(\'{echapper(article["image"])}\')"'
+        if article.get("image") and rubrique == "vulgarisations" else ""
+    )
     return f"""<article class="article-row">
-  <a class="article" href="articles/{slug}.html"{metadonnees}>
+  <a class="article" href="{rubrique}/{slug}.html"{metadonnees}{vignette}>
     <span class="date">{echapper(article["date_affichee"])}</span>
     <div class="article-corps">
       <h2>{echapper(article["titre"])}</h2>
@@ -958,11 +990,11 @@ def mettre_a_jour_page(
             fichier.write(nouveau)
 
 
-def supprimer_pages_orphelines(slugs: set[str]) -> None:
+def supprimer_pages_orphelines(slugs: set[str], dossier: Path = ARTICLES_DIR) -> None:
     """Supprime les pages générées dont l'article JSON n'existe plus."""
-    if not ARTICLES_DIR.exists():
+    if not dossier.exists():
         return
-    for page in sorted(ARTICLES_DIR.glob("*.html")):
+    for page in sorted(dossier.glob("*.html")):
         if page.stem in slugs:
             continue
         if MARQUEUR_GENERE in lire(page)[:600]:
@@ -1054,12 +1086,13 @@ def generer_apercu_critique(critique: dict[str, Any]) -> str:
 </article>"""
 
 
-def generer_sitemap(articles: list[dict[str, Any]], critiques: list[dict[str, Any]]) -> None:
+def generer_sitemap(articles: list[dict[str, Any]], critiques: list[dict[str, Any]], vulgarisations: list[dict[str, Any]] = ()) -> None:
     """Génère et met à jour automatiquement le fichier sitemap.xml."""
     pages_fixes = [
         "/",
         "/articles.html",
         "/critique.html",
+        "/vulgarisation.html",
         "/a-propos.html",
         "/newsletter.html",
         "/confidentialite.html",
@@ -1082,6 +1115,12 @@ def generer_sitemap(articles: list[dict[str, Any]], critiques: list[dict[str, An
         url_elements.append(
             f"  <url>\n    <loc>{DOMAINE_SITE}/critiques/{slug}.html</loc>\n"
             f"    <lastmod>{critique['date_obj'].isoformat()}</lastmod>\n  </url>"
+        )
+
+    for vulgarisation in vulgarisations:
+        url_elements.append(
+            f"  <url>\n    <loc>{DOMAINE_SITE}/vulgarisations/{echapper(vulgarisation['slug'])}.html</loc>\n"
+            f"    <lastmod>{vulgarisation['date_obj'].isoformat()}</lastmod>\n  </url>"
         )
 
     slugs_generes = {article["slug"] for article in articles}
@@ -1193,6 +1232,12 @@ def main() -> None:
     articles = charger_articles(DATA_DIR)
     critiques = charger_critiques(CRITIQUES_DATA_DIR)
     avenir = charger_articles(AVENIR_DIR)
+    vulgarisations = charger_articles(VULGARISATIONS_DATA_DIR, valider_vulgarisation)
+    vulgarisations_publiees = {vulgarisation["slug"] for vulgarisation in vulgarisations}
+    vulgarisations_avenir = [
+        vulgarisation for vulgarisation in charger_articles(VULGARISATIONS_AVENIR_DIR, valider_vulgarisation)
+        if vulgarisation["slug"] not in vulgarisations_publiees
+    ]
     if not articles:
         print(f"Aucun fichier JSON d’article dans {DATA_DIR} : les listes seront vides.")
 
@@ -1219,6 +1264,8 @@ def main() -> None:
     verifier_marqueurs(INDEX_PATH, CRITIQUES_ACCUEIL_START, CRITIQUES_ACCUEIL_END)
     verifier_marqueurs(LIST_PATH)
     verifier_marqueurs(CRITIQUE_LIST_PATH)
+    verifier_marqueurs(VULGARISATION_LIST_PATH)
+    verifier_marqueurs(INDEX_PATH, VULGARISATIONS_ACCUEIL_START, VULGARISATIONS_ACCUEIL_END)
 
     # Caricature fixe de chaque article (pages générées et écrites à la main) : image de l'article.
     articles_manuels = charger_articles_manuels(publies)
@@ -1232,6 +1279,9 @@ def main() -> None:
     for critique in critiques:
         generer_page_critique(critique)
     supprimer_critiques_orphelines({critique["slug"] for critique in critiques})
+    for vulgarisation in vulgarisations:
+        generer_page_article(vulgarisation, "vulgarisations")
+    supprimer_pages_orphelines(vulgarisations_publiees, VULGARISATIONS_DIR)
 
     apercus_accueil = [generer_apercu(article, False) for article in articles[:3]]
     apercus_liste = [generer_apercu(article, True) for article in articles]
@@ -1244,15 +1294,25 @@ def main() -> None:
     )
     mettre_a_jour_page(LIST_PATH, apercus_liste)
     mettre_a_jour_page(
+        INDEX_PATH,
+        [generer_apercu(vulgarisation, False, "vulgarisations") for vulgarisation in vulgarisations[:3]],
+        VULGARISATIONS_ACCUEIL_START,
+        VULGARISATIONS_ACCUEIL_END,
+    )
+    mettre_a_jour_page(
+        VULGARISATION_LIST_PATH,
+        [generer_apercu(vulgarisation, True, "vulgarisations") for vulgarisation in vulgarisations],
+    )
+    mettre_a_jour_page(
         CRITIQUE_LIST_PATH,
         [generer_apercu_critique(critique) for critique in critiques],
     )
     appliquer_caricatures_aux_listes(INDEX_PATH, caricatures)
     appliquer_caricatures_aux_listes(LIST_PATH, caricatures)
-    remplacer_entre_marqueurs(INDEX_PATH, AVENIR_START, AVENIR_END, generer_avenir(avenir, critiques_avenir))
+    remplacer_entre_marqueurs(INDEX_PATH, AVENIR_START, AVENIR_END, generer_avenir(avenir + vulgarisations_avenir, critiques_avenir))
     if edito is not None:
         remplacer_entre_marqueurs(INDEX_PATH, EDITO_START, EDITO_END, generer_edito(edito))
-    generer_sitemap(articles, critiques)
+    generer_sitemap(articles, critiques, vulgarisations)
 
     # Google Actualités / Discover : balises des pages écrites à la main, sitemap d'actualités et flux RSS.
     for article in articles_manuels:
@@ -1268,9 +1328,9 @@ def main() -> None:
     ecrire_caricatures(caricatures)
 
     print(
-        f"{len(articles)} article(s) et {len(critiques)} critique(s) généré(s), "
+        f"{len(articles)} article(s), {len(critiques)} critique(s) et {len(vulgarisations)} vulgarisation(s) généré(s), "
         f"{len(avenir)} article(s) et {len(critiques_avenir)} critique(s) à venir ; "
-        "index.html, articles.html, critique.html et sitemap.xml mis à jour."
+        "index.html, articles.html, critique.html, vulgarisation.html et sitemap.xml mis à jour."
     )
 
 

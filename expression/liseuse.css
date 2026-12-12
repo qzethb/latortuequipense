@@ -149,7 +149,6 @@ main {
 }
 
 #son[aria-pressed="false"] { text-decoration: line-through; opacity: 0.55; }
-#notifications[aria-pressed="true"] { background: var(--noir); color: var(--blanc); }
 
 footer {
   position: relative;
@@ -314,9 +313,5 @@ footer button { font-size: 1.6rem; line-height: 1; padding: 3px 18px 7px; border
 /* L'état des réglages s'écrit à droite de la ligne. */
 #son::after { content: "activé"; }
 #son[aria-pressed="false"]::after { content: "coupé"; }
-#notifications::after { content: "désactivées"; }
-#notifications[aria-pressed="true"]::after { content: "activées"; }
-#son::after, #notifications::after { font-size: 0.85rem; opacity: 0.7; }
+#son::after { font-size: 0.85rem; opacity: 0.7; }
 #menu #son[aria-pressed="false"] { text-decoration: none; opacity: 1; }
-#menu #notifications[aria-pressed="true"] { background: transparent; color: inherit; }
-#menu #notifications[aria-pressed="true"]:hover { background: var(--noir); color: var(--blanc); }

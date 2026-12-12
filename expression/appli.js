@@ -1,5 +1,4 @@
-// Expression en application : service worker propre au journal, notifications (canal « expression »)
-// et bouton « Installer ». Les outils communs sont dans /pwa-config.js.
+// Expression en application : service worker propre au journal et bouton « Installer ». Les outils communs sont dans /pwa-config.js.
 (() => {
   "use strict";
 
@@ -19,7 +18,7 @@
   // Tant qu'un bouton de la rubrique « Application » est visible, on garde son titre.
   const actualiserTitre = () => {
     if (!titreApplication) return;
-    titreApplication.hidden = !document.querySelector("#installer:not([hidden]), #notifications:not([hidden])");
+    titreApplication.hidden = !document.querySelector("#installer:not([hidden])");
   };
 
   if (!("serviceWorker" in navigator) || !config) return;
@@ -28,52 +27,6 @@
     .catch((erreur) => console.warn("Le service worker d’Expression n’a pas pu être enregistré.", erreur));
   if (document.readyState === "complete") enregistrer();
   else window.addEventListener("load", enregistrer);
-
-  /* ---- Notifications ------------------------------------------------------------ */
-
-  const boutonNotifications = document.getElementById("notifications");
-  const push = config.notifications(APPLI);
-
-  async function actualiserNotifications() {
-    const etat = await push.etat();
-    boutonNotifications.setAttribute("aria-pressed", String(etat === "actif"));
-    boutonNotifications.title = etat === "actif"
-      ? "Notifications activées : toucher pour les désactiver"
-      : "Être prévenu à la sortie d’un nouveau numéro";
-    return etat;
-  }
-
-  // Le bouton reste visible dans tous les cas : quand le navigateur ne peut pas, il explique pourquoi.
-  async function basculerNotifications() {
-    boutonNotifications.disabled = true;
-    dire("");
-    try {
-      const etat = await push.etat();
-      if (etat === "bloque") {
-        dire("Les notifications sont bloquées pour ce site : autorisez-les dans les réglages de votre navigateur.");
-      } else if (etat === "indisponible") {
-        dire(surIphone && !config.estInstalle()
-          ? "Sur iPhone et iPad, installez d’abord Expression (« Installer » ci-dessus), puis ouvrez-la depuis l’écran d’accueil pour activer les notifications."
-          : "Ce navigateur ne permet pas les notifications. Essayez avec Chrome, Edge ou Safari.");
-      } else if (etat === "actif") {
-        await push.desactiver();
-      } else {
-        await push.activer();
-      }
-    } catch (erreur) {
-      console.warn("Notifications d’Expression : échec.", erreur);
-      dire("Impossible de modifier les notifications pour le moment. Réessayez plus tard.");
-    } finally {
-      boutonNotifications.disabled = false;
-      actualiserNotifications();
-    }
-  }
-
-  if (boutonNotifications) {
-    boutonNotifications.hidden = false;
-    boutonNotifications.addEventListener("click", basculerNotifications);
-    actualiserNotifications().then(() => push.resynchroniser()).catch(() => {});
-  }
 
   /* ---- Installation -------------------------------------------------------------- */
 

@@ -1,0 +1,35 @@
+{
+  "slug": "marx-et-la-monnaie",
+  "titre": "Marx et la monnaie",
+  "soustitre": "Pourquoi la monnaie n’est pas une marchandise comme une autre",
+  "date": "2026-12-12",
+  "description": "La monnaie, chez les néoclassiques, n’est qu’une marchandise comme une autre. Marx s’y oppose : dans une économie marchande, elle recompose le lien social que le marché a fragmenté.",
+  "temps_lecture": "3 min",
+  "tags": [
+    "Économie",
+    "Monnaie"
+  ],
+  "disciplines": [
+    "Économie",
+    "Sociologie"
+  ],
+  "categories": [],
+  "motscles": [
+    "Marx",
+    "monnaie",
+    "économie marchande",
+    "économie non-marchande",
+    "néoclassiques",
+    "Aglietta",
+    "Orléan",
+    "Beitone",
+    "lien social",
+    "division sociale du travail"
+  ],
+  "image": "images/vignettes/marx-et-la-monnaie.jpg",
+  "meta_title": "",
+  "meta_description": "",
+  "publie_le": "2026-12-12T08:00:00.000Z",
+  "corps": "<p>Cet article s’appuie sur <em>Introduction à l’économie monétaire</em> d’Alain Beitone, Christophe Rodigues et Estelle Hemdane.</p>\n<p>La monnaie, chez les néoclassiques, est une marchandise comme une autre, tant qu’elle accomplit ses fonctions de réserve de valeur, d’intermédiaire des échanges et d’unité de compte. Marx est opposé à cette conception fonctionnaliste, mais avant de comprendre pourquoi, il faudra revenir sur l’une des grandes distinctions que fait l’auteur. Il existe, selon lui, deux types d’économies en fonction de la destination du bien produit&nbsp;:</p>\n<ul>\n<li><p><strong>Les économies non-marchandes</strong>&nbsp;: lorsque le bien produit est à destination de soi ou de la communauté, on dit alors qu’on se trouve dans une économie non-marchande. La coordination se fait avant la production (<em>ex-ante</em>) et selon trois logiques&nbsp;: elle est hiérarchique (et donc centralisée) lorsqu’il existe une autorité qui attribue les rôles et décide des quantités&nbsp;; coopérative, lorsqu’il y a un dialogue ou discussion autour de ces mêmes modalités de production&nbsp;; et enfin, communautaire lorsque ce sont les normes, explicites ou implicites, qui en décident. L’utilité sociale du travail est reconnue d’emblée par le groupe.</p></li>\n<li><p><strong>Les économies marchandes</strong>&nbsp;: lorsque le bien produit est à destination du marché, on dit alors qu’on se trouve dans une économie marchande (le marché). Le bien produit est d’ailleurs une marchandise. Dans une telle situation, la coordination se fait après la production (<em>ex-post</em>) au moment de la mise en vente et elle est décentralisée, d’individu à individu, qui se mettent d’accord sur un prix commun – du moins dans le schéma classique de l’échange marchand.</p></li>\n</ul>\n<div class=\"tableau-defile\">\n<table class=\"texte\">\n<caption>Tableau&nbsp;: économie non-marchande et économie marchande</caption>\n<thead>\n<tr>\n<th></th>\n<th>Économie non-marchande</th>\n<th>Économie marchande</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<th scope=\"row\">Destination de la production</th>\n<td>Pour soi ou la communauté</td>\n<td>Pour le marché</td>\n</tr>\n<tr>\n<th scope=\"row\">Mode de coordination</th>\n<td>Selon trois logiques&nbsp;: hiérarchique, coopérative ou communautaire</td>\n<td>Par le marché et par les prix</td>\n</tr>\n<tr>\n<th scope=\"row\">Temporalité de la coordination</th>\n<td>A priori de la production</td>\n<td>A posteriori de la production</td>\n</tr>\n<tr>\n<th scope=\"row\">Preuve de l’utilité sociale de la production</th>\n<td>Aucune, elle est décidée et négociée en amont par le groupe</td>\n<td>Lorsque la production est achetée</td>\n</tr>\n<tr>\n<th scope=\"row\">Conséquence sur le social</th>\n<td>Renforcement des liens sociaux</td>\n<td>Fragmentation des liens sociaux</td>\n</tr>\n<tr>\n<th scope=\"row\">Présence d’une monnaie comme mécanisme central de coordination</th>\n<td>Non</td>\n<td>Oui</td>\n</tr>\n</tbody>\n</table>\n</div>\n<p>Dans une économie marchande, les producteurs sont à la fois indépendants dans leurs décisions et interdépendants dans la satisfaction de leurs besoins (c’est-à-dire que chacun nécessite ce que l’autre produit). Cette division sociale du travail sans planification préalable provoque une fragmentation des liens sociaux. Tant que la marchandise n’est pas vendue, le producteur ignore si son travail privé sera reconnu comme utile par la société. La monnaie est alors ce moyen qui permet de comparer les marchandises entre elles et de recomposer le lien entre les agents économiques que le marché a séparé. Selon les mots d’Aglietta et Orléan, la monnaie est alors l’institution qui assure «&nbsp;la conversion de l’individuel en collectif&nbsp;» et du «&nbsp;privé en social&nbsp;».</p>",
+  "notes": ""
+}

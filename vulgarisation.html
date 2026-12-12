@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vulgarisation scientifique — La Tortue</title>
+<meta name="description" content="Vulgarisation scientifique : des articles courts de La Tortue pour comprendre des concepts, des théories et des travaux de recherche en sciences humaines et sociales.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&amp;family=Oswald:wght@400;500;600&amp;family=Playfair+Display:wght@500;700;800&amp;display=swap">
+<link rel="stylesheet" href="charte.css">
+<link rel="stylesheet" href="listes.css">
+<script src="menu.js" defer></script>
+<link rel="icon" type="image/png" href="favicon/favicon-96x96.png" sizes="96x96" />
+<link rel="icon" type="image/svg+xml" href="favicon/favicon.svg" />
+<link rel="shortcut icon" href="favicon/favicon.ico" />
+<link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png" />
+<link rel="manifest" href="favicon/site.webmanifest" />
+</head>
+<body class="page-articles">
+  <div class="page">
+
+    <header>
+      <a class="marque" href="index.html">
+        <img class="logo" src="logo.svg" alt="La Tortue">
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navigation-principale">
+        <span class="menu-toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+      <nav id="navigation-principale" class="navigation" aria-label="Navigation principale">
+        <a href="articles.html">Articles</a>
+        <a href="critique.html">Critiques</a>
+        <a href="vulgarisation.html" aria-current="page">Vulgarisation</a>
+        <a href="a-propos.html">À propos</a>
+      </nav>
+    </header>
+
+    <div class="bandeau-recherche" id="bandeau-recherche" hidden>
+      <form class="bandeau-recherche-formulaire" role="search" aria-label="Recherche rapide dans les articles">
+        <label class="sr-only" for="recherche-rapide">Rechercher un article</label>
+        <input type="search" id="recherche-rapide" placeholder="Rechercher un article" autocomplete="off">
+        <button type="button" id="effacer-rapide" aria-label="Effacer la recherche" hidden>×</button>
+        <button type="submit" class="bandeau-recherche-submit" aria-label="Rechercher">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="10.8" cy="10.8" r="6.8"></circle>
+            <path d="m16 16 4.2 4.2"></path>
+          </svg>
+        </button>
+      </form>
+    </div>
+
+    <section class="billet-entete">
+      <h1>Vulgarisation scientifique</h1>
+      <p class="resultats" id="resultats" aria-live="polite"></p>
+    </section>
+
+    <main>
+      <div class="outils">
+        <form class="recherche" role="search" id="formulaire">
+          <svg class="recherche-icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="10.8" cy="10.8" r="6.8"></circle>
+            <path d="m16 16 4.2 4.2"></path>
+          </svg>
+          <label class="sr-only" for="recherche">Rechercher un article</label>
+          <input type="search" id="recherche" name="q" placeholder="Rechercher un article" autocomplete="off">
+          <button type="button" id="effacer" hidden>Effacer</button>
+        </form>
+
+        <div class="filtres-menus">
+
+          <div class="menu-tags" data-cle="tags" data-param="tag">
+            <button type="button" class="menu-tags-bouton" aria-expanded="false" aria-controls="tags-panneau">
+              <span>Tags</span>
+              <span class="menu-tags-nombre" hidden></span>
+            </button>
+            <div class="menu-tags-panneau" id="tags-panneau" role="group" aria-label="Filtrer par tag" hidden>
+              <label class="menu-tags-option"><input type="checkbox" value="Économie"><span>Économie</span></label>
+              <label class="menu-tags-option"><input type="checkbox" value="Monnaie"><span>Monnaie</span></label>
+              <button type="button" class="menu-tags-reset" hidden>Tout décocher</button>
+            </div>
+          </div>
+
+          <div class="menu-tags" data-cle="disciplines" data-param="discipline">
+            <button type="button" class="menu-tags-bouton" aria-expanded="false" aria-controls="disciplines-panneau">
+              <span>Discipline</span>
+              <span class="menu-tags-nombre" hidden></span>
+            </button>
+            <div class="menu-tags-panneau" id="disciplines-panneau" role="group" aria-label="Filtrer par discipline" hidden>
+              <label class="menu-tags-option"><input type="checkbox" value="Économie"><span>Économie</span></label>
+              <label class="menu-tags-option"><input type="checkbox" value="Sociologie"><span>Sociologie</span></label>
+              <button type="button" class="menu-tags-reset" hidden>Tout décocher</button>
+            </div>
+          </div>
+
+          <button type="button" class="actualiser-filtres" id="actualiser-filtres" aria-label="Actualiser les résultats avec les filtres sélectionnés" title="Actualiser les résultats avec les filtres sélectionnés" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M20 11a8.1 8.1 0 0 0-14.9-4M4 4v4h4M4 13a8.1 8.1 0 0 0 14.9 4M20 20v-4h-4" />
+            </svg>
+          </button>
+
+        </div>
+      </div>
+
+      <div class="liste">
+        <!-- ARTICLES_GENERES_DEBUT -->
+<article class="article-row">
+  <a class="article" href="vulgarisations/marx-et-la-monnaie.html" data-tags="Économie, Monnaie" data-disciplines="Économie, Sociologie" data-categories="" data-motscles="Marx, monnaie, économie marchande, économie non-marchande, néoclassiques, Aglietta, Orléan, Beitone, lien social, division sociale du travail" data-vignette style="--vignette: url('images/vignettes/marx-et-la-monnaie.jpg')">
+    <span class="date">12 décembre 2026</span>
+    <div class="article-corps">
+      <h2>Marx et la monnaie</h2>
+      <span class="article-description" id="description-marx-et-la-monnaie-genere">La monnaie, chez les néoclassiques, est une marchandise comme une autre, tant qu’elle accomplit ses fonctions de réserve de valeur, d’intermédiaire des échanges et d’unité de compte. Marx est opposé à cette conception fonctionnaliste, mais avant de comprendre pourquoi, il faudra revenir sur l’une des grandes distinctions que fait l’auteur. Il existe, selon lui, deux types d’économies en fonction de la destination du bien produit : Les économies non-marchandes : lorsque le bien produit est à destination de soi ou de la communauté, on dit alors qu’on se trouve dans une économie non-marchande.…</span>
+      <div class="article-tags"><span class="tag">Économie</span><span class="tag">Monnaie</span></div>
+    </div>
+    <span class="fleche" aria-hidden="true">→</span>
+  </a>
+  <button class="article-toggle" type="button" aria-label="Afficher la description de l’article" aria-expanded="false" aria-controls="description-marx-et-la-monnaie-genere">
+    <span class="fleche" aria-hidden="true">↓</span>
+  </button>
+</article>
+        <!-- ARTICLES_GENERES_FIN -->
+      </div>
+
+      <div class="vide" id="vide" hidden>
+        <p>Aucun article ne correspond à cette recherche. Si vous pensez qu'il s'agit d'une erreur, vous pouvez tenter de cliquer sur "Tout afficher", puis d'effectuer votre recherche avec <strong>le raccourci Ctrl + F</strong>. En dernier recours, vous pouvez signaler un problème via <a href="report.html">le formulaire de signalement</a>.</p>
+        <button type="button" class="bouton" id="tout">Tout afficher</button>
+      </div>
+    </main>
+
+    <footer class="pied">
+      <div class="pied-colonnes">
+        <nav class="pied-col" aria-label="Plan du site">
+          <h2>Plan du site</h2>
+          <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="articles.html">Articles</a></li>
+            <li><a href="critique.html">Critiques</a></li>
+            <li><a href="a-propos.html">À propos</a></li>
+          </ul>
+        </nav>
+        <nav class="pied-col" aria-label="Informations">
+          <h2>Informations</h2>
+          <ul>
+            <li><a href="confidentialite.html">Politique de confidentialité</a></li>
+            <li><a href="accessibilite.html">Déclaration d’accessibilité</a></li>
+            <li><a href="mentions-legales.html">Mentions légales</a></li>
+            <li><a href="charte-utilisation-IA.html">Charte d’utilisation de l’IA</a></li>
+            <li><a href="report.html">Signaler un problème</a></li>
+          </ul>
+        </nav>
+        <nav class="pied-col" aria-label="Newsletter">
+          <h2>Newsletter</h2>
+          <ul><li><a href="newsletter.html">S’abonner</a></li></ul>
+        </nav>
+      </div>
+      <p class="pied-copy">© 2026 La Tortue</p>
+    </footer>
+
+  </div>
+
+<script>
+(function () {
+  var champ    = document.getElementById('recherche');
+  var champRapide = document.getElementById('recherche-rapide');
+  var effacer  = document.getElementById('effacer');
+  var effacerRapide = document.getElementById('effacer-rapide');
+  var bandeauRecherche = document.getElementById('bandeau-recherche');
+  var outils = document.querySelector('.outils');
+  var positionAvantRechercheRapide = null;
+  var actualiser = document.getElementById('actualiser-filtres');
+  var compte   = document.getElementById('resultats');
+  var vide     = document.getElementById('vide');
+  var articles = document.querySelectorAll('.liste .article');
+
+  /* Les catégories saisies dans l'administration deviennent des options de filtre. */
+  var categoriesMenu = document.querySelector('[data-cle="categories"]');
+  var categoriesPanel = categoriesMenu && categoriesMenu.querySelector('.menu-tags-panneau');
+  var categoriesConnues = new Set();
+  if (categoriesPanel) categoriesPanel.querySelectorAll('input[type="checkbox"]').forEach(function (caseCategorie) {
+    categoriesConnues.add(caseCategorie.value);
+  });
+  if (categoriesPanel) articles.forEach(function (a) {
+    (a.dataset.categories || '').split(',').forEach(function (categorie) {
+      categorie = categorie.trim();
+      if (!categorie || categoriesConnues.has(categorie)) return;
+      categoriesConnues.add(categorie);
+      var option = document.createElement('label');
+      option.className = 'menu-tags-option';
+      var checkbox = document.createElement('input');
+      checkbox.type = 'checkbox';
+      checkbox.value = categorie;
+      var libelle = document.createElement('span');
+      libelle.textContent = categorie;
+      option.append(checkbox, libelle);
+      categoriesPanel.insertBefore(option, categoriesPanel.querySelector('.menu-tags-reset'));
+    });
+  });
+
+  /* Minuscules et sans accents : « litterature » trouve « Littérature » */
+  function normaliser(s) {
+    return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  }
+
+  articles.forEach(function (a) {
+    a.dataset.texte = normaliser(a.textContent + ' ' + (a.dataset.motscles || ''));
+  });
+
+  /* Menus déroulants (Tags, Discipline…) : un objet par menu */
+  var menus = [];
+  document.querySelectorAll('.menu-tags').forEach(function (el) {
+    menus.push({
+      el:      el,
+      cle:     el.dataset.cle,     /* attribut data-… lu sur les articles */
+      param:   el.dataset.param,   /* paramètre d'adresse (?tag=…) */
+      bouton:  el.querySelector('.menu-tags-bouton'),
+      panneau: el.querySelector('.menu-tags-panneau'),
+      nombre:  el.querySelector('.menu-tags-nombre'),
+      reset:   el.querySelector('.menu-tags-reset'),
+      cases:   el.querySelectorAll('input[type="checkbox"]')
+    });
+  });
+  var filtresAppliques = [];
+
+  function coches(m) {
+    var liste = [];
+    m.cases.forEach(function (c) { if (c.checked) liste.push(c.value); });
+    return liste;
+  }
+
+  /* Valeurs d'un article pour un menu ; les espaces autour des virgules sont ignorés */
+  function valeurs(a, cle) {
+    return (a.dataset[cle] || '').split(',').map(function (t) { return t.trim(); });
+  }
+
+  function decocher(m) {
+    m.cases.forEach(function (c) { c.checked = false; });
+  }
+
+  function filtresModifies() {
+    return menus.some(function (m, i) {
+      var selection = coches(m);
+      var applique = filtresAppliques[i] || [];
+      return selection.length !== applique.length
+        || selection.some(function (valeur) { return applique.indexOf(valeur) === -1; });
+    });
+  }
+
+  function mettreAJourMenus() {
+    menus.forEach(function (m) {
+      var selection = coches(m);
+      m.nombre.textContent = selection.length;
+      m.nombre.hidden = !selection.length;
+      m.reset.hidden = !selection.length;
+    });
+    actualiser.disabled = !filtresModifies();
+  }
+
+  function appliquerFiltres() {
+    filtresAppliques = menus.map(coches);
+    mettreAJourMenus();
+    filtrer();
+  }
+
+  function restaurerPositionRechercheRapide() {
+    if (positionAvantRechercheRapide === null) return;
+    var position = positionAvantRechercheRapide;
+    positionAvantRechercheRapide = null;
+    window.requestAnimationFrame(function () {
+      window.scrollTo({ top: position, behavior: 'auto' });
+    });
+  }
+
+  function filtrer() {
+    var mots  = normaliser(champ.value).split(/\s+/).filter(Boolean);
+    var choix = filtresAppliques;
+    var n = 0;
+
+    articles.forEach(function (a) {
+      /* Dans un menu : au moins une case cochée correspond (OU).
+         Entre les menus, et avec la recherche : tout doit correspondre (ET). */
+      var visible = mots.every(function (mot) { return a.dataset.texte.indexOf(mot) > -1; })
+        && menus.every(function (m, i) {
+          if (!choix[i].length) return true;
+          var siens = valeurs(a, m.cle);
+          return choix[i].some(function (v) { return siens.indexOf(v) > -1; });
+        });
+      a.hidden = !visible;
+      if (visible) n++;
+    });
+
+    compte.textContent = n ? n + (n > 1 ? ' articles' : ' article') : '';
+    vide.hidden = n > 0;
+    effacer.hidden = !champ.value;
+    effacerRapide.hidden = !champRapide.value;
+  }
+
+  function ouvrir(m, oui) {
+    m.panneau.hidden = !oui;
+    m.bouton.setAttribute('aria-expanded', oui ? 'true' : 'false');
+  }
+
+  /* Ferme tous les menus, sauf éventuellement celui qui est passé en argument */
+  function fermerTout(sauf) {
+    menus.forEach(function (m) { if (m !== sauf) ouvrir(m, false); });
+  }
+
+  menus.forEach(function (m) {
+    m.bouton.addEventListener('click', function () {
+      var ouvrirCelui = m.panneau.hidden;
+      fermerTout(m);
+      ouvrir(m, ouvrirCelui);
+    });
+    m.el.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !m.panneau.hidden) { ouvrir(m, false); m.bouton.focus(); }
+    });
+    m.cases.forEach(function (c) { c.addEventListener('change', mettreAJourMenus); });
+    m.reset.addEventListener('click', function () { decocher(m); mettreAJourMenus(); });
+  });
+
+  actualiser.addEventListener('click', appliquerFiltres);
+
+  /* Clic ou focus à l'extérieur d'un menu : il se referme */
+  function fermerExterieur(e) {
+    menus.forEach(function (m) { if (!m.el.contains(e.target)) ouvrir(m, false); });
+  }
+  document.addEventListener('click', fermerExterieur);
+  document.addEventListener('focusin', fermerExterieur);
+
+  champ.addEventListener('input', function () {
+    champRapide.value = champ.value;
+    filtrer();
+  });
+  document.querySelector('.bandeau-recherche-formulaire').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var valeur = champRapide.value;
+    var rechercheModifiee = valeur !== champ.value;
+    var effacement = !valeur && Boolean(champ.value);
+
+    if (rechercheModifiee && valeur && positionAvantRechercheRapide === null) {
+      positionAvantRechercheRapide = window.scrollY;
+    }
+
+    champ.value = valeur;
+    filtrer();
+
+    if (effacement) {
+      restaurerPositionRechercheRapide();
+    } else if (rechercheModifiee && valeur) {
+      var cible = document.querySelector(vide.hidden ? '.liste .article:not([hidden])' : '#vide');
+      if (cible) {
+        var reduireMouvement = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        cible.scrollIntoView({ behavior: reduireMouvement ? 'auto' : 'smooth', block: 'start' });
+      }
+    }
+  });
+  champRapide.addEventListener('input', function () {
+    effacerRapide.hidden = !champRapide.value;
+  });
+  effacerRapide.addEventListener('click', function () {
+    champRapide.value = '';
+    effacerRapide.hidden = true;
+    champRapide.focus();
+  });
+  document.getElementById('formulaire').addEventListener('submit', function (e) { e.preventDefault(); appliquerFiltres(); });
+
+  effacer.addEventListener('click', function () {
+    champ.value = '';
+    champRapide.value = '';
+    filtrer();
+    restaurerPositionRechercheRapide();
+    champ.focus();
+  });
+  document.getElementById('tout').addEventListener('click', function () {
+    champ.value = '';
+    champRapide.value = '';
+    menus.forEach(decocher);
+    appliquerFiltres();
+    restaurerPositionRechercheRapide();
+  });
+
+  /* Liens directs : vulgarisation.html?tag=Économie,Justice&discipline=Droit  ou  ?q=privilège */
+  var params = new URLSearchParams(location.search);
+  if (params.get('q')) champ.value = params.get('q');
+  champRapide.value = champ.value;
+  menus.forEach(function (m) {
+    if (params.get(m.param)) {
+      var demandes = params.get(m.param).split(',');
+      m.cases.forEach(function (c) { c.checked = demandes.indexOf(c.value) > -1; });
+    }
+  });
+  filtresAppliques = menus.map(coches);
+  mettreAJourMenus();
+  filtrer();
+
+  if ('IntersectionObserver' in window) {
+    var observateurRecherche = new IntersectionObserver(function (entrees) {
+      bandeauRecherche.hidden = entrees[0].isIntersecting && document.activeElement !== champRapide;
+    });
+    observateurRecherche.observe(outils);
+  } else {
+    window.addEventListener('scroll', function () {
+      bandeauRecherche.hidden = outils.getBoundingClientRect().bottom >= 0
+        && document.activeElement !== champRapide;
+    }, { passive: true });
+  }
+
+  champRapide.addEventListener('focus', function () {
+    bandeauRecherche.hidden = false;
+  });
+  champRapide.addEventListener('blur', function () {
+    window.requestAnimationFrame(function () {
+      bandeauRecherche.hidden = outils.getBoundingClientRect().bottom >= 0;
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-// La Tortue en application : service worker, installation et notifications.
+// La Tortue en application : service worker et installation.
 // Chargé par menu.js sur toutes les pages (après pwa-config.js). Sans effet, et sans erreur,
 // sur un navigateur qui ne sait pas faire.
 (() => {
@@ -8,14 +8,13 @@
   if (!config || !("serviceWorker" in navigator)) return;
 
   const APPLI = "tortue"; // Expression a son propre canal : voir expression/appli.js
-  const push = config.notifications(APPLI);
   const installation = config.installation;
 
   const surIphone = /iphone|ipad|ipod/i.test(navigator.userAgent)
     || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 
   const AIDE_IPHONE = "Sur iPhone et iPad : touchez le bouton Partager de Safari, puis « Sur l’écran d’accueil ». "
-    + "Ouvrez ensuite La Tortue depuis l’écran d’accueil : vous pourrez y activer les notifications.";
+    + "Ouvrez ensuite La Tortue depuis l’écran d’accueil.";
 
   /* ---- Service worker ---------------------------------------------------- */
 
@@ -28,18 +27,12 @@
   // Dans l'application installée, La Tortue est évidemment installée.
   if (config.estInstalle()) installation.noter(APPLI);
 
-  async function etatNotifications() {
-    if (surIphone && !config.estInstalle()) return "aide-iphone";
-    return push.etat();
-  }
-
   /* ---- Boutons ------------------------------------------------------------ */
 
-  let etat = "indisponible";
   let invitation = null; // l'événement « beforeinstallprompt » gardé pour plus tard
   const commandes = [];
 
-  function creerCommande(type, racine, detaillee) {
+  function creerCommande(type, racine) {
     const bouton = document.createElement("button");
     bouton.type = "button";
     bouton.className = "pwa-bouton";
@@ -52,7 +45,7 @@
     racine.hidden = true;
     racine.append(bouton, statut);
 
-    const commande = { type, racine, bouton, statut, detaillee, message: "" };
+    const commande = { type, racine, bouton, statut, message: "" };
     bouton.addEventListener("click", () => cliquer(commande));
     commandes.push(commande);
   }
@@ -160,26 +153,6 @@
     commande.racine.hidden = !bouton && !commande.statut.textContent;
   }
 
-  function afficherNotifications(commande) {
-    const { detaillee } = commande;
-    switch (etat) {
-      case "inactif":
-        return regler(commande, "Activer les notifications");
-      case "actif":
-        return regler(commande, "Désactiver les notifications",
-          detaillee ? "Les notifications sont activées sur cet appareil." : "");
-      case "bloque":
-        return regler(commande, "", detaillee
-          ? "Les notifications sont bloquées pour ce site : autorisez-les dans les réglages de votre navigateur."
-          : "");
-      case "aide-iphone":
-        // Dans le pied de page, le bouton « Installer » suffit ; la page Newsletter montre les deux.
-        return detaillee ? regler(commande, "Activer les notifications") : regler(commande, "");
-      default:
-        return regler(commande, "", detaillee ? "Ce navigateur ne permet pas les notifications." : "");
-    }
-  }
-
   function afficherInstallation(commande) {
     // « onbeforeinstallprompt » existe dans tout navigateur capable d'installer, même quand
     // La Tortue est déjà installée : Expression reste alors proposée.
@@ -193,75 +166,21 @@
   }
 
   function afficher() {
-    for (const commande of commandes) {
-      if (commande.type === "notifications") afficherNotifications(commande);
-      else afficherInstallation(commande);
-    }
-    // Une rangée sans aucun bouton ni message ne doit laisser aucun vide.
-    for (const rangee of rangees) rangee.hidden = !rangee.querySelector(".pwa-commande:not([hidden])");
+    for (const commande of commandes) afficherInstallation(commande);
   }
 
-  async function cliquer(commande) {
-    if (commande.type === "installation") {
-      ouvrirChoix(commande);
-      return;
-    }
-    commande.bouton.disabled = true;
-    commande.message = "";
-    try {
-      if (etat === "aide-iphone") {
-        commande.message = AIDE_IPHONE;
-      } else if (etat === "actif") {
-        await push.desactiver();
-      } else {
-        await push.activer();
-      }
-      if (commande.type === "notifications" && etat !== "aide-iphone") etat = await etatNotifications();
-    } catch (erreur) {
-      console.warn("Notifications : échec.", erreur);
-      commande.message = "Impossible de modifier les notifications pour le moment. Réessayez plus tard.";
-      etat = await etatNotifications();
-    } finally {
-      commande.bouton.disabled = false;
-      afficher();
-    }
-  }
-
-  // Chaque rangée regroupe les deux boutons (notifications, installation) à un endroit de la page.
-  const rangees = [];
-
-  function creerRangee(parent, avant, classe) {
-    const rangee = document.createElement("div");
-    rangee.className = `pwa-rangee ${classe}`;
-    rangee.hidden = true;
-    parent.insertBefore(rangee, avant || null);
-    for (const type of ["notifications", "installation"]) {
-      const element = document.createElement("div");
-      element.className = "pwa-commande";
-      rangee.append(element);
-      creerCommande(type, element, classe === "pwa-rangee--bloc");
-    }
-    rangees.push(rangee);
-    return rangee;
+  function cliquer(commande) {
+    ouvrirChoix(commande);
   }
 
   function monter() {
     // Pied de page : sous « S'abonner », dans la liste de la colonne Newsletter, comme les autres liens.
     const liste = document.querySelector('.pied nav[aria-label="Newsletter"] ul');
-    if (liste) {
-      for (const type of ["installation", "notifications"]) {
-        const element = document.createElement("li");
-        element.className = "pwa-item";
-        liste.append(element);
-        creerCommande(type, element, false);
-      }
-    }
-    // Bloc d'explication complet, sur la page Newsletter.
-    const bloc = document.getElementById("notifications-pwa");
-    if (bloc) {
-      creerRangee(bloc, null, "pwa-rangee--bloc");
-      bloc.hidden = false;
-    }
+    if (!liste) return;
+    const element = document.createElement("li");
+    element.className = "pwa-item";
+    liste.append(element);
+    creerCommande("installation", element);
   }
 
   window.addEventListener("beforeinstallprompt", (evenement) => {
@@ -276,11 +195,9 @@
     afficher();
   });
 
-  async function demarrer() {
+  function demarrer() {
     monter();
-    etat = await etatNotifications();
     afficher();
-    push.resynchroniser().catch(() => {});
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", demarrer);

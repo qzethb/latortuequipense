@@ -18,6 +18,7 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 DOSSIERS = (
     (ROOT_DIR / "articles-data-avenir", ROOT_DIR / "articles-data", "article", True),
     (ROOT_DIR / "critiques-data-avenir", ROOT_DIR / "critiques-data", "critique", False),
+    (ROOT_DIR / "vulgarisations-data-avenir", ROOT_DIR / "vulgarisations-data", "vulgarisation", True),
 )
 
 

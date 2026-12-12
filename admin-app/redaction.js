@@ -19,6 +19,7 @@ const MOTS_PAR_MINUTE = 220;
 const NOMS = {
   article: { un: "l’article", nouveau: "Nouvel article", dossier: "articles" },
   critique: { un: "la critique", nouveau: "Nouvelle critique", dossier: "critiques" },
+  vulgarisation: { un: "la vulgarisation", nouveau: "Nouvelle vulgarisation", dossier: "vulgarisations" },
   edito: { un: "l’édito", nouveau: "Édito de l’accueil" },
 };
 
@@ -50,6 +51,7 @@ function choix(libelle, options) {
 /* ---------- Écran ----------
  * mode : { nouveau: true } | { slug } | { copie: slug } | { brouillon: cle } */
 export async function ecranRedaction(racine, type, mode) {
+  const modele = type === "vulgarisation" ? "article" : type; // une vulgarisation se rédige comme un article
   const f = {};
   let origine = null; // { chemin, sha, etat, donnees } si le contenu existe sur GitHub
   let cle = `${type}:${type === "edito" ? "edito" : mode.slug || `nouveau-${Date.now()}`}`;
@@ -61,8 +63,8 @@ export async function ecranRedaction(racine, type, mode) {
   let attenteApercu = 0;
   let pret = false;
 
-  const editeur = creerEditeur({ profil: type, etiquette: `Texte de ${NOMS[type].un}`, surChangement: () => change() });
-  const apercu = creerApercu(type);
+  const editeur = creerEditeur({ profil: modele, etiquette: `Texte de ${NOMS[type].un}`, surChangement: () => change() });
+  const apercu = creerApercu(modele);
   const etat = h("p", { class: "etat-travail", role: "status" }, "");
   const verifications = h("ul", { class: "verifications" });
   const fiches = h("div", { class: "apercus-fiches" });
@@ -70,7 +72,7 @@ export async function ecranRedaction(racine, type, mode) {
 
   /* ---------- Formulaire des informations ---------- */
   const informations = h("div", { class: "formulaire" });
-  if (type === "article") {
+  if (modele === "article") {
     f.titre = texte({ maxlength: 180 });
     f.soustitre = texte({ maxlength: 240 });
     f.slug = texte({ maxlength: 100, spellcheck: "false" });
@@ -127,7 +129,7 @@ export async function ecranRedaction(racine, type, mode) {
   /* ---------- Lecture des valeurs ---------- */
   const valeur = (nom) => (f[nom]?.value ?? "").trim();
   function donneesFormulaire() {
-    if (type === "article") {
+    if (modele === "article") {
       return {
         slug: valeur("slug"), titre: valeur("titre"), soustitre: valeur("soustitre"), date: valeur("date"),
         description: valeur("description"), temps_lecture: valeur("temps_lecture"),
@@ -144,7 +146,7 @@ export async function ecranRedaction(racine, type, mode) {
     return {};
   }
   function remplirFormulaire(d) {
-    if (type === "article") {
+    if (modele === "article") {
       for (const nom of ["slug", "titre", "soustitre", "date", "description", "temps_lecture", "meta_title", "meta_description"]) f[nom].value = d[nom] || "";
       for (const nom of ["tags", "disciplines", "categories", "motscles"]) f[nom].value = (d[nom] || []).join(", ");
     } else if (type === "critique") {
@@ -168,7 +170,7 @@ export async function ecranRedaction(racine, type, mode) {
     if (type === "edito") {
       page.append(h("section", { class: "accueil-edito" }, h("p", { class: "etiquette" }, "Édito"),
         h("div", { class: "lecture-texte" }, ...corpsCopie.childNodes)));
-    } else if (type === "article") {
+    } else if (modele === "article") {
       page.append(h("article", {},
         h("div", { class: "billet-entete" }, h("h1", {}, d.titre || "Titre de l’article"), h("div", { class: "ornement" }),
           h("p", { class: "sous-titre" }, d.soustitre),
@@ -194,14 +196,14 @@ export async function ecranRedaction(racine, type, mode) {
     if (type === "edito") return [];
     const titre = d.titre || "Titre";
     const url = `${CONFIG.site.replace("https://", "")} › ${NOMS[type].dossier} › ${d.slug || "adresse"}`;
-    const titreSeo = type === "article" ? d.meta_title || `${titre} — La Tortue` : `${titre}${d.auteur ? ` — ${d.auteur}` : ""} — Critique — La Tortue`;
-    const descriptionSeo = type === "article" ? d.meta_description || d.description : corps.textContent.trim().replace(/\s+/g, " ");
+    const titreSeo = modele === "article" ? d.meta_title || `${titre} — La Tortue` : `${titre}${d.auteur ? ` — ${d.auteur}` : ""} — Critique — La Tortue`;
+    const descriptionSeo = modele === "article" ? d.meta_description || d.description : corps.textContent.trim().replace(/\s+/g, " ");
     const compte = (libelle, longueur, max) => h("small", { class: longueur > max ? "alerte" : "" }, `${libelle} : ${longueur}/${max}`);
     const resultats = [h("section", { class: "fiche" }, h("h3", {}, "Résultat Google"),
       h("p", { class: "serp-url" }, url), h("p", { class: "serp-titre" }, tronquer(titreSeo, 60)),
       h("p", {}, tronquer(descriptionSeo || "La description apparaîtra ici.", 160)),
       compte("Titre", titreSeo.length, 60), " · ", compte("Description", descriptionSeo.length, 160))];
-    if (type === "article") {
+    if (modele === "article") {
       const numero = caricatures && (caricatures.articles?.[origine?.donnees.slug] || caricatures.prochaine);
       resultats.unshift(h("section", { class: "fiche" }, h("h3", {}, "Carte dans les listes"),
         h("p", { class: "aide" }, dateFr(d.date)), h("p", { class: "serp-titre" }, titre), h("p", {}, d.description || "La description courte apparaîtra ici.")));
@@ -226,7 +228,7 @@ export async function ecranRedaction(racine, type, mode) {
       if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(d.slug)) bloquant("L’adresse doit contenir des minuscules sans accent, des chiffres et des tirets.");
       if (!d.date) bloquant("La date manque.");
     }
-    if (type === "article") {
+    if (modele === "article") {
       if (!d.soustitre) bloquant("Le sous-titre manque.");
       if (!d.description) bloquant("La description courte manque.");
       if (!d.tags.length) conseil("Aucun tag : l’article sera plus difficile à trouver.");
@@ -243,7 +245,7 @@ export async function ecranRedaction(racine, type, mode) {
     corps.querySelectorAll("a[href]").forEach((a) => {
       if (!lienSur(a.getAttribute("href")) || /^https?:\/\/[^.]+\/?$/i.test(a.getAttribute("href"))) conseil(`Lien à vérifier : ${a.getAttribute("href")}`);
     });
-    if (type === "article") {
+    if (modele === "article") {
       if (controle.doublons) bloquant("Un même appel de note apparaît deux fois.");
       if (controle.sansNote) bloquant("Un appel de note n’a pas de note.");
       if (controle.orphelines) bloquant("Une note n’est reliée à aucun appel.");
@@ -303,7 +305,7 @@ export async function ecranRedaction(racine, type, mode) {
   async function enregistrer() {
     if (occupe) return;
     if (!jeton()) { annoncer("Connectez-vous d’abord dans les réglages.", "erreur"); return; }
-    if (type === "article" && !valeur("temps_lecture")) {
+    if (modele === "article" && !valeur("temps_lecture")) {
       const mots = (editeur.zone.textContent.trim().match(/\S+/g) || []).length;
       f.temps_lecture.value = minutes(mots);
     }
@@ -374,10 +376,10 @@ export async function ecranRedaction(racine, type, mode) {
           changements.push({ chemin: origine.chemin, supprimer: true });
         }
 
-        if (type === "article") {
+        if (modele === "article") {
           const items = notes.querySelectorAll("ol > li");
           let publieLe = origine?.donnees.publie_le || "";
-          if (dossier === DOSSIERS.article.avenir) publieLe = "";
+          if (dossier === DOSSIERS[type].avenir) publieLe = "";
           else if (!origine) publieLe = new Date().toISOString();
           donnees = {
             ...origine?.donnees, ...d, publie_le: publieLe, corps: serialiser(corps),

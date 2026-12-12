@@ -3,7 +3,6 @@
 // pour qu'on puisse le lire sans connexion.
 //
 // Pour repartir d'un cache neuf chez tous les lecteurs, changer VERSION.
-importScripts("/pwa-config.js");
 
 const VERSION = "v2";
 const CACHE = `expression-${VERSION}`;
@@ -86,74 +85,4 @@ self.addEventListener("fetch", (event) => {
   } else {
     event.respondWith(copieDAbord(event, requete));
   }
-});
-
-/* ---------------------------------------------------------------------------
-   Notifications : seulement celles d'Expression (canal « expression »).
-   Les abonnés de La Tortue ont leur propre service worker, leur propre abonnement.
-   ------------------------------------------------------------------------ */
-
-const CANAL = "expression";
-
-function adresseSure(valeur) {
-  try {
-    const adresse = new URL(valeur || "./", self.registration.scope);
-    return adresse.origin === self.location.origin ? adresse.href : self.registration.scope;
-  } catch (erreur) {
-    return self.registration.scope;
-  }
-}
-
-self.addEventListener("push", (event) => {
-  let donnees = {};
-  try {
-    donnees = event.data ? event.data.json() : {};
-  } catch (erreur) {
-    donnees = { body: event.data ? event.data.text() : "" };
-  }
-  event.waitUntil(self.registration.showNotification(donnees.title || "Expression", {
-    body: donnees.body || "Un nouveau numéro est en ligne.",
-    icon: url("icones/icone-192.png"),
-    badge: url("icones/badge-96.png"),
-    tag: donnees.tag || undefined,
-    lang: "fr",
-    data: { url: adresseSure(donnees.url) },
-  }));
-});
-
-self.addEventListener("notificationclick", (event) => {
-  event.notification.close();
-  const cible = adresseSure(event.notification.data && event.notification.data.url);
-  event.waitUntil((async () => {
-    const fenetres = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
-    const ouverte = fenetres.find((fenetre) => fenetre.url === cible);
-    if (ouverte) return ouverte.focus();
-    return self.clients.openWindow(cible);
-  })());
-});
-
-self.addEventListener("pushsubscriptionchange", (event) => {
-  const { api, cleVapid, cleVersOctets } = self.TORTUE_PWA;
-  event.waitUntil((async () => {
-    try {
-      const nouvel = event.newSubscription || await self.registration.pushManager.subscribe({
-        userVisibleOnly: true,
-        applicationServerKey: cleVersOctets(cleVapid),
-      });
-      await fetch(`${api}/abonner`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...nouvel.toJSON(), canal: CANAL }),
-      });
-      if (event.oldSubscription) {
-        await fetch(`${api}/desabonner`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ endpoint: event.oldSubscription.endpoint }),
-        });
-      }
-    } catch (erreur) {
-      // Au prochain passage dans le journal, appli.js resynchronise l'abonnement.
-    }
-  })());
 });

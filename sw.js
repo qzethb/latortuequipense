@@ -1,10 +1,9 @@
-// Service worker de La Tortue : lecture hors ligne et notifications push.
+// Service worker de La Tortue : lecture hors ligne.
 //
 // Pour forcer tous les lecteurs à repartir d'un cache neuf, changer VERSION.
 // Les pages sont toujours demandées au réseau d'abord : un lecteur en ligne voit
 // donc le dernier état du site ; le cache ne sert qu'en secours (hors connexion
 // ou réseau trop lent).
-importScripts("/pwa-config.js");
 
 const VERSION = "v2";
 const CACHE_BASE = `tortue-base-${VERSION}`;
@@ -29,9 +28,9 @@ const PRECACHE = [
   "/favicon/web-app-manifest-192x192.png",
 ];
 
-// Jamais mis en cache : l'administration (toujours à jour), l'API des notifications
+// Jamais mis en cache : l'administration (toujours à jour)
 // et les fichiers lourds (PDF, sons, vidéos).
-const EXCLUS = /^\/(admin\.html|admin-app\/|moderation\.(html|js|css)|api\/)|^\/expression\/(numeros|sons)\/|\.(pdf|mp3|m4a|ogg|wav|mp4|webm|zip)$/i;
+const EXCLUS = /^\/(admin\.html|admin-app\/|moderation\.(html|js|css))|^\/expression\/(numeros|sons)\/|\.(pdf|mp3|m4a|ogg|wav|mp4|webm|zip)$/i;
 
 self.addEventListener("install", (event) => {
   event.waitUntil((async () => {
@@ -131,76 +130,3 @@ async function limiter(nomCache, maximum) {
   const surplus = cles.length - maximum;
   for (let i = 0; i < surplus; i += 1) await cache.delete(cles[i]);
 }
-
-/* ---------------------------------------------------------------------------
-   Notifications push
-   ------------------------------------------------------------------------ */
-
-// Une notification ne doit pouvoir ouvrir qu'une page de ce site.
-function adresseSure(valeur) {
-  try {
-    const url = new URL(valeur || "/", self.location.origin);
-    return url.origin === self.location.origin ? url.href : new URL("/", self.location.origin).href;
-  } catch (erreur) {
-    return new URL("/", self.location.origin).href;
-  }
-}
-
-self.addEventListener("push", (event) => {
-  let donnees = {};
-  try {
-    donnees = event.data ? event.data.json() : {};
-  } catch (erreur) {
-    donnees = { body: event.data ? event.data.text() : "" };
-  }
-
-  // Sur iPhone et sur Chrome, chaque push doit afficher une notification : on n'a pas le choix.
-  event.waitUntil(self.registration.showNotification(donnees.title || "La Tortue", {
-    body: donnees.body || "Une nouvelle publication est en ligne.",
-    icon: "/favicon/web-app-manifest-192x192.png",
-    badge: "/favicon/badge-96x96.png",
-    tag: donnees.tag || undefined,
-    lang: "fr",
-    data: { url: adresseSure(donnees.url) },
-  }));
-});
-
-self.addEventListener("notificationclick", (event) => {
-  event.notification.close();
-  const cible = adresseSure(event.notification.data && event.notification.data.url);
-
-  event.waitUntil((async () => {
-    const fenetres = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
-    const dejaOuverte = fenetres.find((fenetre) => fenetre.url === cible);
-    if (dejaOuverte) return dejaOuverte.focus();
-    return self.clients.openWindow(cible);
-  })());
-});
-
-// Le navigateur peut renouveler l'abonnement (clé expirée, données effacées) : on prévient le serveur.
-self.addEventListener("pushsubscriptionchange", (event) => {
-  const { api, cleVapid, cleVersOctets } = self.TORTUE_PWA;
-
-  event.waitUntil((async () => {
-    try {
-      const nouvel = event.newSubscription || await self.registration.pushManager.subscribe({
-        userVisibleOnly: true,
-        applicationServerKey: cleVersOctets(cleVapid),
-      });
-      await fetch(`${api}/abonner`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...nouvel.toJSON(), canal: "tortue" }),
-      });
-      if (event.oldSubscription) {
-        await fetch(`${api}/desabonner`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ endpoint: event.oldSubscription.endpoint }),
-        });
-      }
-    } catch (erreur) {
-      // Au prochain passage sur le site, pwa.js resynchronise l'abonnement.
-    }
-  })());
-});

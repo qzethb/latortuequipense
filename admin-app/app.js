@@ -65,6 +65,7 @@ const ROUTES = {
   "": (r) => ecranAccueil(r),
   articles: (r) => ecranListe(r, "article"),
   critiques: (r) => ecranListe(r, "critique"),
+  vulgarisations: (r) => ecranListe(r, "vulgarisation"),
   edito: (r) => ecranRedaction(r, "edito", {}),
   calendrier: (r) => ecranCalendrier(r),
   corbeille: (r) => ecranCorbeille(r),
@@ -103,7 +104,7 @@ async function naviguer() {
   document.body.classList.remove("menu-ouvert");
   try {
     let resultat;
-    if (nom === "article" || nom === "critique") {
+    if (nom === "article" || nom === "critique" || nom === "vulgarisation") {
       const mode = a === "nouveau" ? { nouveau: true } : a === "copie" ? { copie: b } : a === "brouillon" ? { brouillon: b } : { slug: a };
       resultat = ecranRedaction(racine, nom, mode);
     } else resultat = (ROUTES[nom] || ROUTES[""])(racine);

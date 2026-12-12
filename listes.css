@@ -259,3 +259,13 @@
 @media screen and (max-width: 640px) {
   :root body:is(.page-accueil, .page-articles):not(.adm) .liste .article-row > .article[href]::after { display: none; }
 }
+
+
+/* Vignette d'une vulgarisation scientifique : image donnée par le champ « image » de son JSON
+   (variable --vignette posée par scripts/generer_articles.py), à la place des caricatures. */
+@media screen {
+  :root body:not(.adm) .liste .article-row > .article[data-vignette]::before {
+    background-image: var(--vignette);
+    filter: none;
+  }
+}

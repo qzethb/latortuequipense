@@ -3,7 +3,7 @@ import { CONFIG, h, annoncer, modale, aujourdhui, dateFr, sansAccents, slugifier
 import { DOSSIERS, chargerContenus, commiter, historique, detailCommit, lireFichier, arborescence, dernieresGenerations, jeton } from "./github.js";
 import { tousLesBrouillons, supprimerBrouillon } from "./brouillons.js";
 
-const LIBELLES = { article: "Article", critique: "Critique", edito: "Édito" };
+const LIBELLES = { article: "Article", critique: "Critique", vulgarisation: "Vulgarisation", edito: "Édito" };
 
 export const connexionRequise = () => h("div", { class: "bloc" },
   h("p", {}, "Connectez-vous avec votre jeton GitHub pour accéder à cette page."),
@@ -16,7 +16,7 @@ async function publierMaintenant(contenu) {
   if (!window.confirm(`Publier « ${contenu.donnees.titre} » maintenant ? Sa date devient celle d’aujourd’hui.`)) return false;
   const cible = `${DOSSIERS[contenu.type].publie}/${contenu.slug}.json`;
   const donnees = { ...contenu.donnees, date: aujourdhui() };
-  if (contenu.type === "article") donnees.publie_le = new Date().toISOString();
+  if (contenu.type !== "critique") donnees.publie_le = new Date().toISOString();
   await commiter(`Publication : ${contenu.type} ${contenu.slug}`, [
     { chemin: cible, texte: `${JSON.stringify(donnees, null, 2)}\n` },
     { chemin: contenu.chemin, supprimer: true },
@@ -40,7 +40,7 @@ function partager(contenu) {
   const motsDiese = [...(d.tags || []), ...(d.disciplines || [])]
     .map((t) => `#${slugifier(t).split("-").map((m) => m.charAt(0).toUpperCase() + m.slice(1)).join("")}`);
   const textes = [
-    ["Newsletter", `Objet : ${nom}\n\nBonjour,\n\n${contenu.type === "article" ? "Un nouvel article" : "Une nouvelle critique"} est en ligne sur La Tortue : « ${nom} ».\n\n${resume}\n\nÀ lire ici : ${lien}\n\nBonne lecture,\nLa Tortue`],
+    ["Newsletter", `Objet : ${nom}\n\nBonjour,\n\n${contenu.type === "article" ? "Un nouvel article" : contenu.type === "vulgarisation" ? "Une nouvelle vulgarisation scientifique" : "Une nouvelle critique"} est en ligne sur La Tortue : « ${nom} ».\n\n${resume}\n\nÀ lire ici : ${lien}\n\nBonne lecture,\nLa Tortue`],
     ["Instagram", `${nom}\n\n${resume}\n\nÀ lire sur latortuequipense.fr (lien en bio).\n\n${[...new Set(["#LaTortue", ...motsDiese])].join(" ")}`],
     ["Lien", lien],
   ];
@@ -55,7 +55,7 @@ function partager(contenu) {
 
 /* ---------- Liste des articles ou des critiques ---------- */
 export async function ecranListe(racine, type) {
-  const titre = type === "article" ? "Articles" : "Critiques";
+  const titre = { article: "Articles", critique: "Critiques", vulgarisation: "Vulgarisation scientifique" }[type];
   const recherche = h("input", { type: "search", placeholder: "Rechercher (titre, texte, tag…)", "aria-label": "Rechercher" });
   const filtre = h("select", { "aria-label": "Filtrer par état" },
     [["", "Tous"], ["publie", "En ligne"], ["avenir", "À venir"]].map(([v, l]) => h("option", { value: v }, l)));
@@ -64,7 +64,7 @@ export async function ecranListe(racine, type) {
   const zone = h("div", {}, h("p", { class: "aide" }, "Chargement…"));
   racine.replaceChildren(
     h("div", { class: "barre-action" }, h("h1", {}, titre),
-      h("a", { class: "bouton bouton--fort", href: `#/${type}/nouveau` }, type === "article" ? "Nouvel article" : "Nouvelle critique")),
+      h("a", { class: "bouton bouton--fort", href: `#/${type}/nouveau` }, { article: "Nouvel article", critique: "Nouvelle critique", vulgarisation: "Nouvelle vulgarisation" }[type])),
     h("div", { class: "filtres" }, recherche, filtre, tri), zone);
   if (!jeton()) { zone.replaceChildren(connexionRequise()); return; }
 
@@ -145,6 +145,7 @@ export async function ecranAccueil(racine) {
   resume.replaceChildren(...[
     ["Articles en ligne", compte("article", "publie")], ["Articles à venir", compte("article", "avenir")],
     ["Critiques en ligne", compte("critique", "publie")], ["Critiques à venir", compte("critique", "avenir")],
+    ["Vulgarisations en ligne", compte("vulgarisation", "publie")], ["Vulgarisations à venir", compte("vulgarisation", "avenir")],
   ].map(([libelle, valeur]) => h("div", {}, h("strong", {}, String(valeur)), h("span", {}, libelle))));
 
   const lignes = (selection) => selection.map((c) => [h("a", { href: adresse(c) }, c.donnees.titre), LIBELLES[c.type], dateFr(c.donnees.date)]);
@@ -204,15 +205,15 @@ export async function ecranCorbeille(racine) {
   racine.replaceChildren(h("div", { class: "barre-action" }, h("h1", {}, "Corbeille")), zone);
   if (!jeton()) { zone.replaceChildren(connexionRequise()); return; }
 
-  const commits = (await historique("", 100)).filter((c) => /^(Corbeille|Suppression de (l’article|la critique)) /.test(c.commit.message));
+  const commits = (await historique("", 100)).filter((c) => /^(Corbeille|Suppression de (l’article|la critique|la vulgarisation)) /.test(c.commit.message));
   const presents = await arborescence();
   const supprimes = new Map(); // « type/slug » -> suppression la plus récente
   for (const commit of commits.slice(0, 30)) {
     const detail = await detailCommit(commit.sha);
     for (const fichier of detail.files || []) {
-      const resultat = /^(articles|critiques)-data(-avenir)?\/([a-z0-9-]+)\.json$/.exec(fichier.filename);
+      const resultat = /^(articles|critiques|vulgarisations)-data(-avenir)?\/([a-z0-9-]+)\.json$/.exec(fichier.filename);
       if (!resultat || fichier.status !== "removed") continue;
-      const type = resultat[1] === "articles" ? "article" : "critique";
+      const type = { articles: "article", critiques: "critique", vulgarisations: "vulgarisation" }[resultat[1]];
       const identifiant = `${type}/${resultat[3]}`;
       const existe = Object.values(DOSSIERS[type]).some((d) => presents.has(`${d}/${resultat[3]}.json`));
       if (!existe && !supprimes.has(identifiant)) {
