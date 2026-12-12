@@ -6,7 +6,7 @@
 // ou réseau trop lent).
 importScripts("/pwa-config.js");
 
-const VERSION = "v1";
+const VERSION = "v2";
 const CACHE_BASE = `tortue-base-${VERSION}`;
 const CACHE_PAGES = `tortue-pages-${VERSION}`;
 const CACHE_RESSOURCES = `tortue-ressources-${VERSION}`;

@@ -5,7 +5,7 @@
 // Pour repartir d'un cache neuf chez tous les lecteurs, changer VERSION.
 importScripts("/pwa-config.js");
 
-const VERSION = "v1";
+const VERSION = "v2";
 const CACHE = `expression-${VERSION}`;
 const SORTIE_LIBRE = 3000; // ms d'attente du réseau avant de se rabattre sur la copie
 

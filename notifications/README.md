@@ -66,7 +66,7 @@ Tant que ces trois secrets n'existent pas, l'étape « Prévenir les abonnés »
 
 ## Vérifier que ça marche
 
-1. Sur le site, en bas d'une page ou sur la page Newsletter, cliquer sur **Activer les notifications** et accepter (pour Expression : bouton **Notifications** de l'en-tête du journal).
+1. Sur le site, en bas d'une page ou sur la page Newsletter, cliquer sur **Activer les notifications** et accepter (pour Expression : bouton **Notifications** du menu du journal (Menu → Application)).
 2. Dans GitHub : onglet **Actions → Envoyer une notification → Run workflow**, saisir un titre et un texte.
 3. La notification arrive sur l'appareil. Toucher la notification ouvre la page indiquée.
 

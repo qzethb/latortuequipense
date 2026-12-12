@@ -7,17 +7,12 @@
   const config = window.TORTUE_PWA;
   if (!config || !("serviceWorker" in navigator)) return;
 
-  // Cette appli reçoit les notifications de La Tortue ; Expression a son propre canal.
-  const CANAL = "tortue";
-  const CLE_SYNCHRO = "la-tortue-push-synchro";
-  const UN_JOUR = 24 * 60 * 60 * 1000;
-  const DELAI_MS = 6000;
+  const APPLI = "tortue"; // Expression a son propre canal : voir expression/appli.js
+  const push = config.notifications(APPLI);
+  const installation = config.installation;
 
   const surIphone = /iphone|ipad|ipod/i.test(navigator.userAgent)
     || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-  const installee = () => window.matchMedia("(display-mode: standalone)").matches
-    || navigator.standalone === true;
-  const pushPossible = "PushManager" in window && "Notification" in window;
 
   const AIDE_IPHONE = "Sur iPhone et iPad : touchez le bouton Partager de Safari, puis « Sur l’écran d’accueil ». "
     + "Ouvrez ensuite La Tortue depuis l’écran d’accueil : vous pourrez y activer les notifications.";
@@ -30,82 +25,12 @@
   if (document.readyState === "complete") enregistrer();
   else window.addEventListener("load", enregistrer);
 
-  /* ---- Abonnement aux notifications -------------------------------------- */
-
-  const avecDelai = (promesse) => Promise.race([
-    promesse,
-    new Promise((_, rejeter) => setTimeout(() => rejeter(new Error("Délai dépassé")), DELAI_MS)),
-  ]);
-
-  const registration = () => avecDelai(navigator.serviceWorker.ready);
-  const abonnement = async () => (await registration()).pushManager.getSubscription();
-
-  async function envoyer(chemin, corps) {
-    const reponse = await fetch(`${config.api}/${chemin}`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(corps),
-    });
-    if (!reponse.ok) throw new Error(`Réponse ${reponse.status} du serveur de notifications`);
-  }
-
-  const noterSynchro = () => {
-    try { localStorage.setItem(CLE_SYNCHRO, String(Date.now())); } catch (erreur) { /* navigation privée */ }
-  };
-
-  async function activer() {
-    // La demande d'autorisation doit partir d'un geste du lecteur : ici, le clic sur le bouton.
-    const permission = await Notification.requestPermission();
-    if (permission !== "granted") return;
-
-    const reg = await registration();
-    let abo = await reg.pushManager.getSubscription();
-    if (!abo) {
-      abo = await reg.pushManager.subscribe({
-        userVisibleOnly: true,
-        applicationServerKey: config.cleVersOctets(config.cleVapid),
-      });
-    }
-    try {
-      await envoyer("abonner", { ...abo.toJSON(), canal: CANAL });
-    } catch (erreur) {
-      // Le serveur n'a pas enregistré l'abonnement : on n'en garde pas de trace côté navigateur.
-      await abo.unsubscribe().catch(() => {});
-      throw erreur;
-    }
-    noterSynchro();
-  }
-
-  async function desactiver() {
-    const abo = await abonnement();
-    if (!abo) return;
-    const { endpoint } = abo;
-    await abo.unsubscribe();
-    await envoyer("desabonner", { endpoint }).catch(() => {});
-  }
-
-  // Une fois par jour, on rappelle au serveur que cet appareil est abonné (liste perdue, abonnement renouvelé).
-  async function resynchroniser() {
-    if (!pushPossible || Notification.permission !== "granted") return;
-    let derniere = 0;
-    try { derniere = Number(localStorage.getItem(CLE_SYNCHRO)) || 0; } catch (erreur) { /* navigation privée */ }
-    if (Date.now() - derniere < UN_JOUR) return;
-    const abo = await abonnement();
-    if (!abo) return;
-    await envoyer("abonner", { ...abo.toJSON(), canal: CANAL });
-    noterSynchro();
-  }
+  // Dans l'application installée, La Tortue est évidemment installée.
+  if (config.estInstalle()) installation.noter(APPLI);
 
   async function etatNotifications() {
-    if (surIphone && !installee()) return "aide-iphone";
-    if (!pushPossible) return "indisponible";
-    if (Notification.permission === "denied") return "bloque";
-    try {
-      const abo = await abonnement();
-      return abo && Notification.permission === "granted" ? "actif" : "inactif";
-    } catch (erreur) {
-      return "inactif";
-    }
+    if (surIphone && !config.estInstalle()) return "aide-iphone";
+    return push.etat();
   }
 
   /* ---- Boutons ------------------------------------------------------------ */
@@ -194,13 +119,15 @@
     if (!fenetreChoix) fenetreChoix = creerFenetreChoix();
     commandeOuvrante = commande;
     commande.message = "";
-    // La Tortue n'est proposée que si ce navigateur sait l'installer maintenant (sinon : déjà installée).
-    const tortue = fenetreChoix.querySelector('[data-appli="tortue"]');
-    const disponible = Boolean(invitation || surIphone);
-    tortue.disabled = !disponible;
-    tortue.querySelector(".pwa-tuile-detail").textContent = disponible
-      ? "Articles et critiques"
-      : "Déjà installée, ou non proposée ici";
+    // Une application déjà installée n'est plus proposée ; La Tortue ne l'est que si ce navigateur sait l'installer.
+    for (const appli of APPLIS) {
+      const tuile = fenetreChoix.querySelector(`[data-appli="${appli.id}"]`);
+      const deja = installation.installee(appli.id);
+      const disponible = appli.id === "tortue" ? Boolean(invitation || surIphone) : true;
+      tuile.disabled = deja || !disponible;
+      tuile.querySelector(".pwa-tuile-detail").textContent = deja ? "Déjà installée"
+        : disponible ? appli.detail : "Non proposée par ce navigateur";
+    }
     fenetreChoix.showModal();
   }
 
@@ -216,7 +143,7 @@
         const evenement = invitation;
         invitation = null;
         await evenement.prompt();
-        await evenement.userChoice;
+        if ((await evenement.userChoice).outcome === "accepted") installation.noter(APPLI);
       } else if (commande) {
         commande.message = AIDE_IPHONE;
       }
@@ -256,8 +183,10 @@
   function afficherInstallation(commande) {
     // « onbeforeinstallprompt » existe dans tout navigateur capable d'installer, même quand
     // La Tortue est déjà installée : Expression reste alors proposée.
+    // Le bouton disparaît quand les deux applications sont installées.
     const peutInstaller = invitation || surIphone || "onbeforeinstallprompt" in window;
-    if (installee() || !peutInstaller) return regler(commande, "");
+    const toutesInstallees = APPLIS.every((appli) => installation.installee(appli.id));
+    if (toutesInstallees || !peutInstaller) return regler(commande, "");
     commande.bouton.title = "Installer une application";
     commande.bouton.setAttribute("aria-haspopup", "dialog");
     return regler(commande, "Installer");
@@ -283,9 +212,9 @@
       if (etat === "aide-iphone") {
         commande.message = AIDE_IPHONE;
       } else if (etat === "actif") {
-        await desactiver();
+        await push.desactiver();
       } else {
-        await activer();
+        await push.activer();
       }
       if (commande.type === "notifications" && etat !== "aide-iphone") etat = await etatNotifications();
     } catch (erreur) {
@@ -338,19 +267,20 @@
   window.addEventListener("beforeinstallprompt", (evenement) => {
     evenement.preventDefault();
     invitation = evenement;
+    installation.oublier(APPLI); // le navigateur la propose : elle n'est pas (ou plus) installée
     afficher();
   });
   window.addEventListener("appinstalled", () => {
     invitation = null;
+    installation.noter(APPLI);
     afficher();
   });
-  window.matchMedia("(display-mode: standalone)").addEventListener("change", afficher);
 
   async function demarrer() {
     monter();
     etat = await etatNotifications();
     afficher();
-    resynchroniser().catch(() => {});
+    push.resynchroniser().catch(() => {});
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", demarrer);
