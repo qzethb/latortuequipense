@@ -78,6 +78,8 @@ VULGARISATION_IMAGE_PATTERN = re.compile(r"images/vignettes/[a-z0-9][a-z0-9._-]*
 MARQUEUR_GENERE = "<!-- Page générée par scripts/generer_articles.py : ne pas modifier à la main -->"
 # Dans « Articles à venir » : True affiche « Prévu le 3 novembre 2026 », False affiche « À venir ».
 AFFICHER_DATE_AVENIR = False
+# Un élément « à venir » daté de cette année ou plus tard est un brouillon : jamais publié, absent de « À paraître ».
+ANNEE_BROUILLON = 2099
 REQUIRED_FIELDS = ("slug", "titre", "soustitre", "date", "description", "temps_lecture", "corps")
 CRITIQUE_TYPES = {"Livre", "Film", "Série"}
 CRITIQUE_IMAGE_PATTERN = re.compile(r"images-critiques/[a-z0-9][a-z0-9._-]*\.(?:png|jpg|gif|webp)")
@@ -1309,7 +1311,8 @@ def main() -> None:
     )
     appliquer_caricatures_aux_listes(INDEX_PATH, caricatures)
     appliquer_caricatures_aux_listes(LIST_PATH, caricatures)
-    remplacer_entre_marqueurs(INDEX_PATH, AVENIR_START, AVENIR_END, generer_avenir(avenir + vulgarisations_avenir, critiques_avenir))
+    remplacer_entre_marqueurs(INDEX_PATH, AVENIR_START, AVENIR_END, generer_avenir(
+        [a for a in avenir + vulgarisations_avenir if a["date_obj"].year < ANNEE_BROUILLON], critiques_avenir))
     if edito is not None:
         remplacer_entre_marqueurs(INDEX_PATH, EDITO_START, EDITO_END, generer_edito(edito))
     generer_sitemap(articles, critiques, vulgarisations)

@@ -1,0 +1,31 @@
+{
+  "slug": "is-lm-demonstration",
+  "titre": "La courbe IS-LM : la démonstration mathématique (brouillon)",
+  "soustitre": "De l’équilibre des marchés à la statique comparative",
+  "date": "2099-12-31",
+  "description": "[À rédiger]",
+  "temps_lecture": "8 min",
+  "tags": [
+    "Économie"
+  ],
+  "disciplines": [
+    "Économie"
+  ],
+  "categories": [],
+  "motscles": [
+    "IS-LM",
+    "Hicks",
+    "Hansen",
+    "multiplicateur",
+    "effet d’éviction",
+    "macroéconomie",
+    "politique budgétaire",
+    "politique monétaire"
+  ],
+  "image": "",
+  "meta_title": "",
+  "meta_description": "",
+  "publie_le": "",
+  "corps": "<h2>Le cadre du modèle</h2>\n<p><em>[À rédiger : présentation du modèle, de ses hypothèses (prix fixes, économie fermée, court terme) et de son histoire : Hicks, Hansen]</em></p>\n<p>On note \\( Y \\) le revenu (la production), \\( r \\) le taux d’intérêt réel, \\( G \\) les dépenses publiques, \\( T \\) les impôts, \\( M \\) la masse monétaire nominale et \\( P \\) le niveau général des prix, supposé fixe.</p>\n<h2>La courbe IS : l’équilibre du marché des biens</h2>\n<p><em>[À rédiger : l’idée : à l’équilibre, la production est égale à la demande globale]</em></p>\n<p>La demande globale est la somme de la consommation, de l’investissement et des dépenses publiques&nbsp;:</p>\n<p>\\[ Y = C + I + G \\]</p>\n<p>La consommation dépend du revenu disponible, l’investissement diminue avec le taux d’intérêt&nbsp;:</p>\n<p>\\[ C = c_0 + c_1\\,(Y - T), \\qquad 0 < c_1 < 1 \\]</p>\n<p>\\[ I = i_0 - i_1\\, r, \\qquad i_1 > 0 \\]</p>\n<p>En remplaçant dans la condition d’équilibre, puis en regroupant les termes en \\( Y \\)&nbsp;:</p>\n<p>\\[ Y = c_0 + c_1\\,(Y - T) + i_0 - i_1\\, r + G \\]</p>\n<p>\\[ (1 - c_1)\\, Y = A - i_1\\, r \\quad \text{avec} \\quad A = c_0 - c_1 T + i_0 + G \\]</p>\n<p>On obtient l’équation de la courbe IS&nbsp;:</p>\n<p>\\[ \boxed{\\; r = \frac{A}{i_1} - \frac{1 - c_1}{i_1}\\, Y \\;} \\]</p>\n<p>Sa pente est \\( -\\dfrac{1 - c_1}{i_1} < 0 \\) : la courbe IS est décroissante dans le plan \\( (Y, r) \\). Le coefficient \\( \\dfrac{1}{1 - c_1} \\) est le multiplicateur keynésien&nbsp;:</p>\n<p>\\[ \frac{\\partial Y}{\\partial G}\bigg|_{r \text{ fixé}} = \frac{1}{1 - c_1} \\]</p>\n<p><em>[À rédiger : interprétation économique de la pente et du déplacement de IS]</em></p>\n<h2>La courbe LM : l’équilibre du marché de la monnaie</h2>\n<p><em>[À rédiger : l’idée : l’offre de monnaie, fixée par la banque centrale, égale la demande de monnaie]</em></p>\n<p>L’offre réelle de monnaie est \\( M/P \\). La demande de monnaie augmente avec le revenu (motif de transaction) et diminue avec le taux d’intérêt (motif de spéculation)&nbsp;:</p>\n<p>\\[ L(Y, r) = k\\, Y - h\\, r, \\qquad k > 0,\\; h > 0 \\]</p>\n<p>À l’équilibre&nbsp;:</p>\n<p>\\[ \frac{M}{P} = k\\, Y - h\\, r \\]</p>\n<p>L’équation de la courbe LM est donc&nbsp;:</p>\n<p>\\[ \boxed{\\; r = \frac{k}{h}\\, Y - \frac{1}{h}\\,\frac{M}{P} \\;} \\]</p>\n<p>Sa pente \\( \\dfrac{k}{h} \\) est positive : la courbe LM est croissante.</p>\n<p><em>[À rédiger : interprétation économique de la pente et du déplacement de LM]</em></p>\n<h2>L’équilibre simultané</h2>\n<p><em>[À rédiger : introduction : les deux marchés sont en équilibre en même temps]</em></p>\n<p>On remplace \\( r \\) de la courbe LM dans l’équation de la courbe IS&nbsp;:</p>\n<p>\\[ (1 - c_1)\\, Y = A - \frac{i_1}{h}\\left( k\\, Y - \frac{M}{P} \right) \\]</p>\n<p>\\[ \\left[ (1 - c_1) + \frac{i_1 k}{h} \right] Y = A + \frac{i_1}{h}\\,\frac{M}{P} \\]</p>\n<p>En posant \\( D = h\\,(1 - c_1) + i_1 k > 0 \\) et en multipliant par \\( h \\)&nbsp;:</p>\n<p>\\[ \boxed{\\; Y^{*} = \frac{h\\, A + i_1\\, \\dfrac{M}{P}}{D} \\;} \\]</p>\n<p>Puis, en revenant à la courbe LM&nbsp;:</p>\n<p>\\[ \boxed{\\; r^{*} = \frac{1}{h}\\left( k\\, Y^{*} - \frac{M}{P} \right) \\;} \\]</p>\n<h2>Statique comparative : politique budgétaire et monétaire</h2>\n<p><em>[À rédiger : introduction : que se passe-t-il quand l’État ou la banque centrale agissent ?]</em></p>\n<p><strong>Une hausse des dépenses publiques</strong> (\\( A \\) augmente de \\( \\Delta G \\))&nbsp;:</p>\n<p>\\[ \frac{\\partial Y^{*}}{\\partial G} = \frac{h}{D} = \frac{1}{(1 - c_1) + \\dfrac{i_1 k}{h}} < \frac{1}{1 - c_1} \\]</p>\n<p>\\[ \frac{\\partial r^{*}}{\\partial G} = \frac{k}{D} > 0 \\]</p>\n<p>L’effet sur le revenu est positif mais inférieur au multiplicateur simple : la hausse du taux d’intérêt évince une partie de l’investissement. C’est l’<em>effet d’éviction</em>.</p>\n<p><strong>Une hausse de la masse monétaire réelle</strong>&nbsp;:</p>\n<p>\\[ \frac{\\partial Y^{*}}{\\partial (M/P)} = \frac{i_1}{D} > 0 \\]</p>\n<p>\\[ \frac{\\partial r^{*}}{\\partial (M/P)} = -\frac{1 - c_1}{D} < 0 \\]</p>\n<p><em>[À rédiger : commentaire de chaque signe]</em></p>\n<h2>Deux cas limites</h2>\n<p><em>[À rédiger : introduction]</em></p>\n<p><strong>Piège à liquidité</strong> (\\( h \to \\infty \\), LM horizontale)&nbsp;:</p>\n<p>\\[ \frac{\\partial Y^{*}}{\\partial G} \to \frac{1}{1 - c_1}, \\qquad \frac{\\partial Y^{*}}{\\partial (M/P)} \to 0 \\]</p>\n<p>La politique budgétaire est pleinement efficace, la politique monétaire ne l’est plus.</p>\n<p><strong>Cas « classique »</strong> (\\( h = 0 \\), LM verticale)&nbsp;:</p>\n<p>\\[ \frac{\\partial Y^{*}}{\\partial G} = 0, \\qquad \frac{\\partial Y^{*}}{\\partial (M/P)} = \frac{1}{k} \\]</p>\n<p>L’éviction est totale : seule la politique monétaire agit sur le revenu.</p>\n<h2>Pour aller plus loin</h2>\n<p><em>[À rédiger : limites du modèle, critiques (prix fixes, anticipations, endogénéité de la monnaie), références]</em></p>",
+  "notes": ""
+}
