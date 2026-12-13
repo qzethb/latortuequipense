@@ -31,18 +31,18 @@
 :root {
   color-scheme: light;
 
-  /* Couleurs — noms hérités, valeurs de la nouvelle charte */
-  --fond:            #F0F2F2;   /* Blanc bleuté — fonds */
-  --surface:         #FFFFFF;   /* Surfaces (cartes, champs) */
-  --texte-sur-accent: #FFFFFF;
-  --blanc:           #FFFFFF;
-  --brume:           #E5EAED;   /* survol, fonds légèrement appuyés */
-  --lilas:           #C5D1D9;   /* Bleu clair — filets, séparateurs */
-  --violet-doux:     #829BB0;   /* Bleu grisé — ornements */
-  --violet:          #456B8B;   /* Bleu moyen — liens, catégories */
-  --violet-profond:  #142B45;   /* Bleu nuit — logo, titres, navigation */
-  --texte:           #24476A;   /* Bleu profond — corps de texte */
-  --texte-doux:      #829BB0;   /* Bleu grisé — métadonnées */
+  /* Couleurs : noir et blanc (version monochrome) */
+  --fond:            #fff;      /* fonds */
+  --surface:         #fff;      /* surfaces (cartes, champs) */
+  --texte-sur-accent: #fff;
+  --blanc:           #fff;
+  --brume:           #f1f1f1;   /* survol, fonds légèrement appuyés */
+  --lilas:           #999;      /* filets, séparateurs */
+  --violet-doux:     #666;      /* ornements */
+  --violet:          #111;      /* liens, catégories */
+  --violet-profond:  #000;      /* logo, titres, navigation */
+  --texte:           #111;      /* corps de texte */
+  --texte-doux:      #555;      /* métadonnées */
 
   /* Police */
   --police:      "Times New Roman", Times, Georgia, serif;
@@ -76,34 +76,34 @@
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --fond:            #0D1A2B;
-  --surface:         #142B45;
-  --texte-sur-accent: #142B45;
-  --blanc:            #FFFFFF;
-  --brume:            #1A3350;
-  --lilas:            #456B8B;
-  --violet-doux:      #829BB0;
-  --violet:           #C5D1D9;
-  --violet-profond:   #F0F2F2;
-  --texte:            #E5EAED;
-  --texte-doux:       #829BB0;
+  --fond:            #111;
+  --surface:         #181818;
+  --texte-sur-accent: #111;
+  --blanc:           #fff;
+  --brume:           #262626;
+  --lilas:           #666;
+  --violet-doux:     #aaa;
+  --violet:          #fff;
+  --violet-profond:  #fff;
+  --texte:           #eee;
+  --texte-doux:      #bbb;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
     color-scheme: dark;
-    --fond:            #0D1A2B;
-    --surface:         #142B45;
-    --texte-sur-accent: #142B45;
-    --blanc:            #FFFFFF;
-    --brume:            #1A3350;
-    --lilas:            #456B8B;
-    --violet-doux:      #829BB0;
-    --violet:           #C5D1D9;
-    --violet-profond:   #F0F2F2;
-    --texte:            #E5EAED;
-    --texte-doux:       #829BB0;
-  }
+    --fond:            #111;
+    --surface:         #181818;
+    --texte-sur-accent: #111;
+    --blanc:           #fff;
+    --brume:           #262626;
+    --lilas:           #666;
+    --violet-doux:     #aaa;
+    --violet:          #fff;
+    --violet-profond:  #fff;
+    --texte:           #eee;
+    --texte-doux:      #bbb;
+}
 }
 
 /* Séparateurs et intitulés de sections en blanc dans le mode nocturne. */
@@ -599,17 +599,6 @@ nav.pied-col { display: block; gap: 0; font-family: var(--police); font-size: in
    elle habille aussi les pages générées et les articles existants.
    ========================================================================== */
 :root {
-  --fond: #e9e0cf;
-  --surface: #f6f0e4;
-  --texte-sur-accent: #f6f0e4;
-  --blanc: #f6f0e4;
-  --brume: #ded1bb;
-  --lilas: #9d8c73;
-  --violet-doux: #786a58;
-  --violet: #7b271c;
-  --violet-profond: #211d18;
-  --texte: #2d2821;
-  --texte-doux: #685d4e;
   --police: "Libre Baskerville", Georgia, "Times New Roman", serif;
   --police-titre: "Playfair Display", Georgia, "Times New Roman", serif;
   --police-ui: "Oswald", Arial, sans-serif;
@@ -619,19 +608,7 @@ nav.pied-col { display: block; gap: 0; font-family: var(--police); font-size: in
   --transition: .22s ease;
 }
 
-:root[data-theme="dark"] {
-  --fond: #211d18;
-  --surface: #2b251e;
-  --texte-sur-accent: #211d18;
-  --blanc: #f6f0e4;
-  --brume: #3b3126;
-  --lilas: #756650;
-  --violet-doux: #b39d7d;
-  --violet: #d07054;
-  --violet-profond: #f2e8d5;
-  --texte: #eadfce;
-  --texte-doux: #c0ad91;
-}
+
 
 body {
   background: var(--fond);
@@ -933,20 +910,7 @@ footer.pied { border-top: 4px double var(--violet-profond); }
 
 /* Dernière couche du thème sombre : elle doit rester après les styles de
    présentation monochrome pour garantir un vrai mode de lecture nocturne. */
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --fond: #10151b;
-  --surface: #171e26;
-  --texte-sur-accent: #10151b;
-  --blanc: #edf2f7;
-  --brume: #202a34;
-  --lilas: #3b4a58;
-  --violet-doux: #8da4b8;
-  --violet: #a8c8e3;
-  --violet-profond: #e1e8ef;
-  --texte: #d5dde5;
-  --texte-doux: #a7b3bf;
-}
+
 
 :root[data-theme="dark"] body { background: var(--fond); color: var(--texte); }
 :root[data-theme="dark"] .page { background: var(--surface); box-shadow: 0 0 0 1px rgba(140,170,195,.12), 0 18px 60px rgba(0,0,0,.28); }
@@ -997,13 +961,7 @@ footer.pied { border-top: 4px double var(--violet-profond); }
 :root[data-theme="dark"] ::selection { background: #42627d; color: #f2f6fa; }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) {
-    color-scheme: dark;
-    --fond: #10151b; --surface: #171e26; --texte-sur-accent: #10151b;
-    --blanc: #edf2f7; --brume: #202a34; --lilas: #3b4a58;
-    --violet-doux: #8da4b8; --violet: #a8c8e3; --violet-profond: #e1e8ef;
-    --texte: #d5dde5; --texte-doux: #a7b3bf;
-  }
+  
   :root:not([data-theme]) body { background: var(--fond); color: var(--texte); }
   :root:not([data-theme]) .page { background: var(--surface); }
 }
@@ -1011,25 +969,12 @@ footer.pied { border-top: 4px double var(--violet-profond); }
 /* ========================================================================
    MODE DE LECTURE NOCTURNE
    ========================================================================
-   Une nuit bleutée, un texte légèrement cassé et des accents désaturés
-   réduisent l'éblouissement tout en conservant la hiérarchie éditoriale.
-   Cette couche finale remplace les anciens contrastes noir/blanc du thème
-   sombre sur toutes les pages du site.
+   Version monochrome : fond #111, texte #eee, aucune dominante colorée.
+   Les variables de couleur sont définies en tête de fichier (section 1) et
+   dans la version monochrome ; les anciennes palettes bleue et sépia, qui
+   étaient entièrement remplacées, ont été supprimées.
    */
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --fond: #10151b;
-  --surface: #171e26;
-  --texte-sur-accent: #10151b;
-  --blanc: #edf2f7;
-  --brume: #202a34;
-  --lilas: #3b4a58;
-  --violet-doux: #8da4b8;
-  --violet: #a8c8e3;
-  --violet-profond: #e1e8ef;
-  --texte: #d5dde5;
-  --texte-doux: #a7b3bf;
-}
+
 
 :root[data-theme="dark"] body {
   background: var(--fond);
@@ -1143,20 +1088,7 @@ footer.pied { border-top: 4px double var(--violet-profond); }
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) {
-    color-scheme: dark;
-    --fond: #10151b;
-    --surface: #171e26;
-    --texte-sur-accent: #10151b;
-    --blanc: #edf2f7;
-    --brume: #202a34;
-    --lilas: #3b4a58;
-    --violet-doux: #8da4b8;
-    --violet: #a8c8e3;
-    --violet-profond: #e1e8ef;
-    --texte: #d5dde5;
-    --texte-doux: #a7b3bf;
-  }
+  
 
   :root:not([data-theme]) body { background: var(--fond); }
   :root:not([data-theme]) .page { background: var(--surface); }
@@ -1291,19 +1223,7 @@ footer.pied { border-top: 4px double var(--violet-profond); }
   --texte-doux: #555;
 }
 
-:root[data-theme="dark"] {
-  --fond: #111;
-  --surface: #181818;
-  --texte-sur-accent: #111;
-  --blanc: #fff;
-  --brume: #262626;
-  --lilas: #777;
-  --violet-doux: #aaa;
-  --violet: #fff;
-  --violet-profond: #fff;
-  --texte: #eee;
-  --texte-doux: #bbb;
-}
+
 
 body {
   background: var(--fond);
@@ -1581,13 +1501,7 @@ footer.pied {
 }
 
 /* Couche finale : le thème sombre reste prioritaire sur la charte claire. */
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --fond: #10151b; --surface: #171e26; --texte-sur-accent: #10151b;
-  --blanc: #edf2f7; --brume: #202a34; --lilas: #3b4a58;
-  --violet-doux: #8da4b8; --violet: #a8c8e3; --violet-profond: #e1e8ef;
-  --texte: #d5dde5; --texte-doux: #a7b3bf;
-}
+
 :root[data-theme="dark"] body { background: var(--fond); color: var(--texte); }
 :root[data-theme="dark"] .page { background: var(--surface); box-shadow: 0 0 0 1px rgba(140,170,195,.12), 0 18px 60px rgba(0,0,0,.28); }
 :root[data-theme="dark"] header,
@@ -1637,13 +1551,7 @@ footer.pied {
 :root[data-theme="dark"] ::selection { background: #42627d; color: #f2f6fa; }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) {
-    color-scheme: dark;
-    --fond: #10151b; --surface: #171e26; --texte-sur-accent: #10151b;
-    --blanc: #edf2f7; --brume: #202a34; --lilas: #3b4a58;
-    --violet-doux: #8da4b8; --violet: #a8c8e3; --violet-profond: #e1e8ef;
-    --texte: #d5dde5; --texte-doux: #a7b3bf;
-  }
+  
   :root:not([data-theme]) body { background: var(--fond); color: var(--texte); }
   :root:not([data-theme]) .page { background: var(--surface); }
 }
