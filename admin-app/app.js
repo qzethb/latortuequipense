@@ -6,7 +6,7 @@ import { ecranRedaction } from "./redaction.js";
 import { ecranStatistiques, ecranGoogle, CLE_GOAT, CLE_GOOGLE } from "./statistiques.js";
 import { ecranNotes } from "./notes.js";
 import { ecranMediatheque, ecranClassement, ecranSauvegarde } from "./bibliotheque.js";
-import { ecranExpression, ecranPages } from "./publications.js";
+import { ecranPages } from "./publications.js";
 
 const vue = $("#vue");
 let ecran = null; // contrôleur de l'écran affiché
@@ -75,7 +75,6 @@ const ROUTES = {
   mediatheque: (r) => ecranMediatheque(r),
   classement: (r) => ecranClassement(r),
   sauvegarde: (r) => ecranSauvegarde(r),
-  expression: (r) => ecranExpression(r),
   pages: (r) => ecranPages(r),
   reglages: (r) => ecranReglages(r),
 };

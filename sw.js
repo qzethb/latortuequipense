@@ -5,7 +5,7 @@
 // donc le dernier état du site ; le cache ne sert qu'en secours (hors connexion
 // ou réseau trop lent).
 
-const VERSION = "v2";
+const VERSION = "v3";
 const CACHE_BASE = `tortue-base-${VERSION}`;
 const CACHE_PAGES = `tortue-pages-${VERSION}`;
 const CACHE_RESSOURCES = `tortue-ressources-${VERSION}`;
@@ -30,7 +30,7 @@ const PRECACHE = [
 
 // Jamais mis en cache : l'administration (toujours à jour)
 // et les fichiers lourds (PDF, sons, vidéos).
-const EXCLUS = /^\/(admin\.html|admin-app\/|moderation\.(html|js|css))|^\/expression\/(numeros|sons)\/|\.(pdf|mp3|m4a|ogg|wav|mp4|webm|zip)$/i;
+const EXCLUS = /^\/(admin\.html|admin-app\/|moderation\.(html|js|css))|\.(pdf|mp3|m4a|ogg|wav|mp4|webm|zip)$/i;
 
 self.addEventListener("install", (event) => {
   event.waitUntil((async () => {

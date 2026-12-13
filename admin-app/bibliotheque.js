@@ -9,7 +9,7 @@ const titre = (texte, ...actions) => h("div", { class: "barre-action" }, h("h1",
 /* ---------- Médiathèque ---------- */
 const EST_IMAGE = /^(images|images-critiques)\/[^/]+\.(png|jpe?g|gif|webp)$/i;
 // Fichiers dans lesquels une image peut être citée.
-const CITANTS = /^(?!admin)(?:[^/]+\.(?:html|css|js|xml|json)|(?:articles|critiques|expression)\/[^/]+\.html|(?:articles-data|articles-data-avenir|critiques-data|critiques-data-avenir|site-data)\/[^/]+\.json)$/;
+const CITANTS = /^(?!admin)(?:[^/]+\.(?:html|css|js|xml|json)|(?:articles|critiques)\/[^/]+\.html|(?:articles-data|articles-data-avenir|critiques-data|critiques-data-avenir|site-data)\/[^/]+\.json)$/;
 
 export async function ecranMediatheque(racine) {
   const zone = h("div", {}, h("p", { class: "aide" }, "Analyse du site…"));
@@ -130,7 +130,7 @@ export function ecranSauvegarde(racine) {
       bouton.disabled = true;
       try {
         const fichiers = await arborescence();
-        const voulus = [...fichiers].filter(([c]) => /^(articles-data|articles-data-avenir|critiques-data|critiques-data-avenir|site-data)\/[^/]+\.json$|^expression\/numeros\.json$/.test(c));
+        const voulus = [...fichiers].filter(([c]) => /^(articles-data|articles-data-avenir|critiques-data|critiques-data-avenir|site-data)\/[^/]+\.json$/.test(c));
         const contenu = {};
         for (const [chemin, sha] of voulus) contenu[chemin] = JSON.parse(await lireBlob(sha));
         const url = URL.createObjectURL(new Blob([JSON.stringify({ date: new Date().toISOString(), fichiers: contenu }, null, 2)], { type: "application/json" }));
@@ -144,6 +144,6 @@ export function ecranSauvegarde(racine) {
       h("p", {}, "Tous les articles, critiques et l’édito, publiés et à venir, dans un seul fichier (sans les images)."),
       jeton() ? bouton : connexionRequise()),
     h("section", { class: "bloc" }, h("h2", {}, "Site complet"),
-      h("p", {}, "Toutes les pages, images et numéros d’Expression, dans une archive fournie par GitHub. Les notes privées n’en font pas partie."),
+      h("p", {}, "Toutes les pages et images, dans une archive fournie par GitHub. Les notes privées n’en font pas partie."),
       h("a", { class: "bouton", href: `https://github.com/${CONFIG.proprietaire}/${CONFIG.depot}/archive/refs/heads/${CONFIG.branche}.zip` }, "Télécharger l’archive (.zip)")));
 }
