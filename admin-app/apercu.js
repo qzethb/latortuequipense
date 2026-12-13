@@ -15,7 +15,7 @@ export function creerApercu(type) {
   let attente = null;
   let defilement = 0;
 
-  const polices = "https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Oswald:wght@400;500;600&family=Playfair+Display:wght@500;700;800&display=swap";
+  const polices = "https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Oswald:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,700&display=swap";
   const liens = [polices, ...FEUILLES[type], `${KATEX}katex.min.css`]
     .map((url) => `<link rel="stylesheet" href="${url.replaceAll("&", "&amp;")}">`).join("");
   cadre.srcdoc = `<!doctype html><html lang="fr"><head><meta charset="utf-8">${liens}</head><body class="${CLASSES[type]}"><div class="page"></div></body></html>`;

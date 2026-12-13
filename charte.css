@@ -45,9 +45,9 @@
   --texte-doux:      #555;      /* métadonnées */
 
   /* Police */
-  --police:      "Times New Roman", Times, Georgia, serif;
+  --police:       "Libre Baskerville", Georgia, "Times New Roman", serif;
   --police-titre: "Playfair Display", Georgia, "Times New Roman", serif;
-  --police-ui:    "Montserrat", "Helvetica Neue", Arial, sans-serif;
+  --police-ui:    "Oswald", Arial, sans-serif;
 
   /* Tailles de texte */
   --t-micro:  13px;
@@ -65,13 +65,13 @@
   --lettres-fin:   .2em;
 
   /* Mise en page */
-  --largeur:         880px;
-  --largeur-lecture: 680px;
-  --marge:           28px;
+  --largeur:         1080px;
+  --largeur-lecture: 720px;
+  --marge:           30px;
   --logo-hauteur:    76px;
 
   /* Mouvement */
-  --transition: .3s ease;
+  --transition: .22s ease;
 }
 
 :root[data-theme="dark"] {
@@ -598,18 +598,6 @@ nav.pied-col { display: block; gap: 0; font-family: var(--police); font-size: in
    inspirée des unes imprimées. Cette couche reste volontairement globale :
    elle habille aussi les pages générées et les articles existants.
    ========================================================================== */
-:root {
-  --police: "Libre Baskerville", Georgia, "Times New Roman", serif;
-  --police-titre: "Playfair Display", Georgia, "Times New Roman", serif;
-  --police-ui: "Oswald", Arial, sans-serif;
-  --largeur: 1080px;
-  --largeur-lecture: 720px;
-  --marge: 30px;
-  --transition: .22s ease;
-}
-
-
-
 body {
   background: var(--fond);
   color: var(--texte);
@@ -913,9 +901,9 @@ footer.pied { border-top: 4px double var(--violet-profond); }
 
 
 :root[data-theme="dark"] body { background: var(--fond); color: var(--texte); }
-:root[data-theme="dark"] .page { background: var(--surface); box-shadow: 0 0 0 1px rgba(140,170,195,.12), 0 18px 60px rgba(0,0,0,.28); }
+:root[data-theme="dark"] .page { background: var(--surface); box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 18px 60px rgba(0,0,0,.28); }
 :root[data-theme="dark"] header,
-:root[data-theme="dark"] footer.pied { border-color: #526575; }
+:root[data-theme="dark"] footer.pied { border-color: var(--violet-profond); }
 :root[data-theme="dark"] header::before,
 :root[data-theme="dark"] .pied-copy,
 :root[data-theme="dark"] .article .date,
@@ -949,7 +937,7 @@ footer.pied { border-top: 4px double var(--violet-profond); }
 :root[data-theme="dark"] textarea,
 :root[data-theme="dark"] select,
 :root[data-theme="dark"] .bandeau-recherche,
-:root[data-theme="dark"] .menu-tags-panneau { background: #1b242d; color: var(--texte); }
+:root[data-theme="dark"] .menu-tags-panneau { background: var(--surface); color: var(--texte); }
 :root[data-theme="dark"] button,
 :root[data-theme="dark"] .menu-tags-bouton,
 :root[data-theme="dark"] .actualiser-filtres,
@@ -958,7 +946,7 @@ footer.pied { border-top: 4px double var(--violet-profond); }
 :root[data-theme="dark"] .recherche button { color: var(--violet); border-color: var(--violet-doux); }
 :root[data-theme="dark"] .critique-couverture,
 :root[data-theme="dark"] img:not(.logo) { filter: brightness(.82) saturate(.86); }
-:root[data-theme="dark"] ::selection { background: #42627d; color: #f2f6fa; }
+:root[data-theme="dark"] ::selection { background: #555; color: #fff; }
 
 @media (prefers-color-scheme: dark) {
   
@@ -983,12 +971,12 @@ footer.pied { border-top: 4px double var(--violet-profond); }
 
 :root[data-theme="dark"] .page {
   background: var(--surface);
-  box-shadow: 0 0 0 1px rgba(140, 170, 195, .12), 0 18px 60px rgba(0, 0, 0, .28);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .12), 0 18px 60px rgba(0, 0, 0, .28);
 }
 
 :root[data-theme="dark"] header,
 :root[data-theme="dark"] footer.pied {
-  border-color: #526575;
+  border-color: var(--violet-profond);
 }
 
 :root[data-theme="dark"] header::before,
@@ -1043,7 +1031,7 @@ footer.pied { border-top: 4px double var(--violet-profond); }
 :root[data-theme="dark"] select,
 :root[data-theme="dark"] .bandeau-recherche,
 :root[data-theme="dark"] .menu-tags-panneau {
-  background: #1b242d;
+  background: var(--surface);
   color: var(--texte);
 }
 
@@ -1083,8 +1071,8 @@ footer.pied { border-top: 4px double var(--violet-profond); }
 }
 
 :root[data-theme="dark"] ::selection {
-  background: #42627d;
-  color: #f2f6fa;
+  background: #555;
+  color: #fff;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -1503,9 +1491,9 @@ footer.pied {
 /* Couche finale : le thème sombre reste prioritaire sur la charte claire. */
 
 :root[data-theme="dark"] body { background: var(--fond); color: var(--texte); }
-:root[data-theme="dark"] .page { background: var(--surface); box-shadow: 0 0 0 1px rgba(140,170,195,.12), 0 18px 60px rgba(0,0,0,.28); }
+:root[data-theme="dark"] .page { background: var(--surface); box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 18px 60px rgba(0,0,0,.28); }
 :root[data-theme="dark"] header,
-:root[data-theme="dark"] footer.pied { border-color: #526575; }
+:root[data-theme="dark"] footer.pied { border-color: var(--violet-profond); }
 :root[data-theme="dark"] header::before,
 :root[data-theme="dark"] .pied-copy,
 :root[data-theme="dark"] .article .date,
@@ -1539,7 +1527,7 @@ footer.pied {
 :root[data-theme="dark"] textarea,
 :root[data-theme="dark"] select,
 :root[data-theme="dark"] .bandeau-recherche,
-:root[data-theme="dark"] .menu-tags-panneau { background: #1b242d; color: var(--texte); }
+:root[data-theme="dark"] .menu-tags-panneau { background: var(--surface); color: var(--texte); }
 :root[data-theme="dark"] button,
 :root[data-theme="dark"] .menu-tags-bouton,
 :root[data-theme="dark"] .actualiser-filtres,
@@ -1548,7 +1536,7 @@ footer.pied {
 :root[data-theme="dark"] .recherche button { color: var(--violet); border-color: var(--violet-doux); }
 :root[data-theme="dark"] .critique-couverture,
 :root[data-theme="dark"] img:not(.logo) { filter: brightness(.82) saturate(.86); }
-:root[data-theme="dark"] ::selection { background: #42627d; color: #f2f6fa; }
+:root[data-theme="dark"] ::selection { background: #555; color: #fff; }
 
 @media (prefers-color-scheme: dark) {
   
