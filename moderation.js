@@ -1,5 +1,4 @@
 // Modération des commentaires : connexion par clé, liste par statut, décisions.
-// La clé décide de ce qu'on voit : la clé Expression ne montre que les commentaires d'Expression.
 // Tout texte reçu est inséré avec textContent : jamais de HTML venant d'un lecteur.
 (() => {
   "use strict";
@@ -102,9 +101,7 @@
   async function charger() {
     $("#etat").textContent = "Chargement…";
     const donnees = await appeler(`moderation?statut=${statut}`);
-    $("#identite").textContent = donnees.role === "tortue"
-      ? "Connecté : modération de La Tortue et d’Expression."
-      : "Connecté : modération d’Expression uniquement.";
+    $("#identite").textContent = "Connecté : modération de La Tortue.";
     for (const nom of ["attente", "publie", "refuse"]) {
       const compte = document.querySelector(`[data-compte="${nom}"]`);
       compte.textContent = `(${donnees.decompte[nom] ?? 0})`;

@@ -1,4 +1,4 @@
-// Outils partagés par les pages (pwa.js, expression/appli.js) : mémoire de l'installation de l'application.
+// Outils partagés par les pages (pwa.js) : mémoire de l'installation de l'application.
 (function (portee) {
   "use strict";
 
