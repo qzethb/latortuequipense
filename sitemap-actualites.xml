@@ -1,4 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
+  <url>
+    <loc>https://latortuequipense.fr/articles/psycho-evo.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>La Tortue</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-18</news:publication_date>
+      <news:title>Psycho-évo et sociobiologie : travers d&#x27;une science</news:title>
+    </news:news>
+  </url>
 </urlset>

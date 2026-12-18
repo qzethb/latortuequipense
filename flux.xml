@@ -5,13 +5,21 @@
     <link>https://latortuequipense.fr/</link>
     <description>Journal en ligne d’analyse de l’actualité au prisme des sciences humaines et sociales.</description>
     <language>fr-FR</language>
-    <lastBuildDate>Thu, 29 Oct 2026 06:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 06:00:00 +0000</lastBuildDate>
     <atom:link href="https://latortuequipense.fr/flux.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://latortuequipense.fr/favicon/web-app-manifest-512x512.png</url>
       <title>La Tortue</title>
       <link>https://latortuequipense.fr/</link>
     </image>
+    <item>
+      <title>Psycho-évo et sociobiologie : travers d&#x27;une science</title>
+      <link>https://latortuequipense.fr/articles/psycho-evo.html</link>
+      <guid isPermaLink="true">https://latortuequipense.fr/articles/psycho-evo.html</guid>
+      <pubDate>Fri, 18 Dec 2026 06:00:00 +0000</pubDate>
+      <description>Qu&#x27;est-ce que la psychologie évolutionniste ? Découvrons cette discipline et ses polémiques à travers une approche historique.</description>
+      <media:content url="https://latortuequipense.fr/images/caricatures/caricature-7.jpg" medium="image"/>
+    </item>
     <item>
       <title>Le grand retour de la peine de mort en spectacle aux États-Unis</title>
       <link>https://latortuequipense.fr/articles/peine-de-mort-usa.html</link>

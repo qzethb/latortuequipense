@@ -1,11 +1,12 @@
 {
   "nombre": 7,
-  "prochaine": 7,
+  "prochaine": 6,
   "articles": {
     "le-hussard": 2,
     "le-masque-du-merite": 5,
     "manifestations-lyceennes": 4,
     "peine-de-mort-usa": 1,
+    "psycho-evo": 7,
     "thelyson-orelien": 3
   }
 }
