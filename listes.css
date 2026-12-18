@@ -217,35 +217,39 @@
   :root body:is(.page-accueil, .page-articles):not(.adm) .liste .article-row > .article[href="articles/le-hussard.html"]::before {
     background-image: url("images/vignettes/le-hussard.jpg");
   }
-  :root body:is(.page-accueil, .page-articles):not(.adm) .liste .article-row > .article[href="articles/le-hussard.html"]::after { content: "Dessin : chaîne YouTube Le Hussard"; }
+  :root body:is(.page-accueil, .page-articles):not(.adm) .liste .article-row > .article[href="articles/le-hussard.html"]::after { content: "Photo : Emin Bozyokuş"; }
   :root body:is(.page-accueil, .page-articles):not(.adm) .liste .article-row > .article[href="articles/le-hussard.html"] { grid-template-rows: auto auto; row-gap: 8px; }
   :root body:is(.page-accueil, .page-articles):not(.adm) .liste .article-row > .article[href="articles/le-hussard.html"] > .article-corps { grid-row: 1 / span 2; }
   :root body:is(.page-accueil, .page-articles):not(.adm) .liste .article-row > .article[href="articles/thelyson-orelien.html"]::before {
     background-image: url("images/vignettes/thelyson-orelien.jpg");
   }
-  :root body:is(.page-accueil, .page-articles):not(.adm) .liste .article-row > .article[href="articles/thelyson-orelien.html"]::after { content: "Photo : Jean Laposte, domaine public"; }
+  :root body:is(.page-accueil, .page-articles):not(.adm) .liste .article-row > .article[href="articles/thelyson-orelien.html"]::after { content: "Photo : Jean Laposte"; }
   :root body:is(.page-accueil, .page-articles):not(.adm) .liste .article-row > .article[href="articles/thelyson-orelien.html"] { grid-template-rows: auto auto; row-gap: 8px; }
   :root body:is(.page-accueil, .page-articles):not(.adm) .liste .article-row > .article[href="articles/thelyson-orelien.html"] > .article-corps { grid-row: 1 / span 2; }
   :root body:is(.page-accueil, .page-articles):not(.adm) .liste .article-row > .article[href="articles/manifestations-lyceennes.html"]::before {
     background-image: url("images/vignettes/manifestations-lyceennes.jpg");
-    aspect-ratio: 1; /* police et feu doivent rester visibles */
   }
-  :root body:is(.page-accueil, .page-articles):not(.adm) .liste .article-row > .article[href="articles/manifestations-lyceennes.html"]::after { content: "Photo : Jorge Jaramillo, CC BY-SA 4.0, recadrée"; }
+  :root body:is(.page-accueil, .page-articles):not(.adm) .liste .article-row > .article[href="articles/manifestations-lyceennes.html"]::after { content: "Photo : Jorge Jaramillo"; }
   :root body:is(.page-accueil, .page-articles):not(.adm) .liste .article-row > .article[href="articles/manifestations-lyceennes.html"] { grid-template-rows: auto auto; row-gap: 8px; }
   :root body:is(.page-accueil, .page-articles):not(.adm) .liste .article-row > .article[href="articles/manifestations-lyceennes.html"] > .article-corps { grid-row: 1 / span 2; }
   :root body:is(.page-accueil, .page-articles):not(.adm) .liste .article-row > .article[href="articles/peine-de-mort-usa.html"]::before {
     background-image: url("images/vignettes/peine-de-mort-usa.jpg");
-    aspect-ratio: 1;
   }
-  :root body:is(.page-accueil, .page-articles):not(.adm) .liste .article-row > .article[href="articles/peine-de-mort-usa.html"]::after { content: "Prison de Sing Sing, vers 1900. George Eastman House, domaine public"; }
+  :root body:is(.page-accueil, .page-articles):not(.adm) .liste .article-row > .article[href="articles/peine-de-mort-usa.html"]::after { content: "Photo : Michael Evans"; }
   :root body:is(.page-accueil, .page-articles):not(.adm) .liste .article-row > .article[href="articles/peine-de-mort-usa.html"] { grid-template-rows: auto auto; row-gap: 8px; }
   :root body:is(.page-accueil, .page-articles):not(.adm) .liste .article-row > .article[href="articles/peine-de-mort-usa.html"] > .article-corps { grid-row: 1 / span 2; }
   :root body:is(.page-accueil, .page-articles):not(.adm) .liste .article-row > .article[href="articles/le-masque-du-merite.html"]::before {
     background-image: url("images/vignettes/le-masque-du-merite.jpg");
   }
-  :root body:is(.page-accueil, .page-articles):not(.adm) .liste .article-row > .article[href="articles/le-masque-du-merite.html"]::after { content: "Photo : Radwan Menzer"; }
+  :root body:is(.page-accueil, .page-articles):not(.adm) .liste .article-row > .article[href="articles/le-masque-du-merite.html"]::after { content: "Photo : Hector J. Rivas"; }
   :root body:is(.page-accueil, .page-articles):not(.adm) .liste .article-row > .article[href="articles/le-masque-du-merite.html"] { grid-template-rows: auto auto; row-gap: 8px; }
   :root body:is(.page-accueil, .page-articles):not(.adm) .liste .article-row > .article[href="articles/le-masque-du-merite.html"] > .article-corps { grid-row: 1 / span 2; }
+  :root body:is(.page-accueil, .page-articles):not(.adm) .liste .article-row > .article[href="articles/psycho-evo.html"]::before {
+    background-image: url("images/vignettes/psycho-evo.jpg");
+  }
+  :root body:is(.page-accueil, .page-articles):not(.adm) .liste .article-row > .article[href="articles/psycho-evo.html"]::after { content: "Photo : Gérard Kulawik"; }
+  :root body:is(.page-accueil, .page-articles):not(.adm) .liste .article-row > .article[href="articles/psycho-evo.html"] { grid-template-rows: auto auto; row-gap: 8px; }
+  :root body:is(.page-accueil, .page-articles):not(.adm) .liste .article-row > .article[href="articles/psycho-evo.html"] > .article-corps { grid-row: 1 / span 2; }
   :root body:is(.page-accueil, .page-articles):not(.adm) .liste .article-row > .article[href]::after {
     grid-column: 1;
     grid-row: 2;
