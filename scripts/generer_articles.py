@@ -908,7 +908,7 @@ def debut_article(corps: str, limite: int = 600) -> str:
     for paragraphe in re.findall(r"<p\b[^>]*>(.*?)</p>", corps, re.IGNORECASE | re.DOTALL):
         brut = texte_critique_sans_html(paragraphe)
         # Les avertissements et la mention des sources placés en tête ne sont pas le début de l’article.
-        if not brut or (not texte and (brut.upper().startswith("IMPORTANT") or brut.startswith("Cet article s’appuie sur"))):
+        if not brut or (not texte and (brut.upper().startswith("IMPORTANT") or brut.startswith(("Cet article s’appuie sur", "Cet article est permis grâce")))):
             continue
         texte = f"{texte} {brut}".strip()
         if len(texte) >= limite:
