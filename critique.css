@@ -63,8 +63,7 @@
   margin: 6px 28px 16px 0;
   border: 1px solid var(--lilas);
   box-shadow: 0 10px 24px -10px rgba(20, 43, 69, 0.25);
-  object-fit: cover;
-  aspect-ratio: 2 / 3;
+  /* Pas de format imposé : chaque couverture garde ses proportions, sans être rognée. */
 }
 
 .critique-corps p {
